@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-15 — PRD 0.3 approved; deadline 2026-12-26
+Why: Developer approved PRD 0.3 and set the deadline to 2026-12-26: 12 days counted from 2026-12-15 at 7–8 h/day (~84–96 h), within the 1–2 week submission window (SUBMISSION.md).
+Rejected: Starting the 12 days on 2026-12-16 (proposed by the AI; the developer chose an earlier end date).
+Revisit when: a version slips by more than one day; then apply the reserve cuts (F8, F9) first.
+
 ## 2026-12-15 — Cut 4 parts of the TZ MVP to fit 12 days; keep 2 more cuts in reserve
 Why: The full TZ MVP was estimated at ~20 days (6 h/day ≈ 120 h) against 12 days × 7–8 h ≈ 84–96 h (brainstorm/03). Cutting the tenant cabinet with moderation and history, the 4 roles and 2FA, CSV/Excel import, and reducing analytics to daily totals saves ~32 h and brings the plan to ~88 h. These parts are invisible to shoppers, and the tenant/roles code is the riskiest (auth). Supersedes in part "Scope: every TZ MVP requirement except TZ §9". Reserve cuts if late: bot menu buttons only open Mini App pages; Russian UI later (search still understands Russian words).
 Rejected: Full TZ MVP in 12 days (~1.7× over); cutting shopper features such as the map, search or promotions (they are the product).

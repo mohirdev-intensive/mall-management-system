@@ -3,7 +3,8 @@
 > Faza 1: **nima** va **nega**. Texnik stack Faza 3 da tanlanadi.
 > Buyurtmachi hal qiladigan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilangan.
 
-- **Versiya:** 0.3 · **Sana:** 2026-12-15 · **Holat:** draft (dasturchi yakuniy tasdig'ini kutmoqda)
+- **Versiya:** 0.3 · **Sana:** 2026-12-15 · **Holat:** approved (dasturchi, 2026-12-15)
+- **Muddat:** 2026-12-15 — 2026-12-26 (12 kun, kuniga 7–8 soat)
 - **Manbalar:** `projects/mall-portal/inputs/` (3 ta ovozli xabar, TZ), `docs/brainstorm/01`–`03`
 - **O'zgarish (0.1 → 0.2):** TZ dagi barcha MVP talablari doiraga kirdi (TZ §9 dan tashqari), 3 ta versiya, 12 kun,
   bir jumlalik g'oya, xaridorning ikki holati, qabul mezonlari, sahifalar sxemasi.
@@ -127,7 +128,7 @@ flowchart LR
 ```
 Qo'shimcha sahifalar: Biz haqimizda, Maxfiylik siyosati, Admin (kirish, do'konlar, qavatlar, aksiyalar, tasdiqlash, jurnal, analitika), Ijarachi kabineti.
 
-## 9. Versiyalar (12 kun)
+## 9. Versiyalar (12 kun: 2026-12-15 — 2026-12-26)
 | Versiya | Nomi | Ichida | Kunlar (taklif) | Deploy + bot |
 |---|---|---|---|---|
 | — | Tayyorgarlik | Faza 2 research, Faza 3 reja, HTML mockup | 1–2 | — |

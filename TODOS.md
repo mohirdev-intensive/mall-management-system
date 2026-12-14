@@ -1,15 +1,12 @@
 ## Now
-Phase 1 (brainstorm) almost done: PRD 0.3 = TZ MVP minus 4 cuts, 3 versions, 12 days at 7–8 h/day.
-Waiting for the developer's answers to the closing questions (final PRD approval, start date).
-Next step: close Phase 1, then Phase 2 (research).
+Phase 1 is done: PRD 0.3 approved, deadline 2026-12-26. Phase 2 (research) starts now.
+Next step: research similar mall portals, SVG floor-map approaches, Telegram Mini App and free hosting into docs/RESEARCH.md.
 
 ## Open
-- [ ] Decide whether to fix template inconsistencies (OPEN_QUESTIONS #10)
-- [ ] Approve docs/PRD.md v0.3 (developer)
+- [ ] Phase 2: research into docs/RESEARCH.md (guide/02-research.md)
 - [ ] Make the repo public before submission
 
 ## Phases
-- [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
 - [ ] 2. Research: docs/RESEARCH.md (similar products, tools, stack, with sources)
 - [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -17,6 +14,8 @@ Next step: close Phase 1, then Phase 2 (research).
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] 1. Brainstorm: docs/brainstorm/01–03, docs/OPEN_QUESTIONS.md, docs/PRD.md 0.3 approved (0.0.0)
+- [x] Fix mentor commands to point to AGENTS.md section 8 (0.0.0)
 - [x] Fork the template (0.0.0)
 - [x] Choose a project: mall-portal, named GoodBuy (0.0.0)
 - [x] Read and analyse all repo files and stakeholder inputs (0.0.0)
