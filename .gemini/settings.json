@@ -21,7 +21,7 @@
           {
             "name": "security-check",
             "type": "command",
-            "command": "python3 \"$GEMINI_PROJECT_DIR/scripts/security_check.py\"",
+            "command": "if command -v python3 >/dev/null 2>&1; then python3 \"$GEMINI_PROJECT_DIR/scripts/security_check.py\"; else python \"$GEMINI_PROJECT_DIR/scripts/security_check.py\"; fi",
             "timeout": 5000,
             "description": "Block secrets in code"
           }

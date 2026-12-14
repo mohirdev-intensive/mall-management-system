@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/security_check.py\""
+            "command": "if command -v python3 >/dev/null 2>&1; then python3 \"$CLAUDE_PROJECT_DIR/scripts/security_check.py\"; else python \"$CLAUDE_PROJECT_DIR/scripts/security_check.py\"; fi"
           }
         ]
       }
