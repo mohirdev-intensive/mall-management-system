@@ -1,9 +1,12 @@
 ## Now
-Phase 0: the template is forked, nothing started yet. Next step: choose a project in projects/ and start Phase 1 (brainstorm) with the AI.
+Phase 1 (brainstorm) in progress for GoodBuy. MVP plan by versions is in docs/brainstorm/02-mvp-reja.md (mobile-first web app + Telegram Mini App).
+Next step: write docs/PRD.md v1, then start Phase 2 (research).
 
 ## Open
-- [ ] Choose a project (projects/SUGGESTED_PROJECTS.md)
-- [ ] Phase 1: brainstorm with AI (guide/01-brainstorm.md)
+- [ ] Decide languages for MVP: Uzbek Latin/Cyrillic, Russian (OPEN_QUESTIONS #9)
+- [ ] Decide whether to fix template inconsistencies (OPEN_QUESTIONS #10)
+- [ ] Write docs/PRD.md v1 with ASSUMPTION marks
+- [ ] Make the repo public before submission
 
 ## Phases
 - [ ] 1. Brainstorm: docs/brainstorm/, docs/OPEN_QUESTIONS.md, docs/PRD.md v1
@@ -15,3 +18,7 @@ Phase 0: the template is forked, nothing started yet. Next step: choose a projec
 
 ## Done
 - [x] Fork the template (0.0.0)
+- [x] Choose a project: mall-portal, named GoodBuy (0.0.0)
+- [x] Read and analyse all repo files and stakeholder inputs (0.0.0)
+- [x] Fix security_check hook for Windows (python fallback) (0.0.0)
+- [x] Decide MVP modules and version order; Mini App in first release (0.0.0)
