@@ -11,6 +11,21 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-15 — Cut 4 parts of the TZ MVP to fit 12 days; keep 2 more cuts in reserve
+Why: The full TZ MVP was estimated at ~20 days (6 h/day ≈ 120 h) against 12 days × 7–8 h ≈ 84–96 h (brainstorm/03). Cutting the tenant cabinet with moderation and history, the 4 roles and 2FA, CSV/Excel import, and reducing analytics to daily totals saves ~32 h and brings the plan to ~88 h. These parts are invisible to shoppers, and the tenant/roles code is the riskiest (auth). Supersedes in part "Scope: every TZ MVP requirement except TZ §9". Reserve cuts if late: bot menu buttons only open Mini App pages; Russian UI later (search still understands Russian words).
+Rejected: Full TZ MVP in 12 days (~1.7× over); cutting shopper features such as the map, search or promotions (they are the product).
+Revisit when: a version finishes early (bring back 2FA first), or the stakeholder says the tenant cabinet is needed for launch.
+
+## 2026-12-15 — Floor map ships in version 1 (red highlight, map ↔ card, zoom)
+Why: Developer's decision: the map is the most important part; it is the feature the stakeholder described in most detail (voice message 1) and the one that best answers "where is this shop?" for a shopper inside the mall.
+Rejected: Map in a later version (earlier plan had it in 0.4.0).
+Revisit when: never for the map itself; only its extras (e.g. zoom polish) may move if v1 runs late.
+
+## 2026-12-15 — Scope: every TZ MVP requirement except TZ §9, in 3 deployed versions within 12 days
+Why: Developer's decision to deliver what the stakeholder asked for in the first release. Each version (0.1.0 find & show, 0.2.0 promotions & Telegram, 0.3.0 management) is deployed and opened from the Telegram bot. Supersedes "Mobile-first web app ...; release one feature per version" (5 versions) and, in part, the Mini App entry: the bot now also gets the full TZ §4 menu (in 0.2.0), and languages are Uzbek Latin, Uzbek Cyrillic and Russian.
+Rejected: 5 smaller versions with a reduced scope (earlier plan); including payments, marketplace and QR navigation (TZ §9 moves them to stages 2–3).
+Revisit when: the time-risk review (brainstorm/03) shows a part does not fit; the developer decides what to postpone.
+
 ## 2026-12-15 — Telegram Mini App moves from TZ stage 2 into the first release; the bot opens the web app
 Why: A Mini App is the same mobile-first web page opened inside Telegram, so one codebase serves both the website and the bot (TZ §3 asks for "one database with the site"). The bot then needs no separate text menus for search, cards and promos (TZ §4), which saves days in a 1–2 week deadline. Deploying the first simple version early gives the live URL the submission requires and practises deploy, the developer's chosen learning goal. Supersedes in part "Telegram bot is part of the MVP" below: the MVP bot is now a launcher for the Mini App. To verify in Phase 2: Mini App hosting requirements (HTTPS) and free hosting limits.
 Rejected: Classic menu bot as in TZ §4 (duplicates search/card logic in a second interface); keeping the Mini App in stage 2 as the TZ says (the bot would have to be built twice).

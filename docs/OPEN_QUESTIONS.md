@@ -14,10 +14,11 @@
 | 6 | Kelajakdagi onlayn sotuvda sotuvchi kim: savdo markazi yoki har bir do'kon? (TZ III) | buyurtmachi | MVP da onlayn sotuv yo'q (TZ §9) | Marketplace arxitekturasi | ochiq | |
 | 7 | 2-ovozli xabardagi "to'lov moslashgan" nimani anglatadi? | buyurtmachi | **ASSUMPTION:** "to'liq moslashgan" = telefon, planshet, kompyuterga moslashgan dizayn (dasturchi talqini) | To'lov MVP ga kirsa, doira butunlay o'zgaradi | ochiq | |
 | 8 | Telegram botdan tashqari MVP ga yana qaysi modullar kiradi (admin panel hajmi, ijarachi kabineti, analitika)? | dasturchi | Xaridor uchun: qidiruv, kategoriyalar, kartochka, xarita, aksiyalar, bosh sahifa | 1–2 haftaga sig'ishi kerak | hal qilindi | Versiyalar: qidiruv+kartochka → kategoriyalar+aksiyalar → xarita → oddiy admin; analitika, kabinet keyin (2026-12-15, brainstorm/02) |
-| 9 | Tillar: o'zbek (lotin/kirill) va rus — MVP da qaysilari? (TZ §6) | dasturchi | Hali taxmin yo'q | i18n arxitekturasi va qidiruv | ochiq | |
+| 9 | Tillar: o'zbek (lotin/kirill) va rus — MVP da qaysilari? (TZ §6) | dasturchi | **ASSUMPTION:** MVP da faqat o'zbek (lotin); PRD 0.1 §6 | i18n arxitekturasi va qidiruv | hal qilindi | O'zbek lotin, kirill va rus — v0.2.0 da (2026-12-15, PRD 0.2) |
 | 10 | Shablondagi kichik nomuvofiqliklar tuzatilsinmi? (`.claude/commands`, `.gemini/commands` "section 7" ga yo'naltiradi, aslida §8) | dasturchi | Tuzatilmagan | Mentor buyruqlari noto'g'ri bo'limni o'qishi mumkin | ochiq | |
 | 11 | Byudjet: pullik vositalar ishlatiladimi? | dasturchi | — | Hosting tanlovi | hal qilindi | Faqat bepul (2026-12-15) |
 | 12 | Dizayn qayerda qilinadi? | dasturchi | — | Topshiriqda dizayn havolasi talab qilinadi | hal qilindi | Claude bilan HTML mockup (2026-12-15) |
 | 13 | Telegram bot MVP ga kiradimi? | dasturchi | — | Backend va doimiy ishlovchi server kerak bo'ladi | hal qilindi | Ha (2026-12-15) |
-| 14 | MVP dagi bot faqat Mini App ni ochadimi yoki TZ §4 dagi matnli menyu ham kerakmi? | buyurtmachi | **ASSUMPTION:** faqat `/start` + Mini App tugmasi | Botning hajmi va muddati | ochiq | |
+| 14 | MVP dagi bot faqat Mini App ni ochadimi yoki TZ §4 dagi matnli menyu ham kerakmi? | buyurtmachi | **ASSUMPTION:** faqat `/start` + Mini App tugmasi | Botning hajmi va muddati | hal qilindi | Dasturchi TZ ning barcha MVP talablarini qilishga qaror qildi: to'liq TZ §4 menyusi v0.2.0 da (2026-12-15) |
 | 15 | Mini App ni TZ 2-bosqichidan birinchi versiyaga olib kelamizmi? | dasturchi | — | TZ §9 dan chetga chiqish | hal qilindi | Ha, sababi decisions.md da (2026-12-15) |
+| 16 | 12 kunga sig'masa, birinchi navbatda nima keyinga qoldiriladi? | dasturchi | Taklif: brainstorm/03 dagi tartib | v0.3.0 hajmi 3 kundan ancha katta | hal qilindi | 1–4 qisqartirildi; 5–6 zaxira (2026-12-15, brainstorm/03) |
