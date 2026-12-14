@@ -26,7 +26,7 @@ def new_text(tool_input: dict) -> str:
 
 def main() -> int:
     try:
-        data = json.loads(sys.stdin.read() or "{}")
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8", errors="replace") or "{}")  # hooks send UTF-8; Windows default is cp1251
     except json.JSONDecodeError:
         print("{}")
         return 0

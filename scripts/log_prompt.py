@@ -29,7 +29,7 @@ def repo_root() -> str:
 def main() -> None:
     tool = sys.argv[1] if len(sys.argv) > 1 else "unknown"
     try:
-        data = json.loads(sys.stdin.read() or "{}")
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8", errors="replace") or "{}")  # hooks send UTF-8; Windows default is cp1251
     except json.JSONDecodeError:
         data = {}
     prompt = redact((data.get("prompt") or "").strip())

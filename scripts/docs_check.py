@@ -99,7 +99,7 @@ def check():
 
 def hook():
     try:
-        data = json.loads(sys.stdin.read() or "{}")
+        data = json.loads(sys.stdin.buffer.read().decode("utf-8", errors="replace") or "{}")  # hooks send UTF-8; Windows default is cp1251
     except json.JSONDecodeError:
         data = {}
     cmd = (data.get("tool_input") or {}).get("command") or ""
