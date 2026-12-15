@@ -1,0 +1,27 @@
+# Render Blueprint (render.com/docs/blueprint-spec). Creates the GoodBuy web service.
+# Secrets marked `sync: false` are typed into the Render Dashboard once, never stored here.
+services:
+  - type: web
+    name: goodbuy
+    runtime: python          # Python version comes from .python-version (3.13)
+    plan: free               # sleeps after 15 min idle, ~1 min wake-up (docs/decisions.md)
+    region: frankfurt        # closest Render region to Tashkent; cannot be changed later
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: bash build.sh
+    # Render sets GUNICORN_CMD_ARGS (bind 0.0.0.0:10000, --preload, access log)
+    startCommand: gunicorn goodbuy.wsgi --workers 2
+    healthCheckPath: /health/
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL        # Neon main branch (production), with ?sslmode=require
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET   # only A-Z a-z 0-9 _ - (Telegram rule), so not generateValue
+        sync: false
+# DJANGO_ALLOWED_HOSTS and SITE_URL are not needed: settings.py reads
+# RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_URL, which Render sets itself.

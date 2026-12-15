@@ -1,7 +1,7 @@
 """Django settings for GoodBuy.
 
 Every secret and every value that differs between a laptop and production comes from
-environment variables (locally from `.env`, on Koyeb from the service settings).
+environment variables (locally from `.env`, on Render from the service's Environment settings).
 See `.env.example` for the full list.
 """
 import os
@@ -12,16 +12,14 @@ import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
+from .hosting import allowed_hosts, site_url
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
 def env(name, default=""):
     return os.environ.get(name, default).strip()
-
-
-def env_list(name, default=""):
-    return [item.strip() for item in env(name, default).split(",") if item.strip()]
 
 
 APP_VERSION = (BASE_DIR / "VERSION").read_text(encoding="utf-8").strip()
@@ -34,13 +32,13 @@ if not SECRET_KEY:
         raise ImproperlyConfigured("DJANGO_SECRET_KEY is not set (see .env.example)")
     SECRET_KEY = "dev-only-insecure-key"  # never used when DEBUG is off
 
-ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
+ALLOWED_HOSTS = allowed_hosts(os.environ)  # + RENDER_EXTERNAL_HOSTNAME on Render
 CSRF_TRUSTED_ORIGINS = [f"https://{host}" for host in ALLOWED_HOSTS if host not in ("localhost", "127.0.0.1")]
 
 # Public https address of the site; the bot's "open GoodBuy" button points here.
-SITE_URL = env("SITE_URL", "http://localhost:8000").rstrip("/")
+SITE_URL = site_url(os.environ)  # SITE_URL, else RENDER_EXTERNAL_URL on Render
 
-# Telegram (Stage 1a). Both are secrets: .env locally, Koyeb environment in production.
+# Telegram (Stage 1a). Both are secrets: .env locally, Render environment in production.
 TELEGRAM_BOT_TOKEN = env("TELEGRAM_BOT_TOKEN")
 TELEGRAM_WEBHOOK_SECRET = env("TELEGRAM_WEBHOOK_SECRET")
 
@@ -127,7 +125,8 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 X_FRAME_OPTIONS = "DENY"
 
 if not DEBUG:
-    # Koyeb ends HTTPS at its proxy and passes the original scheme in X-Forwarded-Proto.
+    # Render ends HTTPS at its proxy and passes the original scheme in X-Forwarded-Proto
+    # (assumed; checked after the first deploy: /health/ over https must not redirect-loop).
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = env("DJANGO_SSL_REDIRECT", "1") == "1"
     SECURE_REDIRECT_EXEMPT = [r"^health/$"]  # the platform health check calls plain http

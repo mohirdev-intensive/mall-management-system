@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Render build step (render.yaml -> buildCommand). Stops at the first failing command.
+# migrate runs here because Render's pre-deploy command is only for paid instances
+# (render.com/docs/deploys). Keep migrations backward-compatible: the old version
+# keeps serving traffic until the new one is live.
+set -o errexit
+
+pip install -r requirements.txt
+python manage.py collectstatic --no-input
+python manage.py migrate --no-input

@@ -93,3 +93,20 @@ class SetupBotCommandTests(SimpleTestCase):
     def test_refuses_plain_http(self):
         with self.assertRaises(CommandError):
             call_command("setup_bot")
+
+    @override_settings(SITE_URL="http://localhost:8000")
+    @mock.patch("bot.management.commands.setup_bot.call")
+    def test_url_option_points_telegram_at_the_deployed_site(self, call):
+        """Render free has no shell, so setup_bot runs on the laptop with --url."""
+        call.return_value = {"url": "x", "pending_update_count": 0}
+        call_command("setup_bot", "--url", "https://goodbuy.onrender.com/", stdout=io.StringIO())
+        self.assertEqual(call.call_args_list[0].kwargs["url"], "https://goodbuy.onrender.com/bot/webhook/")
+        self.assertEqual(call.call_args_list[2].kwargs["menu_button"]["web_app"]["url"], "https://goodbuy.onrender.com/")
+
+    @override_settings(TELEGRAM_WEBHOOK_SECRET="abc+def/ghi=")
+    @mock.patch("bot.management.commands.setup_bot.call")
+    def test_rejects_secret_telegram_would_refuse(self, call):
+        """A base64 value (+ / =) is not a valid secret_token; fail before touching Telegram."""
+        with self.assertRaises(CommandError):
+            call_command("setup_bot")
+        call.assert_not_called()
