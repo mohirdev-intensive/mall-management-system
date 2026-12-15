@@ -1,8 +1,9 @@
 ## Now
-Phase 1 is done: PRD 0.3 approved, deadline 2026-12-26. Phase 2 (research) starts now.
-Next step: research similar mall portals, SVG floor-map approaches, Telegram Mini App and free hosting into docs/RESEARCH.md.
+Phase 2 (research): the plan is in PLAN.md and waits for the developer's approval.
+Next step: after approval, research and write docs/RESEARCH.md.
 
 ## Open
+- [ ] Approve the Phase 2 research plan (PLAN.md)
 - [ ] Phase 2: research into docs/RESEARCH.md (guide/02-research.md)
 - [ ] Make the repo public before submission
 

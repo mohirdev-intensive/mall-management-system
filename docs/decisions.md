@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-15 — Add a top-level PLAN.md (developer override of AGENTS.md §6)
+Why: The developer asked for one file with the project plan and everything done so far. AGENTS.md §6 says not to create new top-level docs, but the developer's explicit instruction takes precedence. To avoid two sources of truth, PLAN.md is a summary that links to PRD, TODOS, decisions and OPEN_QUESTIONS, and is updated together with them.
+Rejected: Putting the plan only in TODOS.md (it must stay short: Now / Open / Phases / Done); a project tracker page (guide/TRACKER.md) — can come later.
+Revisit when: PLAN.md and the source files start to disagree; then keep the source files and shorten PLAN.md.
+
 ## 2026-12-15 — PRD 0.3 approved; deadline 2026-12-26
 Why: Developer approved PRD 0.3 and set the deadline to 2026-12-26: 12 days counted from 2026-12-15 at 7–8 h/day (~84–96 h), within the 1–2 week submission window (SUBMISSION.md).
 Rejected: Starting the 12 days on 2026-12-16 (proposed by the AI; the developer chose an earlier end date).
