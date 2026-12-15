@@ -8,5 +8,6 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-15 — RESEARCH.md v1 said no Tashkent mall site has an interactive map; tcmall.uz/ru/scheme has one, but it is rendered by JavaScript, so search snippets and plain HTML fetches missed it → Rule: check claims about competitors' features in a real browser before writing them as facts.
 - 2026-12-15 — ai-log/raw saved "TZ §9" as "TZ В§9": log_prompt.py reads stdin in the Windows code page, so non-ASCII text (§, Cyrillic) gets garbled → Rule: hook scripts must read stdin as UTF-8 (fixed in all 3 hook scripts; old garbled raw lines stay as they are, raw logs are never edited by hand).
 - 2026-12-15 — security_check hook silently failed on Windows because `python3` is not installed (only `python`) → Rule: every hook command must work with both `python3` and `python`; for blocking hooks use `if/else`, never `||` (a second run gets empty stdin and exits 0).

@@ -5,6 +5,9 @@ Next step: Phase 3 — the developer picks the stack and hosting (OPEN_QUESTIONS
 ## Open
 - [ ] Phase 3: choose stack and hosting (OPEN_QUESTIONS #17)
 - [ ] Phase 3: ARCHITECTURE.md, STAGES.md, decisions, project README, HTML mockup
+- [ ] Decide always-on hosting budget: $0 or ~$5/month (OPEN_QUESTIONS #18)
+- [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
+- [ ] Build: webhook view returns 200 fast; check getWebhookInfo pending_update_count after deploy (RESEARCH.md §2.5)
 - [ ] Make the repo public before submission
 
 ## Phases
