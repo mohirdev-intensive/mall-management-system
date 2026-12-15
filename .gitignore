@@ -21,3 +21,7 @@ Thumbs.db
 
 # local AI tool state (keep shared config)
 .claude/settings.local.json
+
+# Django (local)
+db.sqlite3
+staticfiles/

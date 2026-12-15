@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" aria-label="GoodBuy savdo markazi">
+  <svg viewBox="0 0 360 110" preserveAspectRatio="none" aria-hidden="true">
+    <rect x="40" y="34" width="280" height="76" fill="rgba(255,255,255,.10)"/>
+    <rect x="110" y="12" width="140" height="98" fill="rgba(255,255,255,.16)"/>
+    <g fill="rgba(255,236,190,.75)">
+      <rect x="125" y="28" width="14" height="6"/><rect x="150" y="28" width="14" height="6"/><rect x="175" y="28" width="14" height="6"/><rect x="200" y="28" width="14" height="6"/><rect x="225" y="28" width="14" height="6"/>
+      <rect x="125" y="46" width="14" height="6"/><rect x="175" y="46" width="14" height="6"/><rect x="225" y="46" width="14" height="6"/>
+      <rect x="60" y="52" width="12" height="5"/><rect x="82" y="52" width="12" height="5"/><rect x="268" y="52" width="12" height="5"/><rect x="290" y="52" width="12" height="5"/>
+    </g>
+    <rect x="0" y="102" width="360" height="8" fill="rgba(0,0,0,.25)"/>
+  </svg>
+  <div class="cap">
+    <b>Bir joyda — hammasi</b>
+    <span>{{ mall.floors }} qavat · {{ mall.stores }} do'kon · har kuni {{ mall.opens_at|time:"H:i" }}–{{ mall.closes_at|time:"H:i" }}</span>
+  </div>
+</section>
+
+<div class="pad">
+  <h1>{% include "partials/logo.html" %}</h1>
+
+  <p class="soon"><b>Tez kunda:</b> do'konni nomi yoki "nima sotadi" bo'yicha qidirish va qavat xaritasida ko'rish.</p>
+
+  <h2 class="h2">Savdo markazi</h2>
+  <div class="info">
+    <div><span>Holat</span>{% if open_now %}<b class="open">● Hozir ochiq</b>{% else %}<b class="closed">● Hozir yopiq</b>{% endif %}</div>
+    <div><span>Ish vaqti</span><b>{{ mall.opens_at|time:"H:i" }}–{{ mall.closes_at|time:"H:i" }}</b></div>
+    <div><span>Manzil</span><b>{{ mall.address }}</b></div>
+    <div><span>Aloqa</span><a href="tel:{{ mall.phone|cut:' ' }}"><b>{{ mall.phone }}</b></a></div>
+  </div>
+
+  <p class="demo">Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan · v{{ APP_VERSION }}</p>
+</div>
+{% endblock %}

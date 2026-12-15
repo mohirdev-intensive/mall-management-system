@@ -1,0 +1,8 @@
+# Direct dependencies, pinned (Stage 1a, 2026-12-15). Install: pip install -r requirements.txt
+Django==6.1.4
+gunicorn==27.0.1        # production web server (Linux only; locally use runserver)
+whitenoise==6.12.0      # serves static files from Django itself
+dj-database-url==3.1.2  # DATABASE_URL -> Django DATABASES
+psycopg[binary]==3.3.10 # PostgreSQL driver
+requests==2.34.2        # calls to the Telegram Bot API
+python-dotenv==1.2.4    # reads .env locally
