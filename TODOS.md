@@ -1,10 +1,17 @@
 ## Now
-Phase 3 (planning) started: stack and hosting are decided (Django + HTMX + Neon, bot inside Django, Koyeb free).
-Waiting for the developer to approve the Phase 3 plan; then ARCHITECTURE.md, STAGES.md, HTML mockup, README.
+Phase 3 (planning): palette B and logo variant 2 (map pin) are chosen; design is in docs/design/.
+Waiting for the developer to approve ARCHITECTURE.md and STAGES.md; then Phase 3 closes and Stage 1a (0.0.1) starts.
 
 ## Open
-- [ ] Phase 3: ARCHITECTURE.md, STAGES.md, decisions, project README, HTML mockup
-- [ ] After the first deploy: measure cold start (3 tries after ≥1 h idle); if above the threshold, move to Railway before submission (OPEN_QUESTIONS #19)
+- [ ] Phase 3: developer approves ARCHITECTURE.md and STAGES.md
+- [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
+- [ ] Stage 1a: Django 6.1 project, stores and bot apps, requirements.txt, .env.example
+- [ ] Stage 1a: settings from .env, DEBUG off in production, WhiteNoise, /health/
+- [ ] Stage 1a: base.html and home page skeleton in the chosen palette
+- [ ] Stage 1a: Neon database and Koyeb deploy from GitHub
+- [ ] Stage 1a: bot /start with Mini App button, setWebhook with secret_token, webhook tests
+- [ ] Stage 1a: docs/DEPLOY.md with rollback; VERSION 0.0.1, CHANGELOG, tag v0.0.1
+- [ ] After the first deploy: measure cold start of the site and of the bot /start reply (3 tries after ≥1 h idle); if the median is above 5 s, move to Railway before submission
 - [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
 - [ ] Build: webhook view returns 200 fast; check getWebhookInfo pending_update_count after deploy (RESEARCH.md §2.5)
 - [ ] Make the repo public before submission
@@ -16,6 +23,9 @@ Waiting for the developer to approve the Phase 3 plan; then ARCHITECTURE.md, STA
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Phase 3: logo chosen — variant 2, map pin (0.0.0)
+- [x] Phase 3: palette B chosen; Manrope font bundled; logo variants generated (0.0.0)
+- [x] Phase 3: ARCHITECTURE.md, STAGES.md, design mockup, project README drafted (0.0.0)
 - [x] Phase 3: choose stack and hosting (0.0.0)
 - [x] 2. Research: docs/RESEARCH.md with sources and a recommendation (0.0.0)
 - [x] 1. Brainstorm: docs/brainstorm/01–03, docs/OPEN_QUESTIONS.md, docs/PRD.md 0.3 approved (0.0.0)

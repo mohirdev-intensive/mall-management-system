@@ -1,155 +1,66 @@
-# AI davrida birinchi ishga: end-to-end loyiha shabloni
+<h1 align="center">GoodBuy</h1>
 
-> Mohirdev · Junior intensiv · 2026-yil 13-dekabr
+<p align="center">
+  Savdo markazi portali: kerakli do'konni toping, qavat xaritasida ko'ring, aksiyalarni biling — saytda va Telegramda.<br>
+  <sub>Versiya 0.0.0 (rejalashtirish) · mobil veb + Telegram Mini App · Django · HTMX · PostgreSQL</sub>
+</p>
 
-Bu repo — sizning **birinchi to'liq (end-to-end) portfolio loyihangiz** uchun tayyor ish joyi.
-Uni fork qilasiz, o'zingiz yoqtirgan AI vosita bilan ochasiz (Claude Code, Codex,
-Antigravity yoki Gemini CLI) va loyihani brainstormdan deploygacha olib borasiz.
+<p align="center"><b>Live demo:</b> hali yo'q — birinchi deploy Stage 1a da (v0.0.1) · <a href="#part-2-for-engineers">For engineers</a></p>
 
-AI bu yerda shunchaki kod yozmaydi. U **mentor** sifatida ishlaydi:
+> **Holat (2026-12-15):** Faza 3 — rejalashtirish. Kod hali yozilmagan. Quyida — mahsulot g'oyasi va dizayn mockupi.
+> Demo savdo markazi va do'konlar o'ylab topilgan.
 
-| Nima qiladi | Qayerda ko'rinadi |
+---
+
+# Part 1: the product
+
+## Muammo
+
+Savdo markaziga kelgan xaridor kerakli do'kon qaysi qavatda, hozir ochiqmi va qanday aksiya borligini bilmaydi.
+Ma'lumot Instagram, Telegram kanallari va eski saytlar orasida tarqoq; Toshkentdagi ba'zi markazlarning sayti umuman ishlamaydi
+([RESEARCH.md](docs/RESEARCH.md) §1).
+
+GoodBuy — bitta ishonchli manba: do'konni nomi yoki "nima sotadi" bo'yicha (ruscha "obuv" ham) topadi, kartochkasini
+ko'rsatadi va qavat xaritasida qizil bilan belgilaydi. Xuddi shu ilova Telegram bot ichida Mini App bo'lib ochiladi.
+
+## Rejadagi imkoniyatlar
+
+| Versiya | Nima beradi |
 |---|---|
-| 📝 Har bir promptingizni saqlaydi | `ai-log/raw/` (avtomatik) va `ai-log/sessions/` |
-| ⭐ Promptlaringizni 1–5 ballga baholaydi va yaxshiroq variantini ko'rsatadi | `ai-log/sessions/` |
-| 🧠 O'zi qilgan texnik qarorlarni tushuntiradi va siz o'rgangan narsalarni yozib boradi | `ai-log/LEARNING.md` |
-| ❓ Vaqti-vaqti bilan bilimingizni tekshiradi | `savol` buyrug'i |
-| ⏳ AI taxmin qilgan va sizni yoki buyurtmachini kutayotgan qarorlarni kuzatadi | `docs/OPEN_QUESTIONS.md` |
-| 💰 Har sessiya vaqti, tokenlari va narxini yozadi | `ai-log/COSTS.md` |
-| 📚 Loyihani to'g'ri hujjatlashtiradi: versiyalar, changelog, qarorlar | `docs/`, `VERSION`, `CHANGELOG.md`, `TODOS.md` |
-| 🧭 Loyihani fazalar bo'yicha olib boradi va oldinga sakrashga yo'l qo'ymaydi | `TODOS.md` (`## Now`, `## Phases`) |
-| 🔒 Kodga API kalit yoki parol yozilishini to'xtatadi | `scripts/security_check.py` hook |
+| 0.1.0 | Qidiruv, katalog, do'kon kartochkasi, qavat xaritasi (zoom, qizil belgi), Telegram bot → Mini App |
+| 0.2.0 | Aksiyalar, botning to'liq menyusi, o'zbek (lotin/kirill) va rus tillari, SEO |
+| 0.3.0 | Admin panel, o'zgarishlar jurnali, oddiy analitika, xavfsizlik |
 
-## Nega bunday?
+## Dizayn
 
-AI davrida "men React bilaman" yetarli emas. Ish beruvchi ko'rmoqchi:
-
-1. **Loyihani boshidan oxirigacha olib bora olasizmi?** Muammoni tushunish → reja → qurish → deploy.
-2. **Hammasi hujjatlashtirilganmi?** README, PRD, qarorlar, changelog, versiyalar.
-3. **AI ni to'g'ri ishlata olasizmi?** "Menga shuni qurib ber" (vibe coding) emas, balki aniq, kontekstli promptlar.
-4. **Nimani o'rgandingiz?** AI sizga backend, database, deploy qilib berganda, siz uni tushundingizmi?
-
-Bu shablon aynan shularni isbotlaydigan izlarni (prompts, qarorlar, learning log) avtomatik qoldiradi.
+Mockup: [docs/design/mockup.html](docs/design/mockup.html) — 6 ta ekran (bosh sahifa, qidiruv, kartochka, xarita,
+aksiyalar, bot), to'q ko'k palitra, Telegram yorug' va qorong'i rejimi, 3 ta logo varianti.
+Logo: [docs/design/logo.svg](docs/design/logo.svg) (`python docs/design/make_logos.py` bilan qayta yasaladi).
+Shrift Manrope bilan ko'rish uchun lokal serverda oching: `python -m http.server 8765 --directory docs/design`.
 
 ---
 
-## Boshlash (10 daqiqa)
+# Part 2: for engineers
 
-### 1. Fork qiling
-Yuqoridagi **Use this template** → **Create a new repository** tugmasini bosing (yoki **Fork**).
-Repo nomini loyihangizga moslang, masalan `mall-portal`. **Public** qiling, ish beruvchilar ko'rishi uchun.
+## How it fits together
 
-### 2. Kompyuteringizga oling
-```bash
-git clone https://github.com/<sizning-username>/<repo-nomi>.git
-cd <repo-nomi>
-```
+- **Django ilova** (`goodbuy/`, `stores/`, `promos/`, `bot/`, `analytics/` — Stage 1a dan): sahifalar, HTMX bo'laklari, admin, Telegram webhook
+- **PostgreSQL** (Neon): do'konlar, qavatlar, aksiyalar; qidiruv uchun `pg_trgm`
+- **Xarita**: inline SVG + `svg-pan-zoom`
+- **Hosting**: Koyeb (bepul), birinchi ochilish kechikishi o'lchanadi
 
-### 3. AI vositangizni shu papkada oching
+Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-| Vosita | Qanday ochiladi | Qoidalarni qayerdan o'qiydi | Promptlar avtomatik saqlanadimi? |
-|---|---|---|---|
-| **Claude Code** | `claude` | `CLAUDE.md` → `AGENTS.md` | ✅ `.claude/settings.json` hook |
-| **Codex** | `codex` | `AGENTS.md` | ✅ `.codex/hooks.json` (birinchi marta `/hooks` orqali tasdiqlang) |
-| **Gemini CLI** | `gemini` | `GEMINI.md` → `AGENTS.md` | ✅ `.gemini/settings.json` (birinchi marta ruxsat so'raydi) |
-| **Antigravity** | Papkani oching | `AGENTS.md` | ⚠️ Hook yo'q: AI jurnalga o'zi yozadi (`ai-log/sessions/`) |
+## Run it locally
 
-Qo'shimcha hooklar: `security_check.py` kodga API kalit yozilishini bloklaydi (Claude Code, Gemini CLI), `docs_check.py` har `git commit` dan keyin hujjatlar formatini tekshiradi (Claude Code, Codex, Gemini CLI). Qo'lda: `python3 scripts/docs_check.py`.
+Hali kod yo'q. Ishga tushirish buyruqlari Stage 1a da shu yerga yoziladi.
 
-> Hook ishlashi uchun kompyuteringizda **Python 3** bo'lishi kerak (`python3 --version`).
-> Vosita "bu loyihaga ishonasizmi / trust" deb so'rasa, **ha** deng: aks holda qoidalar va hooklar ishlamaydi.
+## Deploy
 
-### 4. Birinchi xabar
-AI ga shunday yozing (o'zbekcha yozishingiz mumkin):
+`docs/DEPLOY.md` Stage 1a da yoziladi (rollback bilan).
 
-```text
-Salom! Men shu shablon bilan yangi loyiha boshlayapman. AGENTS.md ni o'qi,
-TODOS.md ni ko'r va Faza 1 (brainstorm) ni boshlaymiz.
-Loyiha: projects/mall-portal (savdo markazi uchun onlayn portal).
-```
+## Docs
 
-Tekshirish: bir-ikki xabardan keyin `ai-log/raw/` va `ai-log/sessions/` da bugungi sana bilan fayl paydo bo'lishi kerak.
+[PRD](docs/PRD.md) · [Research](docs/RESEARCH.md) · [Architecture](docs/ARCHITECTURE.md) · [Stages](docs/STAGES.md) · [Decisions](docs/decisions.md) · [Open questions](docs/OPEN_QUESTIONS.md) · [Changelog](CHANGELOG.md) · [Plan](PLAN.md)
 
----
-
-## Ish jarayoni: 6 faza
-
-```mermaid
-flowchart LR
-  A[1. Brainstorm<br/>ovozli suhbat, savollar] --> R[2. Research<br/>o'xshash loyihalar, vositalar, stack]
-  R --> B[3. Rejalashtirish<br/>stack, arxitektura, bosqichlar]
-  B --> C[4. Qurish<br/>bosqichma-bosqich, coding agent bilan]
-  C --> D[5. Deploy<br/>jonli havola]
-  D --> E[6. Xulosa<br/>portfolio: nimani o'rgandim]
-```
-
-| Faza | Siz nima qilasiz | Natija | Qo'llanma |
-|---|---|---|---|
-| 1. Brainstorm | AI bilan oddiy tilda, imkon bo'lsa ovozli rejimda gaplashasiz; buyurtmachi materiallarini berasiz | `docs/PRD.md` (1-versiya), `docs/OPEN_QUESTIONS.md` | [guide/01-brainstorm.md](guide/01-brainstorm.md) |
-| 2. Research | AI bilan o'xshash loyihalarni, vositalarni, modellarni, stackni o'rganasiz: taklif faqat tadqiqotdan keyin | `docs/RESEARCH.md` (manbalar bilan) | [guide/02-research.md](guide/02-research.md) |
-| 3. Rejalashtirish | Texnik tomonini muhokama qilasiz: kim ishlatadi, stack, database | Batafsil PRD, `ARCHITECTURE.md`, `STAGES.md`, `decisions.md`, loyiha README | [guide/03-planning.md](guide/03-planning.md) |
-| 4. Qurish | Coding agent bilan bosqichma-bosqich quriladi; har qarorni so'raysiz: "nega?" | Kod, testlar, CHANGELOG, versiya teglari | [guide/04-build.md](guide/04-build.md) |
-| 5. Deploy | Loyihani internetga chiqarasiz | Jonli havola, `docs/DEPLOY.md` | [guide/05-ship.md](guide/05-ship.md) |
-| 6. Xulosa | Nimani o'rganganingizni o'z so'zlaringiz bilan yozasiz | `PORTFOLIO.md` | [guide/06-portfolio.md](guide/06-portfolio.md) |
-
-Yaxshi prompt yozish bo'yicha: [guide/PROMPTING.md](guide/PROMPTING.md).
-
-GitHub ni bilmasangiz, shundan boshlang: [guide/GITHUB.md](guide/GITHUB.md) (akkaunt, asosiy so'zlar, kichik commitlar).
-
-Loyihangizni bitta sahifada kuzatish: [guide/TRACKER.md](guide/TRACKER.md) (versiyalar, vazifalar, kutilayotgan qarorlar, xarajatlar).
-
-Koddan tashqari: AI davrida ishga kirish uchun yana nimalar kerak — [guide/BEYOND-CODE.md](guide/BEYOND-CODE.md).
-
-## Mentor buyruqlari
-
-Istalgan vositada shu so'zni alohida xabar qilib yozing (Claude Code va Gemini CLI da `/baho` kabi slash buyruq ham bor):
-
-| Buyruq | Nima qiladi |
-|---|---|
-| `holat` | Loyiha qayerda turibdi: faza, bosqich, ochiq vazifalar |
-| `baho` | Bugungi promptlaringizni baholaydi: o'rtacha ball, 3 ta zaif tomon, qayta yozilgan misollar |
-| `tushuntir` | Oxirgi o'zgarishni qadamma-qadam tushuntiradi va bitta savol beradi |
-| `savol` | O'rganganlaringiz bo'yicha kichik test |
-| `keyingi` | Keyingi aniq qadamni taklif qiladi |
-| `saqla` | `TODOS.md` va `CHANGELOG.md` ni yangilaydi, hujjatlarni tekshiradi, commit xabarini taklif qiladi |
-| `osish` | `ai-log/PROGRESS.md`: promptlaringiz qanchalik yaxshilangani |
-| `portfolio` | `PORTFOLIO.md` ni to'ldirish uchun intervyu |
-
-## Fayllar xaritasi
-
-```text
-AGENTS.md              ← AI uchun barcha qoidalar (bitta manba)
-CLAUDE.md, GEMINI.md   ← AGENTS.md ga yo'naltiradi
-TODOS.md               ← hozir qayerdamiz (## Now), vazifalar, fazalar
-VERSION, CHANGELOG.md  ← versiyalar va o'zgarishlar
-PORTFOLIO.md           ← oxirida siz yozasiz
-docs/
-  PRD.md, OPEN_QUESTIONS.md (siz yoki buyurtmachi hal qiladigan savollar), RESEARCH.md, ARCHITECTURE.md, STAGES.md, DEPLOY.md
-  brainstorm/          ← brainstorm suhbatlari xulosalari
-  decisions.md         ← har bir muhim qaror: nega, nima rad etildi, qachon qayta ko'rish
-  lessons.md           ← xatolar va ulardan chiqarilgan qoidalar
-  README_TEMPLATE.md   ← loyiha README si shu tuzilmada yoziladi
-ai-log/
-  raw/                 ← promptlaringiz (avtomatik, tahrirlamang)
-  sessions/            ← AI baholari va fikr-mulohazalari
-  LEARNING.md          ← nimani o'rgandingiz
-  COSTS.md             ← vaqt, tokenlar, pul: loyiha qanchaga tushdi
-  PROGRESS.md          ← o'sish statistikasi
-projects/              ← loyiha g'oyalari va asosiy topshiriq
-guide/                 ← har faza uchun qo'llanma
-scripts/               ← hooklar: prompt logger, xavfsizlik, hujjat tekshiruvi, statistika
-```
-
-## Topshiriq va topshirish
-
-Asosiy topshiriq: **[projects/mall-portal](projects/mall-portal/README.md)** — real buyurtmachi bilan bo'lgan suhbat asosida savdo markazi uchun onlayn portal.
-Hamma bir xil loyihani qiladi, lekin har kimning yechimi, dizayni va qarashi o'zgacha bo'ladi.
-
-**1–2 hafta ichida** natijani yuboring: [SUBMISSION.md](SUBMISSION.md).
-Eng yaxshi ishlar mualliflari Mohirdev jamoasiga taklif qilinishi mumkin.
-
-Keyin to'xtamang: [projects/SUGGESTED_PROJECTS.md](projects/SUGGESTED_PROJECTS.md) dan yana 3–4 ta loyiha tanlang. Har biri bilimingizdagi **boshqa** bo'shliqni to'ldirsin.
-
----
-
-<sub>Shablonni o'zgartirmoqchi bo'lsangiz, qoidalarni faqat `AGENTS.md` da tahrirlang.</sub>
+<sub>Built with the Mohirdev end-to-end template, see <a href="guide/README.md">guide/README.md</a>.</sub>

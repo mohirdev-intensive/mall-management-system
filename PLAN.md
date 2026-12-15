@@ -51,7 +51,9 @@ Har versiya: alohida ishlaydi, deploy qilinadi, bot orqali ochiladi, `VERSION` +
 | 2026-12-15 | PLAN.md qo'shildi | `5e7c98c` |
 | 2026-12-15 | Faza 2: RESEARCH.md — 7 ta o'xshash loyiha, 3 ta stack, bepul hosting limitlari, tavsiya | `86a025d` |
 | 2026-12-15 | RESEARCH.md 2-qism: 4 ta Toshkent markazi (TCM da xarita bor — xulosa tuzatildi), Alpine.js, bot jarayoni, always-on hosting, webhook qayta yuborish | `9c155c8` |
-| 2026-12-15 | Research tasdiqlandi; stack va hosting qarorlari | commit qilinmagan |
+| 2026-12-15 | Research tasdiqlandi; stack va hosting qarorlari | `18b82a1` |
+| 2026-12-15 | Faza 3: ARCHITECTURE.md, STAGES.md (Stage 1a = 0.0.1 qo'shildi), mockup (2 palitra × yorug'/qorong'i), README | commit qilinmagan |
+| 2026-12-15 | Palitra B tanlandi; Manrope shrifti loyiha ichida; 3 ta logo varianti, 2-variant (xarita belgisi) tanlandi | shu commit |
 
 ## Faza 2 — Research rejasi (bajarildi, natija: `docs/RESEARCH.md`)
 **Maqsad:** stack va yechimlarni taklif qilishdan oldin faktlarni yig'ish. Har bir fakt manba havolasi va tekshirilgan sana bilan.

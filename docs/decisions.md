@@ -11,6 +11,31 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-15 — Logo: variant 2 (gold map pin with a "G" on a midnight-blue circle)
+Why: Developer's choice after comparing three variants in Telegram light and dark mode, as avatar and as favicon (OPEN_QUESTIONS #21). The pin says "find it on the map", which is GoodBuy's main job (PRD F5). `docs/design/logo.svg` and `icon.svg` are copies of variant 2, produced by `make_logos.py` (`CHOSEN = 2`).
+Rejected: Variant 1 (shopping bag — generic for shops), variant 3 (gold tile — the extra dot is noisy at 16 px).
+Revisit when: the stakeholder provides an official logo.
+
+## 2026-12-15 — Brand font Manrope, self-hosted; logo text converted to vector paths
+Why: Developer asked for a bolder, distinct wordmark and for any external font to be bundled so pages do not slow down. Manrope (SIL OFL 1.1, free to bundle) has weights 200–800 and Latin + Cyrillic. Subset to the needed characters as one variable WOFF2: 164 KB → 32 KB, loaded in 8 ms from the local server, no request to another site. In the logo SVGs the text is turned into paths by `docs/design/make_logos.py`, so the logo looks the same as a favicon or Telegram avatar where the font is not installed.
+Rejected: Google Fonts CDN link (extra DNS + connection to a third party, privacy); system fonts only (the wordmark would look different on every phone); hand-drawn logo paths (cannot be regenerated after a colour change).
+Revisit when: the UI needs a character outside the subset (re-run pyftsubset), or a designer delivers a final logo.
+
+## 2026-12-15 — Palette B (midnight blue) chosen, with a gold accent for the brand
+Why: Developer's choice after comparing A and B in Telegram light and dark mode (OPEN_QUESTIONS #20). Gold is used only in the logo ("Buy", icon) so the brand stands out from the blue UI; the map highlight stays red.
+Rejected: Palette A (ivory + gold).
+Revisit when: the stakeholder gives brand colours.
+
+## 2026-12-15 — Design mockups as static HTML in docs/design/; two palettes, each in Telegram light and dark mode
+Why: Developer's choice: the mockup lives in the repo (SUBMISSION.md accepts docs/design/), no artifact for now. The developer has no brand colour yet, so the mockup shows two palettes (A ivory + gold, B midnight blue) in light and dark mode, because the Mini App inherits Telegram's theme. The map highlight stays red in every variant (PRD F5).
+Rejected: Figma (decided earlier); a single palette chosen by the AI (the colour is the developer's call).
+Revisit when: the developer picks a palette (OPEN_QUESTIONS #20).
+
+## 2026-12-15 — Cold-start check covers both the site and the bot /start reply; threshold 5 s
+Why: Developer confirmed the threshold (first open after ≥1 hour idle, median of 3 tries) and asked to measure the bot too, because the bot runs in the same sleeping service and is the first thing a Telegram user sees. Supersedes the ASSUMPTION in the hosting entry below.
+Rejected: Measuring only the website.
+Revisit when: the first deploy (v0.0.1) gives real numbers.
+
 ## 2026-12-15 — Hosting: start on free Koyeb + Neon; measure the cold start; move to Railway Hobby (~$5/month) before submission if the delay is noticeable
 Why: Developer's decision after research (RESEARCH.md §3.1, §3.3). Koyeb free gives one always-free web service (enough, because the bot runs inside Django) but sleeps after ~1 hour idle (forum data, unverified); Neon keeps the database alive (Render free Postgres expires after 30 days). Railway Hobby ($5/month incl. $5 usage) never sleeps. This keeps "free tools only" for now and only spends money if a measurement shows a real problem. "Noticeable" threshold: ASSUMPTION — first open after ≥1 hour idle takes more than 5 seconds, median of 3 tries (waits for the developer's confirmation).
 Rejected: Render free (sleeps after 15 min, ~1 min wake-up); Oracle Always Free VM (always on and free, but ~1 day of Linux setup in a 12-day plan); paying from day one (no evidence yet that it is needed).

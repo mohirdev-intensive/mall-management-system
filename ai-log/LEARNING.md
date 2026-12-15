@@ -14,6 +14,40 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-15 — Shriftni loyiha ichiga qo'shish (self-hosting) va subset
+- **Faza / stage:** Faza 3 (logo, mockup)
+- **Qaror / vaziyat:** Manrope shrifti Google Fonts saytidan ulanmadi, balki `docs/design/fonts/` ga qo'shildi. `pyftsubset` bilan faqat kerakli harflar (lotin, o'zbek/rus kirill) qoldirildi va WOFF2 ga siqildi: 164 KB → 32 KB. `font-display: swap` va `<link rel="preload">`.
+- **Nega:** Tashqi shrift = boshqa saytga qo'shimcha ulanish (DNS + TLS), sekin internetda kechikadi va foydalanuvchi ma'lumoti uchinchi tomonga ketadi. `swap` — shrift kelguncha matn tizim shriftida ko'rinadi, bo'sh joy qolmaydi. Litsenziya (OFL 1.1) shriftni loyihaga qo'shishga ruxsat beradi — `OFL.txt` yonida turishi shart.
+- **Muqobil:** Google Fonts havolasi — eng oson, lekin yuqoridagi kamchiliklar bilan.
+- **Tekshiruv savoli:** `font-display: swap` bo'lmasa, sekin internetda foydalanuvchi nimani ko'radi?
+- **Holat:** needs review
+
+## 2026-12-15 — Logo matnini vektor chiziqlarga (path) aylantirish
+- **Faza / stage:** Faza 3 (logo)
+- **Qaror / vaziyat:** `make_logos.py` "GoodBuy" va shiorni shriftdan `<path>` ga aylantiradi; logo SVG faylida shrift kerak emas.
+- **Nega:** Favicon, bot avatari, boshqa saytlarda shrift o'rnatilmagan bo'ladi — `<text>` ishlatilsa, logo boshqa shriftda chiqadi. Skript bo'lgani uchun rang yoki shrift o'zgarsa, logo bir buyruq bilan qayta yasaladi. Bonus topilma: SVG atributida `fill="var(--x)"` ishlamaydi, `style="fill:var(--x)"` kerak.
+- **Muqobil:** Figma/Illustrator da qo'lda chizish — chiroyliroq bo'lishi mumkin, lekin qayta yasash qo'lda.
+- **Tekshiruv savoli:** Nega logo SVG ichida `<text>` emas, `<path>` ishlatdik?
+- **Javob (2026-12-15):** "`<text>` shriftga bog'liq — shrift bo'lmasa logo boshqa shriftda chiqib buziladi; `<path>` da harflar shakl sifatida chizilgan, hamma joyda bir xil" — to'g'ri.
+- **Holat:** understood
+
+## 2026-12-15 — Webhook ni secret_token bilan himoyalash
+- **Faza / stage:** Faza 3 (ARCHITECTURE.md §4.2, §5)
+- **Qaror / vaziyat:** `setWebhook` da `secret_token` beriladi; Telegram har so'rovda uni `X-Telegram-Bot-Api-Secret-Token` sarlavhasida qaytaradi; view uni tekshiradi, noto'g'ri bo'lsa 403.
+- **Nega:** `/bot/webhook/` — ochiq internet manzili. Sarlavha tekshirilmasa, istalgan odam soxta "xabar" yuborib botni ishlatishi mumkin.
+- **Muqobil:** URL ichiga yashirin yo'l qo'yish (Telegram FAQ da bor) — ishlaydi, lekin URL loglarda ko'rinib qolishi mumkin.
+- **Tekshiruv savoli:** Webhook ga kelgan so'rov rostdan Telegramdan ekanini qanday bilamiz?
+- **Javob (2026-12-15):** "Telegram har so'rovda setWebhook da bergan maxfiy kalitni yuboradi, server tekshiradi, noto'g'ri bo'lsa 403; kalit .env da" — to'liq va to'g'ri.
+- **Holat:** understood
+
+## 2026-12-15 — CSS o'zgaruvchilari bilan palitra va yorug'/qorong'i rejim
+- **Faza / stage:** Faza 3 (mockup)
+- **Qaror / vaziyat:** Mockupda barcha ranglar `--bg`, `--text`, `--accent` kabi CSS o'zgaruvchilarida; palitra va mavzu `<html data-palette data-theme>` atributi bilan almashadi.
+- **Nega:** Rang bitta joyda o'zgaradi, butun sahifa yangilanadi. Mini App da shu o'zgaruvchilarni Telegram bergan `--tg-theme-*` ranglariga ulash oson bo'ladi.
+- **Muqobil:** Har element uchun rangni qo'lda yozish — 4 ta variant uchun 4 marta takror kod.
+- **Tekshiruv savoli:** Foydalanuvchi Telegramni qorong'i rejimga o'tkazsa, Mini App ranglari qanday o'zgaradi?
+- **Holat:** needs review
+
 ## 2026-12-15 — Hook nima va exit code nima uchun muhim
 - **Faza / stage:** Faza 1 (shablonni sozlash)
 - **Qaror / vaziyat:** `security_check.py` hooki `python3` bilan chaqirilardi, lekin Windows kompyuterda faqat `python` bor. Hook ishlamay qolgan va kodga yozilgan API kalitlarni bloklamayotgan edi. `if command -v python3 ...; then python3 ...; else python ...; fi` ko'rinishiga o'zgartirildi.
