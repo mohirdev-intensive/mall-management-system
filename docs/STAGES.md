@@ -1,14 +1,81 @@
 # Rivojlanish bosqichlari (Stages)
 
-> Faza 3 da tuziladi. Har bosqich 1–3 kunlik ish. Har bosqich oxirida: VERSION + CHANGELOG + `docs_check.py` + git tag.
+> Faza 3 da tuzildi (2026-12-15). Asos: `PRD.md` 0.3 §9, `ARCHITECTURE.md`. Muddat: 2026-12-26, kuniga 7–8 soat.
+> Har bosqich oxirida: deploy → bot orqali ochib tekshirish → `VERSION` + `CHANGELOG` + `docs_check.py` + git tag.
+> Har kichik qadamdan keyin commit (AGENTS.md §7).
 
-## Stage 1 — <nomi> · 0.1.0
-**Maqsad:**
+| Stage | Versiya | Nomi | Sana | PRD |
+|---|---|---|---|---|
+| 1a | 0.0.1 | Skelet, birinchi deploy, bot + Mini App | 17-dek | F6 |
+| 1b | 0.1.0 | Topish va ko'rsatish | 18–20-dek | F1–F5 |
+| 2 | 0.2.0 | Aksiyalar va Telegram | 21–22-dek | F7–F10 |
+| 3 | 0.3.0 | Boshqaruv | 23–25-dek | F11, F12, F14–F17 |
+| — | — | Yakun: README, DEPLOY, PORTFOLIO, video | 26-dek | — |
+
+Nega 1a alohida: PRD dagi v0.1.0 4 kunlik, AGENTS.md esa bosqichni 1–3 kun deydi. Eng xavfli qism (birinchi deploy,
+webhook, cold start o'lchovi) birinchi kuniyoq tekshiriladi. 0.0.1 — SemVer da 0.x davri, PRD dagi 3 ta versiya raqamlari o'zgarmaydi.
+
+## Stage 1a — Skelet, birinchi deploy, bot · 0.0.1
+**Maqsad:** bo'sh, lekin internetda ishlaydigan GoodBuy: sayt ochiladi, bot `/start` ga javob beradi va Mini App ni ochadi.
 **Vazifalar:**
-- [ ]
-**Tayyor deb hisoblanadi (Definition of Done):**
-- [ ] ishlaydi va tekshirildi
-- [ ] testlar bor
-- [ ] VERSION = 0.1.0, CHANGELOG yozildi, `git tag -a v0.1.0`
+- [ ] Django 6.1 loyiha, `stores` va `bot` ilovalari, `requirements.txt`, `.env.example`
+- [ ] Settings `.env` dan; `DEBUG=False` productionda; WhiteNoise
+- [ ] `base.html` + bosh sahifa skeleti (GoodBuy, shior, manzil, ish vaqti) — tanlangan palitra bilan
+- [ ] `/health/` → `200` va versiya
+- [ ] Neon da database, lokal Postgres yoki Neon branch bilan ishlash
+- [ ] Koyeb ga deploy (GitHub dan), `DJANGO_ALLOWED_HOSTS`
+- [ ] BotFather da bot; `setWebhook` + `secret_token`; `/start` → salom + "GoodBuy ni ochish" (web_app tugma); menyu tugmasi
+- [ ] `docs/DEPLOY.md` 1-versiya: qadamlar va rollback (oldingi deploy ga qaytish)
+- [ ] Cold start o'lchovi boshlanadi: sayt va bot `/start`, ≥1 soat kutib, 3 marta
+**Testlar:** `/health/` 200; webhook noto'g'ri `secret_token` bilan → 403; to'g'ri bilan → 200.
+**Tayyor (Definition of Done):**
+- [ ] Jonli havola ochiladi; bot Telegramda GoodBuy ni ochadi
+- [ ] Testlar o'tadi; repoda sir yo'q
+- [ ] VERSION = 0.0.1, CHANGELOG, `git tag -a v0.0.1`
 
-## Stage 2 — <nomi> · 0.2.0
+## Stage 1b — Topish va ko'rsatish · 0.1.0
+**Maqsad:** xaridor do'konni topadi, kartochkasini ko'radi va xaritada qizil bilan ko'radi.
+**Vazifalar:**
+- [ ] Modellar: Floor, Category (sinonimlar), Store (`zone_id`, ish vaqti); migratsiya + `pg_trgm`
+- [ ] Demo ma'lumot: 2 qavat, 10–15 o'ylab topilgan do'kon (`fixtures/demo.json`)
+- [ ] Katalog: kategoriya va qavat filtri (F2)
+- [ ] Qidiruv: normalize + ruscha sinonimlar + kirill→lotin + pg_trgm; HTMX bilan natija (F3)
+- [ ] Kartochka: "hozir ochiq/yopiq", qo'ng'iroq, Telegram, ulashish, "Xaritada ko'rish" (F4)
+- [ ] Qavat SVG lari (2 ta), `map.js`: svg-pan-zoom, qavat almashtirish, zona qizil, zonani bosish → kartochka (F5)
+- [ ] Bosh sahifa to'liq: hero, qidiruv, kategoriyalar (F1)
+- [ ] Mockup dagi dizayn tizimi (palitra, yorug'/qorong'i, Telegram ranglari)
+**Testlar:** "obuv" → oyoq kiyim do'konlari; "кийим" = "kiyim"; noto'g'ri yozilgan nom topiladi; topilmadi holati;
+filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning `zone_id` si SVG da bor.
+**Tayyor:**
+- [ ] PRD F1–F5 qabul mezonlari bajarildi; telefonda (360 px) va Telegram ichida tekshirildi
+- [ ] Lighthouse mobil o'lchandi (maqsad ≥80)
+- [ ] VERSION = 0.1.0, CHANGELOG, README skrinshotlari, `git tag -a v0.1.0`
+
+## Stage 2 — Aksiyalar va Telegram · 0.2.0
+**Maqsad:** aksiyalar, botning to'liq menyusi, 3 til, SEO.
+**Vazifalar:**
+- [ ] Promotion modeli, aksiyalar sahifasi, bosh sahifa bloki, muddati o'tgani ko'rinmaydi (F7)
+- [ ] Bot menyusi: Do'kon topish, Qavatlar xaritasi, Aksiyalar, Biz haqimizda, Manzil/ish vaqti, Bog'lanish, Til (F8) — **zaxira:** tugmalar Mini App sahifalarini ochadi
+- [ ] Tillar: o'zbek lotin (asosiy), kirill (transliteratsiya), rus (F9) — **zaxira:** rus interfeysi keyinga
+- [ ] SEO: `sitemap.xml`, meta, structured data (F10)
+- [ ] Mini App `initData` serverda tekshirish (F16 qismi)
+**Testlar:** muddati o'tgan aksiya chiqmaydi (sayt va bot); `initData` soxta/eski hash bilan rad etiladi; til almashtirish saqlanadi.
+**Tayyor:** PRD F7–F10 mezonlari; VERSION = 0.2.0, CHANGELOG, `git tag -a v0.2.0`.
+
+## Stage 3 — Boshqaruv · 0.3.0
+**Maqsad:** admin ma'lumotni o'zi yangilaydi; minimal analitika va xavfsizlik.
+**Vazifalar:**
+- [ ] Django admin: do'konlar, qavatlar (zona ↔ do'kon), kategoriyalar, aksiyalar (F11); faqat staff (F12)
+- [ ] Admin rasmlari Cloudinary ga
+- [ ] Audit: `LogEntry` admin da ko'rinadi (F14)
+- [ ] Event yozish (qidiruv, kartochka, aksiya, aloqa) + kunlik hisobot sahifasi (F15)
+- [ ] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17)
+- [ ] Mustaqil review: auth, webhook, initData (AGENTS.md §7)
+**Testlar:** staff bo'lmagan foydalanuvchi admin ga kira olmaydi; ko'p urinish bloklanadi; event yoziladi; hisobot to'g'ri sanaydi.
+**Tayyor:** PRD F11–F17 mezonlari; VERSION = 0.3.0, CHANGELOG, `git tag -a v0.3.0`.
+
+## Yakun — 26-dek
+- [ ] Cold start natijasi bo'yicha qaror (Koyeb qoladi yoki Railway)
+- [ ] README (jonli havola, skrinshotlar), `docs/DEPLOY.md` (rollback bilan)
+- [ ] `PORTFOLIO.md` (dasturchi o'zi), `ai-log/PROGRESS.md`, demo video
+- [ ] Repo public, SUBMISSION.md tekshiruv ro'yxati
