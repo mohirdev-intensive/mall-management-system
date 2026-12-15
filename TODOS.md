@@ -1,12 +1,19 @@
 ## Now
-Phase 4, Stage 1a (0.0.1): live on Render (https://goodbuy-kzdm.onrender.com), bot webhook set (token rotated), hero banner "Xarita", 29 tests pass.
-Next: developer runs cold-start rounds 2-3 (docs/DEPLOY.md); then release 0.0.1.
+Phase 4, Stage 1b (0.1.0) started: catalog, search, store card, floor map. 0.0.1 released (tag local until pushed).
+Next: Stage 1b step 1 — models and demo data; developer runs cold-start rounds 2-3 (docs/DEPLOY.md).
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
 - [ ] Stage 1a: developer uploads the bot avatar in BotFather
-- [ ] Stage 1a: VERSION 0.0.1, CHANGELOG, tag v0.0.1
-- [ ] After the first deploy: measure cold start of the site and of the bot /start reply (3 tries after ≥1 h idle); if the median is above 5 s, move to Railway before submission
+- [ ] Cold start rounds 2-3 (site + bot /start, ≥1 h idle), then choose hosting (OPEN_QUESTIONS #24)
+- [ ] Stage 1b-1: models Floor, Category, Store; migration with pg_trgm; admin
+- [ ] Stage 1b-2: demo data fixture (2 floors, 8 categories with synonyms, 14 stores)
+- [ ] Stage 1b-3: search (normalize, Cyrillic to Latin, Russian synonyms, pg_trgm) with tests
+- [ ] Stage 1b-4: catalog /stores/ with category and floor filters, live search
+- [ ] Stage 1b-5: store card /stores/<slug>/ (open now, call, Telegram, share, show on map)
+- [ ] Stage 1b-6: floor SVGs and /map/ (zoom, floor switch, red zone, zone -> card)
+- [ ] Stage 1b-7: full home page (search, categories), 360 px and Telegram check, Lighthouse
+- [ ] Stage 1b-8: release 0.1.0 (VERSION, CHANGELOG, README screenshots, tag)
 - [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
 - [ ] Make the repo public before submission
 
@@ -16,28 +23,29 @@ Next: developer runs cold-start rounds 2-3 (docs/DEPLOY.md); then release 0.0.1.
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Stage 1a: bot token rotated (developer), setup_bot --url rerun, getMe and getWebhookInfo OK (0.0.0)
-- [x] Stage 1a: home banner variant 1 "Xarita" (3 variants in docs/design/banners.html) (0.0.0)
-- [x] Stage 1a: bot /start opens the Mini App on Render; getWebhookInfo clean (0.0.0)
-- [x] Stage 1a: docs/DEPLOY.md with rollback; setup_bot run and checked with getWebhookInfo (0.0.0)
-- [x] Stage 1a: first deploy on Render; /health/, https redirect, webhook 403, setup_bot --url verified (0.0.0)
-- [x] Stage 1a: local .env on the Neon dev branch, production URL only on Render (0.0.0)
-- [x] Stage 1a: hosting switched to Render free + Neon; render.yaml, build.sh, docs/DEPLOY.md; Render host names read automatically (0.0.0)
-- [x] Stage 1a: Django 6.1.4 skeleton, settings from .env, WhiteNoise, Procfile (0.0.0)
-- [x] Stage 1a: home page in palette B with logo, /health/, Telegram theme script (0.0.0)
-- [x] Stage 1a: bot webhook with secret_token, /start reply with Mini App button, setup_bot command, tests (0.0.0)
-- [x] 3. Planning: docs/ARCHITECTURE.md, docs/STAGES.md, decisions, README, design mockup and logo (0.0.0)
-- [x] Phase 3: logo chosen — variant 2, map pin (0.0.0)
-- [x] Phase 3: palette B chosen; Manrope font bundled; logo variants generated (0.0.0)
-- [x] Phase 3: ARCHITECTURE.md, STAGES.md, design mockup, project README drafted (0.0.0)
-- [x] Phase 3: choose stack and hosting (0.0.0)
-- [x] 2. Research: docs/RESEARCH.md with sources and a recommendation (0.0.0)
-- [x] 1. Brainstorm: docs/brainstorm/01–03, docs/OPEN_QUESTIONS.md, docs/PRD.md 0.3 approved (0.0.0)
-- [x] Fix mentor commands to point to AGENTS.md section 8 (0.0.0)
-- [x] Fork the template (0.0.0)
-- [x] Choose a project: mall-portal, named GoodBuy (0.0.0)
-- [x] Read and analyse all repo files and stakeholder inputs (0.0.0)
-- [x] Fix security_check hook for Windows (python fallback) (0.0.0)
-- [x] Decide MVP modules and version order; Mini App in first release (0.0.0)
-- [x] Decide scope: TZ MVP minus 4 cuts, 3 versions, 12 days (0.0.0)
-- [x] Fix hook scripts to read stdin as UTF-8 (0.0.0)
+- [x] Stage 1a released: VERSION 0.0.1, CHANGELOG, tag v0.0.1 (0.0.1)
+- [x] Stage 1a: bot token rotated (developer), setup_bot --url rerun, getMe and getWebhookInfo OK (0.0.1)
+- [x] Stage 1a: home banner variant 1 "Xarita" (3 variants in docs/design/banners.html) (0.0.1)
+- [x] Stage 1a: bot /start opens the Mini App on Render; getWebhookInfo clean (0.0.1)
+- [x] Stage 1a: docs/DEPLOY.md with rollback; setup_bot run and checked with getWebhookInfo (0.0.1)
+- [x] Stage 1a: first deploy on Render; /health/, https redirect, webhook 403, setup_bot --url verified (0.0.1)
+- [x] Stage 1a: local .env on the Neon dev branch, production URL only on Render (0.0.1)
+- [x] Stage 1a: hosting switched to Render free + Neon; render.yaml, build.sh, docs/DEPLOY.md; Render host names read automatically (0.0.1)
+- [x] Stage 1a: Django 6.1.4 skeleton, settings from .env, WhiteNoise, Procfile (0.0.1)
+- [x] Stage 1a: home page in palette B with logo, /health/, Telegram theme script (0.0.1)
+- [x] Stage 1a: bot webhook with secret_token, /start reply with Mini App button, setup_bot command, tests (0.0.1)
+- [x] 3. Planning: docs/ARCHITECTURE.md, docs/STAGES.md, decisions, README, design mockup and logo (0.0.1)
+- [x] Phase 3: logo chosen — variant 2, map pin (0.0.1)
+- [x] Phase 3: palette B chosen; Manrope font bundled; logo variants generated (0.0.1)
+- [x] Phase 3: ARCHITECTURE.md, STAGES.md, design mockup, project README drafted (0.0.1)
+- [x] Phase 3: choose stack and hosting (0.0.1)
+- [x] 2. Research: docs/RESEARCH.md with sources and a recommendation (0.0.1)
+- [x] 1. Brainstorm: docs/brainstorm/01–03, docs/OPEN_QUESTIONS.md, docs/PRD.md 0.3 approved (0.0.1)
+- [x] Fix mentor commands to point to AGENTS.md section 8 (0.0.1)
+- [x] Fork the template (0.0.1)
+- [x] Choose a project: mall-portal, named GoodBuy (0.0.1)
+- [x] Read and analyse all repo files and stakeholder inputs (0.0.1)
+- [x] Fix security_check hook for Windows (python fallback) (0.0.1)
+- [x] Decide MVP modules and version order; Mini App in first release (0.0.1)
+- [x] Decide scope: TZ MVP minus 4 cuts, 3 versions, 12 days (0.0.1)
+- [x] Fix hook scripts to read stdin as UTF-8 (0.0.1)
