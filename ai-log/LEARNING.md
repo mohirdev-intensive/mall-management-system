@@ -20,7 +20,7 @@
 - **Nega:** Migratsiya — bazaning tuzilishini koddagi modelga moslashtiradigan qadamlar ro'yxati; u git da turadi va har kompyuter/serverda bir xil ishlaydi. Kengaytmani ham migratsiyaga qo'yish "qo'lda bajarishni unutish" xavfini yo'qotadi. "Idempotent" — necha marta ishga tushirsang ham natija bir xil: `seed_demo` ikkinchi marta hech narsa qilmaydi, shuning uchun admin o'zgartirgan ma'lumot deploy da o'chib ketmaydi.
 - **Muqobil:** `loaddata demo` har build da — oddiy, lekin har deploy ma'lumotni qaytadan yozadi.
 - **Tekshiruv savoli:** Agar `build.sh` da `seed_demo` o'rniga `loaddata demo` bo'lsa, Stage 3 da admin do'kon nomini o'zgartirgandan keyin nima bo'ladi?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-16: "loaddata yozuvlarni ID bo'yicha qayta yozadi — o'zgartirilgan nom demo nomiga qaytadi, o'chirilgan do'kon qaytib keladi; seed_demo faqat bo'sh bazaga yuklaydi" — to'liq, o'chirilgan yozuv holatini ham o'zi qo'shdi)
 
 ## 2026-12-15 — SVG ni ekranga moslash: preserveAspectRatio (meet va slice)
 - **Faza / stage:** Faza 4, Stage 1a (bosh sahifa banneri)
