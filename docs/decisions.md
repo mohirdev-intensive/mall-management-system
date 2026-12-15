@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Search: exact matches first, typo tolerance only as a fallback
+Why: With pg_trgm applied to every query, short words matched unrelated stores at any useful threshold: "kofe" brought Classic Men, Gadget Uy, Mini Olam and Urban Look ("kolonka", "ko'ylak", "konstruktor"; tried on the demo data 2026-12-16). So stores are found by name, "what it sells" and category (Russian/Cyrillic synonyms after normalisation), ranked name > sells > category; only when that finds nothing, typos are tried: a category word almost the same (difflib ratio ≥ 0.85, words of 5+ letters: "kosmetka") and pg_trgm word similarity ≥ 0.4 on name/sells ("nova shos", "tecpoint").
+Rejected: pg_trgm always on (false matches above); full-text search with a Russian/Uzbek dictionary (PostgreSQL has no Uzbek dictionary; overkill for 14 stores).
+Revisit when: real data has hundreds of stores, or analytics (Stage 3) shows common queries that return nothing.
+
 ## 2026-12-16 — Demo data: invented store names, contacts that reach no one, loaded on deploy by seed_demo
 Why: The mall is made up (earlier entry), so store names are invented too ("Nova Shoes", not real brands): a real brand in a fake mall would suggest a partnership that does not exist. PRD F3's example "nike → Nike" is therefore tested as "nova → Nova Shoes" (ASSUMPTION, PRD.md). Phones use the "000" block and every Telegram link opens our own bot, so a tester never calls or messages a stranger. Render free has no shell, so `build.sh` runs `seed_demo`, which loads `demo.json` only when the store table is empty — a later deploy never overwrites admin edits (Stage 3).
 Rejected: `loaddata demo` on every build (would reset admin changes); a data migration (demo data would live forever in the schema history).

@@ -102,7 +102,8 @@ sequenceDiagram
   participant P as PostgreSQL
   U->>D: "obuv" yozadi (HTMX, 300 ms kutib)
   D->>D: normalize: kichik harf, kirill→lotin, sinonim → "oyoq-kiyim"
-  D->>P: kategoriya + pg_trgm (name, sells)
+  D->>P: nom / sotadi / kategoriya (icontains)
+  D->>P: hech narsa yo'q bo'lsa: xato yozuv — sinonimga yaqin so'z, pg_trgm (name, sells)
   P-->>D: do'konlar
   D-->>U: natijalar bo'lagi (HTML)
   U->>D: kartochka /stores/nova-shoes/

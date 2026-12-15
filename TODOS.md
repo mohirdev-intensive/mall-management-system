@@ -1,12 +1,11 @@
 ## Now
 Phase 4, Stage 1b (0.1.0) started: catalog, search, store card, floor map. 0.0.1 released (tag local until pushed).
-Next: Stage 1b step 3 — search; developer runs cold-start rounds 2-3 (docs/DEPLOY.md).
+Next: Stage 1b step 4 — catalog page with live search (needs HTMX file, ask first); developer runs cold-start rounds 2-3 (docs/DEPLOY.md).
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
 - [ ] Stage 1a: developer uploads the bot avatar in BotFather
 - [ ] Cold start rounds 2-3 (site + bot /start, ≥1 h idle), then choose hosting (OPEN_QUESTIONS #24)
-- [ ] Stage 1b-3: search (normalize, Cyrillic to Latin, Russian synonyms, pg_trgm) with tests
 - [ ] Stage 1b-4: catalog /stores/ with category and floor filters, live search
 - [ ] Stage 1b-5: store card /stores/<slug>/ (open now, call, Telegram, share, show on map)
 - [ ] Stage 1b-6: floor SVGs and /map/ (zoom, floor switch, red zone, zone -> card)
@@ -21,6 +20,7 @@ Next: Stage 1b step 3 — search; developer runs cold-start rounds 2-3 (docs/DEP
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1b-3: search (normalize, Cyrillic to Latin, Russian synonyms, typo fallback), 60 tests (0.1.0)
 - [x] Stage 1b-1: models Floor, Category, Store; migration with pg_trgm; admin (0.1.0)
 - [x] Stage 1b-2: demo data (2 floors, 8 categories, 14 stores), seed_demo on deploy, 42 tests (0.1.0)
 - [x] Stage 1a released: VERSION 0.0.1, CHANGELOG, tag v0.0.1 (0.0.1)

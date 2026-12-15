@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — Qidiruv: normalizatsiya, sinonimlar va "fallback" xato yozuv
+- **Faza / stage:** Faza 4, Stage 1b-3 (`stores/search.py`)
+- **Qaror / vaziyat:** Qidiruv 4 qadam: (1) so'zni bitta ko'rinishga keltirish — kichik harf, bitta apostrof, kirill → lotin; (2) kategoriya sinonimlari ("obuv" → Oyoq kiyim); (3) nom / sotadi / kategoriya bo'yicha topish va tartiblash; (4) hech narsa topilmasa — xato yozilgan so'zni taxmin qilish (difflib va pg_trgm).
+- **Nega:** Bazada matn faqat lotinda, sinonimlar ham shu funksiyadan o'tadi — shuning uchun "обувь", "obuv", "OBUV" bitta so'zga aylanadi va solishtirish oddiy bo'ladi. pg_trgm so'zni 3 harfli bo'laklarga ajratib o'xshashlikni o'lchaydi; qisqa so'zlarda ("kofe" ~ "kolonka") adashadi, shuning uchun u faqat zaxira (fallback) sifatida ishlaydi. Qidiruv matni ORM ga parametr sifatida beriladi — SQL injection bo'lmaydi (testda `'; DROP TABLE` tekshirilgan).
+- **Muqobil:** PostgreSQL full-text search — lug'at kerak, o'zbek lug'ati yo'q; Elasticsearch — 14 do'kon uchun juda katta.
+- **Tekshiruv savoli:** Nega "kofe" qidirilganda pg_trgm ni har doim ishlatmadik, va "nova shos" baribir qanday topiladi?
+- **Holat:** needs review
+
 ## 2026-12-16 — Migratsiya, PostgreSQL kengaytmasi (pg_trgm) va "idempotent" seed
 - **Faza / stage:** Faza 4, Stage 1b-1/1b-2
 - **Qaror / vaziyat:** Birinchi migratsiya `TrigramExtension()` bilan boshlanadi — u bazaga `pg_trgm` ni o'rnatadi. Demo ma'lumot `seed_demo` buyrug'i bilan har deploy da chaqiriladi, lekin faqat bo'sh bazaga yuklanadi.
