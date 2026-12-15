@@ -2,10 +2,12 @@ from django.contrib import admin
 from django.urls import path
 
 from bot.views import webhook
-from stores.views import health, home
+from stores.views import catalog, health, home, store_detail
 
 urlpatterns = [
     path("", home, name="home"),
+    path("stores/", catalog, name="catalog"),
+    path("stores/<slug:slug>/", store_detail, name="store_detail"),
     path("health/", health, name="health"),
     path("bot/webhook/", webhook, name="bot-webhook"),
     path("admin/", admin.site.urls),

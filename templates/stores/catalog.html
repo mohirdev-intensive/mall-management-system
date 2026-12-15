@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Do'konlar — GoodBuy{% endblock %}
+{% block description %}GoodBuy savdo markazidagi barcha do'konlar: qidiruv, kategoriya va qavat bo'yicha.{% endblock %}
+{% block head %}<script src="{% static 'js/htmx.min.js' %}" defer></script>{% endblock %}
+{% block content %}
+<header class="bar">
+  <a class="back" href="{% url 'home' %}" aria-label="Bosh sahifa">‹</a>
+  <h1>Do'konlar</h1>
+</header>
+
+<form class="pad finder" role="search" action="{% url 'catalog' %}" method="get"
+      hx-get="{% url 'catalog' %}" hx-target="#results" hx-push-url="true" hx-indicator="#results"
+      hx-trigger="input changed delay:300ms from:#q, change from:.chips, submit">
+  <label class="sr" for="q">Do'kon yoki mahsulot</label>
+  <input id="q" class="search" type="search" name="q" value="{{ q }}" maxlength="60" autocomplete="off"
+         placeholder="Masalan: obuv, telefon, kofe" enterkeyhint="search">
+
+  <div class="chips" role="radiogroup" aria-label="Kategoriya">
+    <label class="chip"><input type="radio" name="category" value="" {% if not category %}checked{% endif %}><span>Hammasi</span></label>
+    {% for c in categories %}
+    <label class="chip"><input type="radio" name="category" value="{{ c.slug }}" {% if category == c.slug %}checked{% endif %}><span>{{ c.name_uz }}</span></label>
+    {% endfor %}
+  </div>
+  <div class="chips" role="radiogroup" aria-label="Qavat">
+    <label class="chip"><input type="radio" name="floor" value="" {% if not floor %}checked{% endif %}><span>Barcha qavatlar</span></label>
+    {% for f in floors %}
+    <label class="chip"><input type="radio" name="floor" value="{{ f.number }}" {% if floor == f.number|stringformat:"d" %}checked{% endif %}><span>{{ f.name }}</span></label>
+    {% endfor %}
+  </div>
+  <noscript><button class="btn" type="submit">Ko'rsatish</button></noscript>
+</form>
+
+<section id="results" class="pad" aria-live="polite">
+  {% include "stores/partials/results.html" %}
+</section>
+{% endblock %}

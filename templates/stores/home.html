@@ -11,7 +11,13 @@
 <div class="pad">
   <h1>{% include "partials/logo.html" %}</h1>
 
-  <p class="soon"><b>Tez kunda:</b> do'konni nomi yoki "nima sotadi" bo'yicha qidirish va qavat xaritasida ko'rish.</p>
+  <form class="finder home-find" role="search" action="{% url 'catalog' %}" method="get">
+    <label class="sr" for="q">Do'kon yoki mahsulot</label>
+    <input id="q" class="search" type="search" name="q" maxlength="60" placeholder="Masalan: obuv, telefon, kofe" enterkeyhint="search">
+  </form>
+  <p class="all"><a href="{% url 'catalog' %}">Barcha do'konlar →</a></p>
+
+  <p class="soon"><b>Tez kunda:</b> do'konni qavat xaritasida ko'rish.</p>
 
   <h2 class="h2">Savdo markazi</h2>
   <div class="info">

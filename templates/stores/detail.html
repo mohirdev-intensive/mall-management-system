@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load stores_tags %}
+{% block title %}{{ store.name }} — GoodBuy{% endblock %}
+{% block description %}{{ store.name }}: {{ store.category.name_uz }}, {{ store.floor.name }}. {{ store.description_uz|truncatechars:120 }}{% endblock %}
+{% block content %}
+<header class="bar">
+  <a class="back" href="{% url 'catalog' %}" aria-label="Do'konlar">‹</a>
+  <h1>{{ store.name }}</h1>
+</header>
+<div class="pad">
+  <div class="card-top"><span class="badge-ic big">{% icon store.category.icon 34 %}</span>
+    <div><b>{{ store.category.name_uz }}</b><small>{{ store.floor.name }}</small></div></div>
+  {% if store.description_uz %}<p class="desc">{{ store.description_uz }}</p>{% endif %}
+  <div class="info">
+    <div><span>Holat</span>{% if open_now %}<b class="open">● Hozir ochiq</b>{% else %}<b class="closed">● Hozir yopiq</b>{% endif %}</div>
+    <div><span>Ish vaqti</span><b>{{ store.opens_at|time:"H:i" }}–{{ store.closes_at|time:"H:i" }}</b></div>
+    {% if store.sells %}<div><span>Nima sotadi</span><b>{{ store.sells }}</b></div>{% endif %}
+  </div>
+</div>
+{% endblock %}

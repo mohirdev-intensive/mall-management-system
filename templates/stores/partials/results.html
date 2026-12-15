@@ -1,0 +1,19 @@
+{% load stores_tags %}
+{% if result.stores %}
+  <p class="count">{{ result.stores|length }} ta do'kon{% if result.categories %} · {% for c in result.categories %}{{ c.name_uz }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+  <ul class="list">
+  {% for s in result.stores %}
+    <li><a class="row" href="{{ s.get_absolute_url }}">
+      <span class="badge-ic">{% icon s.category.icon %}</span>
+      <span class="txt"><b>{{ s.name }}</b><small>{{ s.category.name_uz }} · {{ s.floor.name }}</small></span>
+      {% if s.is_open %}<em class="open">Ochiq</em>{% else %}<em class="closed">Yopiq</em>{% endif %}
+    </a></li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <div class="empty">
+    <b>Topilmadi</b>
+    <p>«{{ q }}» bo'yicha do'kon yo'q. Kategoriyani tanlab ko'ring:</p>
+    <div class="cats">{% for c in categories %}<a href="{% url 'catalog' %}?category={{ c.slug }}">{% icon c.icon 18 %}{{ c.name_uz }}</a>{% endfor %}</div>
+  </div>
+{% endif %}
