@@ -45,8 +45,30 @@
 4. Har versiya git tegi bilan (`v0.0.1`, ...) — qaysi commitga qaytishni teg ko'rsatadi.
 
 ## Cold start o'lchovi (decisions.md: chegara 5 s)
-≥1 soat ishlatilmagandan keyin 3 marta: (a) sayt — `/` birinchi javob vaqti, (b) bot — `/start` yuborilgandan javobgacha.
-Natijalar shu yerga yoziladi. Median > 5 s bo'lsa — topshirishdan oldin uxlamaydigan hostingga (Railway Hobby ~$5/oy) o'tish.
+Savol: servis uxlab qolgandan keyin birinchi foydalanuvchi qancha kutadi — saytda va botda.
 
-| Sana | Sayt (s) | Bot /start (s) | Izoh |
-|---|---|---|---|
+**Bitta urinish (raund):**
+1. **Uxlatish:** saytni ham, botni ham **kamida 1 soat** ishlatmang (Render 15 daqiqadan keyin uxlatadi, 1 soat — ishonch uchun).
+   Bu vaqtda saytni brauzerda ochmang, botga yozmang, `setup_bot` ni ishlatmang — har biri servisni uyg'otadi.
+2. **Tayyorlanish:** telefonda Telegram'da bot chatini va sekundomerni oching; kompyuterda PowerShell oynasini oching va buyruqni yozib qo'ying (Enter bosmang):
+   ```powershell
+   curl.exe -s -o NUL -w "sayt: %{http_code} %{time_total} s`n" https://goodbuy-kzdm.onrender.com/
+   ```
+3. **Bir vaqtda:** PowerShell'da Enter → shu zahoti telefonda `/start` yuboring va sekundomerni bosing.
+   Ikkalasi bir xil uxlab yotgan servisga tushadi, shuning uchun bitta raundda ikkala o'lchov ham "sovuq" bo'ladi.
+   (Ketma-ket qilsangiz, birinchisi servisni uyg'otadi va ikkinchisi tez chiqadi — noto'g'ri natija.)
+4. **Bot:** "GoodBuy ga xush kelibsiz" javobi chiqqanda sekundomerni to'xtating (0.5 s gacha yaxlitlang).
+   2 daqiqada javob kelmasa — "javob yo'q" deb yozing (Telegram uzoq kutmaydi; bu ham natija).
+5. **Sayt:** PowerShell chiqargan `time_total` — butun sahifa kelguncha soniyalar. Kod 200 bo'lishi kerak.
+6. Jadvalga yozing. Keyingi raund — yana kamida 1 soat tanaffusdan keyin. Jami **3 raund**.
+
+**Natija:** har ustun uchun 3 qiymatning o'rtadagisi (median). Median > 5 s → topshirishdan oldin uxlamaydigan hosting
+(Railway Hobby ~$5/oy) ga o'tish, decisions.md ga yangi yozuv. ≤ 5 s → Render qoladi.
+Taqqoslash uchun "issiq" qiymat: raunddan keyin 10 s ichida curl buyrug'ini yana bir marta ishga tushiring va izohga yozing.
+
+| # | Sana va vaqt | Necha soat tanaffus | Sayt (s) | Bot /start (s) | Issiq sayt (s) | Izoh |
+|---|---|---|---|---|---|---|
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
+| **Median** | | | | | | |

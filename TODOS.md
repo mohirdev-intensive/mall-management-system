@@ -1,11 +1,10 @@
 ## Now
 Phase 4, Stage 1a (0.0.1): live on Render (https://goodbuy-kzdm.onrender.com), bot webhook set, 28 tests pass.
-Next: rotate the bot token (it was printed once), developer checks the build log and /start; then cold-start measurement and release 0.0.1.
+Next: rotate the bot token if not done; developer runs 3 cold-start rounds (docs/DEPLOY.md); then release 0.0.1.
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
 - [ ] Stage 1a: rotate the bot token in @BotFather, update .env and Render, rerun setup_bot --url
-- [ ] Stage 1a: developer checks the Render build log (collectstatic, migrate reached Neon) and /start -> Mini App
 - [ ] Stage 1a: developer uploads the bot avatar in BotFather
 - [ ] Stage 1a: VERSION 0.0.1, CHANGELOG, tag v0.0.1
 - [ ] After the first deploy: measure cold start of the site and of the bot /start reply (3 tries after ≥1 h idle); if the median is above 5 s, move to Railway before submission
@@ -18,6 +17,7 @@ Next: rotate the bot token (it was printed once), developer checks the build log
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1a: bot /start opens the Mini App on Render; getWebhookInfo clean (0.0.0)
 - [x] Stage 1a: docs/DEPLOY.md with rollback; setup_bot run and checked with getWebhookInfo (0.0.0)
 - [x] Stage 1a: first deploy on Render; /health/, https redirect, webhook 403, setup_bot --url verified (0.0.0)
 - [x] Stage 1a: local .env on the Neon dev branch, production URL only on Render (0.0.0)
