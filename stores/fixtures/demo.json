@@ -1,0 +1,410 @@
+[
+ {
+  "model": "stores.floor",
+  "pk": 1,
+  "fields": {
+   "number": 1,
+   "name": "1-qavat",
+   "svg": "floors/floor-1.svg"
+  }
+ },
+ {
+  "model": "stores.floor",
+  "pk": 2,
+  "fields": {
+   "number": 2,
+   "name": "2-qavat",
+   "svg": "floors/floor-2.svg"
+  }
+ },
+ {
+  "model": "stores.category",
+  "pk": 1,
+  "fields": {
+   "slug": "kiyim",
+   "name_uz": "Kiyim",
+   "name_ru": "Одежда",
+   "icon": "kiyim",
+   "synonyms": "kiyim-kechak, odejda, одежда, ko'ylak, shim, kurtka, futbolka, palto, платье, рубашка, джинсы, куртка",
+   "order": 1
+  }
+ },
+ {
+  "model": "stores.category",
+  "pk": 2,
+  "fields": {
+   "slug": "oyoq-kiyim",
+   "name_uz": "Oyoq kiyim",
+   "name_ru": "Обувь",
+   "icon": "poyabzal",
+   "synonyms": "poyabzal, obuv, обувь, tufli, туфли, krossovka, krossovki, кроссовки, etik, sapogi, сапоги, shippak",
+   "order": 2
+  }
+ },
+ {
+  "model": "stores.category",
+  "pk": 3,
+  "fields": {
+   "slug": "texnika",
+   "name_uz": "Texnika",
+   "name_ru": "Техника",
+   "icon": "texnika",
+   "synonyms": "elektronika, электроника, telefon, телефон, smartfon, noutbuk, ноутбук, naushnik, наушники, gadjet, zaryadka",
+   "order": 3
+  }
+ },
+ {
+  "model": "stores.category",
+  "pk": 4,
+  "fields": {
+   "slug": "kafe",
+   "name_uz": "Kafe va taomlar",
+   "name_ru": "Кафе и еда",
+   "icon": "kafe",
+   "synonyms": "kafe, кафе, ovqat, taom, eda, еда, kofe, кофе, choy, чай, restoran, ресторан, fastfud, osh, plov, плов",
+   "order": 4
+  }
+ },
+ {
+  "model": "stores.category",
+  "pk": 5,
+  "fields": {
+   "slug": "sovga",
+   "name_uz": "Sovg'alar",
+   "name_ru": "Подарки",
+   "icon": "sovg'a",
+   "synonyms": "sovg'a, podarok, podarki, подарки, подарок, gul, цветы, suvenir, сувенир, otkritka, открытка",
+   "order": 5
+  }
+ },
+ {
+  "model": "stores.category",
+  "pk": 6,
+  "fields": {
+   "slug": "gozallik",
+   "name_uz": "Go'zallik",
+   "name_ru": "Косметика",
+   "icon": "go'zallik",
+   "synonyms": "kosmetika, косметика, atir, parfyum, парфюм, duxi, духи, pomada, помада, krem, крем, upa-elik",
+   "order": 6
+  }
+ },
+ {
+  "model": "stores.category",
+  "pk": 7,
+  "fields": {
+   "slug": "bolalar",
+   "name_uz": "Bolalar uchun",
+   "name_ru": "Детский мир",
+   "icon": "bolalar",
+   "synonyms": "bolalar, detskiy, detskie, детский, детские, o'yinchoq, igrushki, игрушки, bolalar kiyimi, коляска",
+   "order": 7
+  }
+ },
+ {
+  "model": "stores.category",
+  "pk": 8,
+  "fields": {
+   "slug": "sumka",
+   "name_uz": "Sumka va aksessuar",
+   "name_ru": "Сумки и аксессуары",
+   "icon": "sumka",
+   "synonyms": "sumka, сумка, aksessuar, аксессуары, ryukzak, рюкзак, kamar, ремень, hamyon, koshelek, кошелек, soat, часы",
+   "order": 8
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 1,
+  "fields": {
+   "slug": "nova-shoes",
+   "name": "Nova Shoes",
+   "floor": 1,
+   "category": 2,
+   "description_uz": "Kundalik va sport poyabzali: krossovkadan klassik tuflilargacha.",
+   "description_ru": "",
+   "sells": "krossovka, tufli, etik, sport poyabzal, shippak",
+   "zone_id": "f1-a1",
+   "phone": "+998 71 000 01 01",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 2,
+  "fields": {
+   "slug": "urban-look",
+   "name": "Urban Look",
+   "floor": 1,
+   "category": 1,
+   "description_uz": "Yoshlar uchun zamonaviy kundalik kiyim.",
+   "description_ru": "",
+   "sells": "futbolka, jinsi shim, kurtka, xudi, ko'ylak",
+   "zone_id": "f1-a2",
+   "phone": "+998 71 000 01 02",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 3,
+  "fields": {
+   "slug": "techpoint",
+   "name": "TechPoint",
+   "floor": 1,
+   "category": 3,
+   "description_uz": "Smartfonlar, noutbuklar va aksessuarlar; ta'mirlash xizmati.",
+   "description_ru": "",
+   "sells": "smartfon, noutbuk, naushnik, zaryadka, g'ilof",
+   "zone_id": "f1-a3",
+   "phone": "+998 71 000 01 03",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 4,
+  "fields": {
+   "slug": "kofe-burchak",
+   "name": "Kofe Burchak",
+   "floor": 1,
+   "category": 4,
+   "description_uz": "Savdo markazi kirishidagi qahvaxona.",
+   "description_ru": "",
+   "sells": "kofe, choy, desert, sendvich",
+   "zone_id": "f1-a4",
+   "phone": "+998 71 000 01 04",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "09:00:00",
+   "closes_at": "23:30:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 5,
+  "fields": {
+   "slug": "gulzor",
+   "name": "Gulzor",
+   "floor": 1,
+   "category": 5,
+   "description_uz": "Tirik gullar va tayyor sovg'a to'plamlari.",
+   "description_ru": "",
+   "sells": "gul, guldasta, sovg'a qutisi, otkritka",
+   "zone_id": "f1-a5",
+   "phone": "+998 71 000 01 05",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "09:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 6,
+  "fields": {
+   "slug": "lola-beauty",
+   "name": "Lola Beauty",
+   "floor": 1,
+   "category": 6,
+   "description_uz": "Kosmetika va parfyumeriya, maslahatchi yordamida tanlash.",
+   "description_ru": "",
+   "sells": "atir, pomada, krem, teri parvarishi",
+   "zone_id": "f1-a6",
+   "phone": "+998 71 000 01 06",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 7,
+  "fields": {
+   "slug": "charm-bags",
+   "name": "Charm Bags",
+   "floor": 1,
+   "category": 8,
+   "description_uz": "Ayollar va erkaklar sumkalari, ryukzaklar, charm aksessuarlar.",
+   "description_ru": "",
+   "sells": "sumka, ryukzak, hamyon, kamar",
+   "zone_id": "f1-a7",
+   "phone": "+998 71 000 01 07",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 8,
+  "fields": {
+   "slug": "mini-olam",
+   "name": "Mini Olam",
+   "floor": 2,
+   "category": 7,
+   "description_uz": "O'yinchoqlar va 0–12 yosh uchun kiyim.",
+   "description_ru": "",
+   "sells": "o'yinchoq, konstruktor, bolalar kiyimi, kolyaska",
+   "zone_id": "f2-b1",
+   "phone": "+998 71 000 02 08",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "21:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 9,
+  "fields": {
+   "slug": "classic-men",
+   "name": "Classic Men",
+   "floor": 2,
+   "category": 1,
+   "description_uz": "Erkaklar klassik kiyimi: kostyumlar, ko'ylaklar, paltolar.",
+   "description_ru": "",
+   "sells": "kostyum, ko'ylak, galstuk, palto",
+   "zone_id": "f2-b2",
+   "phone": "+998 71 000 02 09",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 10,
+  "fields": {
+   "slug": "sport-step",
+   "name": "Sport Step",
+   "floor": 2,
+   "category": 2,
+   "description_uz": "Sport poyabzali va kiyimi: yugurish, futbol, zal.",
+   "description_ru": "",
+   "sells": "krossovka, futbol butsi, sport kiyim",
+   "zone_id": "f2-b3",
+   "phone": "+998 71 000 02 10",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 11,
+  "fields": {
+   "slug": "gadget-uy",
+   "name": "Gadget Uy",
+   "floor": 2,
+   "category": 3,
+   "description_uz": "Aqlli qurilmalar va o'yin texnikasi.",
+   "description_ru": "",
+   "sells": "aqlli soat, planshet, kolonka, o'yin pristavkasi",
+   "zone_id": "f2-b4",
+   "phone": "+998 71 000 02 11",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 12,
+  "fields": {
+   "slug": "milliy-taom",
+   "name": "Milliy Taom",
+   "floor": 2,
+   "category": 4,
+   "description_uz": "Food-court dagi milliy taomlar oshxonasi.",
+   "description_ru": "",
+   "sells": "osh, somsa, lag'mon, shashlik, choy",
+   "zone_id": "f2-b5",
+   "phone": "+998 71 000 02 12",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "23:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 13,
+  "fields": {
+   "slug": "atir-dunyosi",
+   "name": "Atir Dunyosi",
+   "floor": 2,
+   "category": 6,
+   "description_uz": "Ayollar va erkaklar atirlari, sovg'a to'plamlari.",
+   "description_ru": "",
+   "sells": "atir, parfyum, sovg'a to'plami",
+   "zone_id": "f2-b6",
+   "phone": "+998 71 000 02 13",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "22:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ },
+ {
+  "model": "stores.store",
+  "pk": 14,
+  "fields": {
+   "slug": "kichkintoy",
+   "name": "Kichkintoy",
+   "floor": 2,
+   "category": 7,
+   "description_uz": "Bolalar kiyimi va maktab formasi.",
+   "description_ru": "",
+   "sells": "bolalar kiyimi, poyabzal, maktab formasi",
+   "zone_id": "f2-b7",
+   "phone": "+998 71 000 02 14",
+   "telegram": "GoodBuyMallBot",
+   "opens_at": "10:00:00",
+   "closes_at": "21:00:00",
+   "photo": "",
+   "is_active": true,
+   "updated_at": "2026-12-16T00:00:00Z"
+  }
+ }
+]
