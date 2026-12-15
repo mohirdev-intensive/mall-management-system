@@ -110,3 +110,28 @@ class SetupBotCommandTests(SimpleTestCase):
         with self.assertRaises(CommandError):
             call_command("setup_bot")
         call.assert_not_called()
+
+
+class TelegramClientTests(SimpleTestCase):
+    """A network error must never show the bot token (requests puts it in the URL of its error text)."""
+
+    @override_settings(TELEGRAM_BOT_TOKEN="123:SECRET-TOKEN")
+    @mock.patch("bot.telegram.requests.post")
+    def test_network_error_hides_token(self, post):
+        import requests
+        from bot.telegram import TelegramError, call
+        post.side_effect = requests.ConnectTimeout("https://api.telegram.org/bot123:SECRET-TOKEN/getMe timed out")
+        with self.assertRaises(TelegramError) as ctx:
+            call("getMe")
+        self.assertNotIn("SECRET-TOKEN", str(ctx.exception))
+        self.assertTrue(ctx.exception.__suppress_context__)  # the original error is not printed in a traceback
+        self.assertIsNone(ctx.exception.__cause__)
+
+    @override_settings(TELEGRAM_BOT_TOKEN="123:SECRET-TOKEN")
+    @mock.patch("bot.telegram.requests.post")
+    def test_setup_bot_reports_network_error_without_traceback(self, post):
+        import requests
+        post.side_effect = requests.ConnectTimeout("https://api.telegram.org/bot123:SECRET-TOKEN/x timed out")
+        with self.assertRaises(CommandError) as ctx:
+            call_command("setup_bot", "--info")
+        self.assertNotIn("SECRET-TOKEN", str(ctx.exception))

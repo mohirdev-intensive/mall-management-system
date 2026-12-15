@@ -3,7 +3,6 @@ import re
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
-from bot.replies import OPEN_BUTTON_TEXT
 from bot.telegram import TelegramError, call
 
 
@@ -32,7 +31,7 @@ class Command(BaseCommand):
                 call("setChatMenuButton", menu_button={
                     "type": "web_app", "text": "GoodBuy",
                     "web_app": {"url": site + "/"}})
-                self.stdout.write(self.style.SUCCESS(f"Webhook, /start and menu button set ({OPEN_BUTTON_TEXT})"))
+                self.stdout.write(self.style.SUCCESS("Webhook, /start command and menu button set"))
             info = call("getWebhookInfo")
         except TelegramError as exc:
             raise CommandError(str(exc)) from exc
