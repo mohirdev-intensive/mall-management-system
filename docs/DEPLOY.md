@@ -1,9 +1,9 @@
 # Deploy
 
 > Faza 5. Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak.
-> Holat (2026-12-15): birinchi deploy hali qilinmagan; qadamlar Render hujjatlari asosida yozildi va birinchi deploy da tekshiriladi.
+> Holat (2026-12-15): birinchi deploy qilindi (Blueprint). Tekshirildi: `/health/` 200, bosh sahifa 200 (CSP frame-ancestors bilan), `http` → 301 `https`, noto'g'ri webhook kaliti → 403, statik CSS 200, `setup_bot --url` → `getWebhookInfo` da url to'g'ri, xato yo'q. Build logi (Neon/migrate) — dasturchi tekshiradi (quyida 4-qadam).
 
-- **Jonli havola:** hali yo'q (birinchi deploy dan keyin README ga ham yoziladi)
+- **Jonli havola:** https://goodbuy-kzdm.onrender.com (birinchi deploy: 2026-12-15)
 - **Hosting:** Render free web service (Frankfurt) + Neon PostgreSQL (bepul) — `docs/decisions.md`
 - **Kerakli environment o'zgaruvchilar:** `.env.example` ga qarang, haqiqiy qiymatlarni hech qayerga yozmang
 - **Konfiguratsiya fayllari:** `render.yaml` (Blueprint), `build.sh` (build: install, collectstatic, migrate), `.python-version` (3.13)
@@ -22,10 +22,13 @@
 3. **Render:** akkaunt → GitHub ni ulash (repo private bo'lsa, faqat shu repo ga ruxsat) → **New → Blueprint** → repo ni tanlash.
    Render `render.yaml` ni o'qiydi va `sync: false` qiymatlarni so'raydi: `DATABASE_URL` (Neon main, `?sslmode=require` bilan),
    `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`. `DJANGO_SECRET_KEY` ni Render o'zi yasaydi.
-4. Build log ni kuzating: `pip install` → `collectstatic` → `migrate` (Neon ga ulanish shu yerda tekshiriladi) → `gunicorn`.
+4. **Build log:** Dashboard → servis → **Events** → deploy → **Logs** (yoki chap menyu **Logs**). Ketma-ketlik:
+   `pip install` → `N static files copied` → `Operations to perform` / `Applying ...` yoki `No migrations to apply` (demak Neon ga ulandi)
+   → `Build successful` → `gunicorn` ishga tushdi → `Your service is live`. Neon ulanmasa build `OperationalError` bilan to'xtaydi va
+   eski versiya ishlashda davom etadi. Neon tomonda: Neon Console → `main` branch → **Tables** da `django_migrations` jadvali paydo bo'ladi.
 5. **Tekshiruv:** `https://<servis>.onrender.com/health/` → `{"status": "ok", "version": "..."}`; bosh sahifa ochiladi;
    `http://` → `https://` ga yo'naltiriladi (cheksiz yo'naltirish bo'lmasligi kerak).
-6. **Bot** (o'z kompyuterdan, `.env` da token va o'sha webhook siri bilan):
+6. **Bot** (o'z kompyuterdan, `.env` da token va o'sha webhook siri bilan; tarmoq xatosi bo'lsa shunchaki qayta ishga tushiring):
    `.venv\Scripts\python manage.py setup_bot --url https://<servis>.onrender.com`
    → `getWebhookInfo` da `url` to'g'ri, `last error` yo'q. Telegramda `/start` → "GoodBuy ni ochish" → Mini App ochiladi.
 

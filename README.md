@@ -5,7 +5,7 @@
   <sub>Versiya 0.0.0 (rejalashtirish) · mobil veb + Telegram Mini App · Django · HTMX · PostgreSQL</sub>
 </p>
 
-<p align="center"><b>Live demo:</b> hali yo'q — birinchi deploy Stage 1a da (v0.0.1) · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><b>Live demo:</b> <a href="https://goodbuy-kzdm.onrender.com">goodbuy-kzdm.onrender.com</a> (Render free: 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilish ~1 daqiqa) · Telegram bot: Stage 1a · <a href="#part-2-for-engineers">For engineers</a></p>
 
 > **Holat (2026-12-15):** Faza 4, Stage 1a — Django skeleti, bosh sahifa, `/health/` va bot webhook i lokal ishlaydi; birinchi deploy hali qilinmagan.
 > Demo savdo markazi va do'konlar o'ylab topilgan.
@@ -68,7 +68,7 @@ On macOS/Linux use `.venv/bin/python` and `cp`.
 
 ## Deploy
 
-`docs/DEPLOY.md` Stage 1a da yoziladi (rollback bilan).
+Render free + Neon, `main` ga push → avtomatik deploy. Qadamlar va rollback: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## Docs
 

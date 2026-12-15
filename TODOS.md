@@ -1,15 +1,13 @@
 ## Now
-Phase 4, Stage 1a (0.0.1): hosting is Render free + Neon; render.yaml, build.sh and docs/DEPLOY.md are ready, 26 tests pass.
-Next: the developer puts the Neon dev branch URL into .env and creates the Render Blueprint; then first deploy, setup_bot --url, cold-start measurement.
+Phase 4, Stage 1a (0.0.1): live on Render (https://goodbuy-kzdm.onrender.com), bot webhook set, 28 tests pass.
+Next: rotate the bot token (it was printed once), developer checks the build log and /start; then cold-start measurement and release 0.0.1.
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
-- [ ] Stage 1a: developer switches local .env to the Neon dev branch and removes the main branch URL
-- [ ] Stage 1a: developer creates the Render Blueprint and enters the secrets (docs/DEPLOY.md)
-- [ ] Stage 1a: first deploy — check /health/, https redirect, build reaches Neon; run setup_bot --url
-- [ ] Stage 1a: developer creates the bot in BotFather (token into .env / Koyeb only), uploads the avatar
-- [ ] Stage 1a: run `manage.py setup_bot` after deploy; check getWebhookInfo
-- [ ] Stage 1a: docs/DEPLOY.md with rollback; VERSION 0.0.1, CHANGELOG, tag v0.0.1
+- [ ] Stage 1a: rotate the bot token in @BotFather, update .env and Render, rerun setup_bot --url
+- [ ] Stage 1a: developer checks the Render build log (collectstatic, migrate reached Neon) and /start -> Mini App
+- [ ] Stage 1a: developer uploads the bot avatar in BotFather
+- [ ] Stage 1a: VERSION 0.0.1, CHANGELOG, tag v0.0.1
 - [ ] After the first deploy: measure cold start of the site and of the bot /start reply (3 tries after ≥1 h idle); if the median is above 5 s, move to Railway before submission
 - [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
 - [ ] Make the repo public before submission
@@ -20,6 +18,9 @@ Next: the developer puts the Neon dev branch URL into .env and creates the Rende
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1a: docs/DEPLOY.md with rollback; setup_bot run and checked with getWebhookInfo (0.0.0)
+- [x] Stage 1a: first deploy on Render; /health/, https redirect, webhook 403, setup_bot --url verified (0.0.0)
+- [x] Stage 1a: local .env on the Neon dev branch, production URL only on Render (0.0.0)
 - [x] Stage 1a: hosting switched to Render free + Neon; render.yaml, build.sh, docs/DEPLOY.md; Render host names read automatically (0.0.0)
 - [x] Stage 1a: Django 6.1.4 skeleton, settings from .env, WhiteNoise, Procfile (0.0.0)
 - [x] Stage 1a: home page in palette B with logo, /health/, Telegram theme script (0.0.0)
