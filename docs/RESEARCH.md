@@ -158,6 +158,32 @@ Fikr (AI): Render free + Neon — hozir mavjud bo'lgan eng oson $0 variant. Asos
 (decisions.md) ancha katta, ya'ni o'lchov deyarli aniq "Railway ga o'tamiz" natijasini beradi. Shuning uchun Render — o'rganish va
 v0.0.1–v0.3.0 davri uchun, topshirishdan oldin Railway Hobby (~$5) yoki boshqa uxlamaydigan variant.
 
+### 3.5 Cold start dan keyin: uxlamaslik variantlari (2026-12-15, 4-qism)
+Sabab: 1-o'lchov — Render free uyg'onishi **> 26 s** (chegara 5 s; docs/DEPLOY.md). Rasmiy sahifalar 2026-12-15 da o'qildi.
+
+**Faktlar**
+- Render free: 15 daqiqa kiruvchi trafik bo'lmasa uxlaydi, uyg'onish "about one minute"; oyiga 750 bepul soat butun workspace uchun, tugasa **barcha** bepul servislar oy oxirigacha to'xtatiladi ([Render free](https://render.com/docs/free)).
+- Render AUP da "ping qilib uyg'oq ushlash" haqida alohida qoida **yo'q**. Lekin 9-band: "Attempt to bypass, circumvent, or defeat any access or usage restrictions"; buzilsa akkaunt Render ning "sole discretion" i bilan to'xtatilishi mumkin ([Render AUP](https://render.com/acceptable-use), 2025-08-22). Terms 1.6: xizmatni ogohlantirishsiz to'xtatishi mumkin ([Render terms](https://render.com/terms), 2026-07-10). Render xodimining forumdagi javobi o'qib bo'lmadi (forum manzili ishlamadi).
+- Doim yoqiq servis oyiga 24 × 31 = 744 soat ishlaydi — 750 soatlik limitga 6 soat qoladi.
+- Railway Free: oyiga $5 kredit, karta kerak emas, "small apps that can sleep when idle", 0.5 GB RAM. Hobby: $5/oy, $5 foydalanish ichida; RAM $10/GB/oy, CPU $20/vCPU/oy, egress $0.05/GB; karta kerak ("requires the use of a post-paid card") ([Railway plans](https://docs.railway.com/pricing/plans)).
+- Railway Serverless (uxlash) — servis sozlamasida yoqiladigan imkoniyat; chiquvchi trafik bo'lmasa 5–10 daqiqada uxlaydi; birinchi so'rov uyg'otadi, 502 qaytarishi mumkin, uyg'onish vaqti aytilmagan ([cost control](https://docs.railway.com/pricing/cost-control), [serverless](https://docs.railway.com/deployments/serverless)).
+- Render Starter: $7/oy, hech qachon uxlamaydi (§3.3); Neon ishlatilgani uchun Render Postgres kerak emas → jami $7.
+
+**Solishtirish**
+
+| | A. Render free + ping (har 10–14 daq) | B. Render Starter | C. Railway Hobby | D. Railway Free |
+|---|---|---|---|---|
+| Narx | $0 | $7/oy | $5/oy (taxminan ichida qoladi*) | $0 |
+| Karta | yo'q | kerak | kerak | yo'q |
+| Cold start | ping ishlasa yo'q; ping kechiksa yana ~1 daq | yo'q | yo'q | uxlasa bor (vaqti noma'lum) |
+| Qoidalar | AUP 9-band bilan "kulrang zona"; risk — topshirish paytida akkaunt to'xtatilishi | toza | toza | toza, lekin uxlashni o'chirib bo'ladimi — hujjatda aniq emas |
+| Ko'chirish ishi | ping sozlash (~30 daq) | `render.yaml` da `plan: starter` (~5 daq) | yangi platforma: start buyrug'i, PORT, `RAILWAY_PUBLIC_DOMAIN` → `hosting.py`, webhook qayta (~2–4 soat) | C bilan bir xil |
+| Qo'shimcha | 744/750 soat — chegarada | pre-deploy buyrug'i ham ochiladi | Railway ham yangi narsa o'rgatadi | ro'yxatdan o'tishda tekshirish kerak (Koyeb saboqi) |
+
+\* Taxmin (AI hisobi, o'lchanmagan): Django + gunicorn 2 worker ~0.2–0.3 GB RAM → ~$2–3/oy RAM + kam CPU.
+
+**Fikr (AI):** A — eng arzon, lekin "cheklovni chetlab o'tish"ga o'xshaydi va portfolio loyihasida buni yozish yaxshi ko'rinmaydi; risk topshirish kuniga to'g'ri kelishi mumkin. B — eng kam ish (bitta qator), lekin eng qimmat. C — dastlabki rejaga mos (decisions.md), arzonroq, lekin ko'chirish ishi bor. Tavsiya: **B yoki C**, faqat topshirishdan oldingi oyga (keyin free ga qaytarish mumkin). D ni C dan oldin ro'yxatdan o'tish sahifasida 5 daqiqa tekshirish arziydi.
+
 ## 4. AI modellar / API lar
 Kerak emas: PRD da AI funksiyasi yo'q.
 
@@ -190,5 +216,6 @@ Barchasi 2026-12-15 da tekshirildi.
 - Telegram: [Mini Apps](https://core.telegram.org/bots/webapps), [Webhooks](https://core.telegram.org/bots/webhooks), [Bot API](https://core.telegram.org/bots/api), [aiogram webhook](https://docs.aiogram.dev/en/v3.33.0/dispatcher/webhook.html), [djangogram](https://github.com/ummataliyev/djangogram)
 - Stack: [django-htmx tips](https://django-htmx.readthedocs.io/en/stable/tips.html), [django-htmx-patterns](https://github.com/spookylukey/django-htmx-patterns)
 - 3-qism (2026-12-15): [Koyeb pricing FAQ (rasmiy)](https://www.koyeb.com/docs/faqs/pricing), [Koyeb pricing](https://www.koyeb.com/pricing), [agentdeals — Koyeb](https://agentdeals.dev/vendor/koyeb), [agentdeals — hosting 2026](https://agentdeals.dev/hosting-free-tier-comparison-2026), [snapdeploy 2026](https://snapdeploy.dev/blog/free-cloud-deployment-platforms-2026-comparison), [Render free](https://render.com/docs/free), [Render Python version](https://render.com/docs/python-version), [Render Django](https://render.com/docs/deploy-django), [Render env vars](https://render.com/docs/environment-variables), [Render health checks](https://render.com/docs/health-checks), [Render cold starts](https://render.com/articles/do-render-apps-sleep-or-have-cold-starts), [Render Python hosting](https://render.com/hosting/python)
+- 4-qism (2026-12-15): [Render terms](https://render.com/terms), [Render AUP](https://render.com/acceptable-use), [Render free](https://render.com/docs/free), [Railway plans](https://docs.railway.com/pricing/plans), [Railway cost control](https://docs.railway.com/pricing/cost-control), [Railway serverless](https://docs.railway.com/deployments/serverless); qo'shimcha (3-tomon): [Render cold starts](https://render.com/articles/do-render-apps-sleep-or-have-cold-starts), [odown — keep Render awake](https://odown.com/blog/how-to-keep-a-render-free-service-from-sleeping/)
 - Hosting: [Render free](https://render.com/docs/free), [Koyeb pricing FAQ](https://koyeb.com/docs/faq/pricing), [Koyeb forum](https://community.koyeb.com/t/deployment-keeps-sleeping/3300), [PythonAnywhere forum](https://www.pythonanywhere.com/forums/topic/36851/), [Vercel Hobby](https://vercel.com/docs/plans/hobby), [Vercel fair use](https://vercel.com/docs/limits/fair-use-guidelines), [Neon plans](https://neon.com/docs/introduction/plans), [Neon FAQ](https://neon.com/faqs/free-plan-limits-and-quotas), [Supabase pricing](https://supabase.com/pricing), [Supabase pausing](https://supabase.com/docs/guides/platform/project-pausing), [Cloudinary billing](https://cloudinary.com/documentation/billing_and_plans)
 - 2-qism (2026-12-15): [tcmall.uz/ru/scheme](https://tcmall.uz/ru/scheme) (brauzerda ochildi), [riviera-mall.uz](https://riviera-mall.uz/) (brauzerda ochildi), [Mega Planet — Yandex](https://yandex.com.tr/maps/org/mega_planet/207923975714/inside/), [NEXT — kupi.com](https://www.kupi.com/en-ae/explore/uzbekistan/tashkent/next-mall), [Compass — afisha.uz](https://www.afisha.uz/ru/places/trts-compass), [Compass — goldenpages](https://www.goldenpages.uz/en/company/?Id=88167), [alpinejs.dev](https://alpinejs.dev/), [Alpine Start Here](https://alpinejs.dev/start-here), [PTB custom webhook (Django)](https://docs.python-telegram-bot.org/en/latest/examples.customwebhookbot.html), [Django async](https://docs.djangoproject.com/en/stable/topics/async/), [latenode forum](https://community.latenode.com/t/configuring-async-telegram-bot-webhooks-in-django-framework/32335), [Bot API changelog](https://core.telegram.org/bots/api-changelog), [Oracle Always Free](https://docs.oracle.com/iaas/Content/FreeTier/resourceref.htm), [InfoQ — Oracle limits](https://infoq.com/news/2026/07/oracle-cloud-free-tier-limits/), [Railway plans](https://docs.railway.com/pricing/plans), [Hetzner price adjustment](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), [Better Stack — Hetzner](https://betterstack.com/community/guides/web-servers/hetzner-cloud-review/), [Render API hosting](https://render.com/hosting/apis), [Render cost article](https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses), [PythonAnywhere blog](https://blog.pythonanywhere.com/222/)
