@@ -1,0 +1,87 @@
+"""Mall data: floors, categories and stores (docs/ARCHITECTURE.md §3).
+
+Uzbek Cyrillic is never stored: it is derived from the Latin text when needed (ARCHITECTURE.md §3).
+"""
+from django.core.validators import RegexValidator
+from django.db import models
+from django.urls import reverse
+
+from .hours import is_open
+
+ICON_CHOICES = [  # keys of the stroke icons in templates/partials/icon.html (same shapes as the banner)
+    ("kiyim", "Kiyim"), ("poyabzal", "Poyabzal"), ("texnika", "Texnika"), ("kafe", "Kafe"),
+    ("sovg'a", "Sovg'a"), ("go'zallik", "Go'zallik"), ("bolalar", "Bolalar"), ("sumka", "Sumka"),
+]
+
+zone_id_validator = RegexValidator(r"^f\d+-[a-z0-9-]+$", "Format: f<qavat>-<nom>, masalan f1-a12")
+telegram_validator = RegexValidator(r"^[A-Za-z0-9_]{5,32}$", "Telegram username, @ belgisisiz (5–32 belgi)")
+phone_validator = RegexValidator(r"^\+?[0-9 ()-]{7,20}$", "Masalan: +998 71 000 00 00")
+
+
+class Floor(models.Model):
+    number = models.PositiveSmallIntegerField(unique=True)
+    name = models.CharField(max_length=60)
+    svg = models.CharField(max_length=100, help_text="static/ ichidagi fayl, masalan floors/floor-1.svg")
+
+    class Meta:
+        ordering = ["number"]
+
+    def __str__(self):
+        return self.name
+
+
+class Category(models.Model):
+    slug = models.SlugField(unique=True)
+    name_uz = models.CharField(max_length=60)
+    name_ru = models.CharField(max_length=60, blank=True)
+    synonyms = models.TextField(blank=True, help_text="Vergul bilan: obuv, poyabzal, туфли, krossovka")
+    icon = models.CharField(max_length=20, choices=ICON_CHOICES)
+    order = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "name_uz"]
+        verbose_name_plural = "categories"
+
+    def __str__(self):
+        return self.name_uz
+
+    def synonym_list(self):
+        return [s.strip() for s in self.synonyms.split(",") if s.strip()]
+
+
+class StoreQuerySet(models.QuerySet):
+    def active(self):
+        return self.filter(is_active=True)
+
+
+class Store(models.Model):
+    slug = models.SlugField(unique=True)
+    name = models.CharField(max_length=80)
+    floor = models.ForeignKey(Floor, on_delete=models.PROTECT, related_name="stores")
+    category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="stores")
+    description_uz = models.TextField(blank=True)
+    description_ru = models.TextField(blank=True)
+    sells = models.TextField(blank=True, help_text="Nima sotadi, vergul bilan: krossovka, etik, sport kiyim")
+    zone_id = models.CharField(max_length=30, unique=True, validators=[zone_id_validator],
+                               help_text="Qavat SVG sidagi zona id si")
+    phone = models.CharField(max_length=20, blank=True, validators=[phone_validator])
+    telegram = models.CharField(max_length=32, blank=True, validators=[telegram_validator])
+    opens_at = models.TimeField()
+    closes_at = models.TimeField()
+    photo = models.CharField(max_length=200, blank=True, help_text="Stage 3 da yuklash; bo'sh — kategoriya rasmi")
+    is_active = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = StoreQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse("store_detail", args=[self.slug])
+
+    def is_open(self, now=None):
+        return is_open(self.opens_at, self.closes_at, now)
