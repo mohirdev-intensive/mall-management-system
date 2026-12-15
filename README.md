@@ -36,6 +36,7 @@ ko'rsatadi va qavat xaritasida qizil bilan belgilaydi. Xuddi shu ilova Telegram 
 Mockup: [docs/design/mockup.html](docs/design/mockup.html) — 6 ta ekran (bosh sahifa, qidiruv, kartochka, xarita,
 aksiyalar, bot), to'q ko'k palitra, Telegram yorug' va qorong'i rejimi, 3 ta logo varianti.
 Logo: [docs/design/logo.svg](docs/design/logo.svg) (`python docs/design/make_logos.py` bilan qayta yasaladi).
+Bosh sahifa banneri: 3 variant [docs/design/banners.html](docs/design/banners.html) da, tanlangani — 1 «Xarita» (`python docs/design/make_banners.py`).
 Shrift Manrope bilan ko'rish uchun lokal serverda oching: `python -m http.server 8765 --directory docs/design`.
 
 ---

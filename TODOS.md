@@ -17,6 +17,7 @@ Next: rotate the bot token if not done; developer runs 3 cold-start rounds (docs
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1a: home banner variant 1 "Xarita" (3 variants in docs/design/banners.html) (0.0.0)
 - [x] Stage 1a: bot /start opens the Mini App on Render; getWebhookInfo clean (0.0.0)
 - [x] Stage 1a: docs/DEPLOY.md with rollback; setup_bot run and checked with getWebhookInfo (0.0.0)
 - [x] Stage 1a: first deploy on Render; /health/, https redirect, webhook 403, setup_bot --url verified (0.0.0)

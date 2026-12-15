@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-15 — The hero with `aspect-ratio` + `max-height` shrank in width on a 560px screen: when the height hits its limit the browser derives the width back from the ratio → Rule: an element that has `aspect-ratio` and `max-height` also gets `width: 100%`.
 - 2026-12-15 — `setup_bot` hit a network timeout and the `requests` traceback printed the Bot API URL, which contains the bot token → Rule: every call whose URL holds a secret catches `requests.RequestException` and re-raises a clean error `from None`; a test checks the token is absent. A secret that was printed anywhere is rotated.
 - 2026-12-15 — `setup_bot` crashed after its Telegram calls had succeeded: the Windows console (cp1251) cannot print an emoji → Rule: management command output stays ASCII; emoji only in text sent to Telegram or the browser.
 - 2026-12-15 — RESEARCH.md recommended Koyeb's free tier from its pricing FAQ and third-party pages; at sign-up the free plan was closed for new users → Rule: before choosing a hosting/SaaS free tier, open its sign-up page (or ask the developer to) and record the date; a pricing FAQ is not proof that new accounts get the plan.

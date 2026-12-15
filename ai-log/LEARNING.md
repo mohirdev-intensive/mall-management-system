@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-15 — SVG ni ekranga moslash: preserveAspectRatio (meet va slice)
+- **Faza / stage:** Faza 4, Stage 1a (bosh sahifa banneri)
+- **Qaror / vaziyat:** Banner 360×190 uchun chizilgan. Keng ekranda (560px) blok nisbati boshqa, shuning uchun `preserveAspectRatio="xMaxYMax meet"` tanlandi.
+- **Nega:** `slice` — rasm blokni to'liq qoplaydi, ortiqchasi kesiladi (xarita tepasi kesilib qoldi). `meet` — rasm to'liq ko'rinadi, bo'sh joyni CSS gradient to'ldiradi; `xMaxYMax` — rasm o'ng pastga yopishadi, chapda matnga joy qoladi. Shu sababli matn ortidagi qorong'ilashtirish ham SVG dan CSS ga (`.hero::after`) ko'chirildi — aks holda u faqat rasm kengligida bo'lib, keskin chegara ko'rinardi.
+- **Muqobil:** `slice` — fon fotosuratlari uchun yaxshi (kesilsa ham ma'nosi qoladi); `none` — cho'zadi (eski binolar rasmi shunday edi, shuning uchun qiyshiq ko'rinardi).
+- **Tekshiruv savoli:** Agar banner `slice` bilan qolganida, 560px ekranda nima bo'lardi va nega?
+- **Holat:** needs review
+
 ## 2026-12-15 — Build, pre-deploy va start: migrate qayerda ishlaydi
 - **Faza / stage:** Faza 4, Stage 1a (`build.sh`, `render.yaml`)
 - **Qaror / vaziyat:** Render free da pre-deploy buyrug'i yo'q, shuning uchun `migrate` build bosqichida (`build.sh`) ishlaydi.
