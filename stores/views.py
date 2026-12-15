@@ -51,6 +51,8 @@ def catalog(request):
 @require_GET
 @telegram_frame
 def store_detail(request, slug):
-    """PRD F4 (first version; Stage 1b-5 adds call, Telegram, share and the map button)."""
+    """PRD F4: store card with call, Telegram and share (the map button comes with the map, Stage 1b-6)."""
     store = get_object_or_404(Store.objects.active().select_related("floor", "category"), slug=slug)
-    return render(request, "stores/detail.html", {"store": store, "open_now": store.is_open()})
+    # the public address, not request.get_host(): a forged Host header must not end up in shared links
+    share_url = settings.SITE_URL + store.get_absolute_url()
+    return render(request, "stores/detail.html", {"store": store, "open_now": store.is_open(), "share_url": share_url})

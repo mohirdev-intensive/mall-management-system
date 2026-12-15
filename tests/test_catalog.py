@@ -1,4 +1,4 @@
-from django.test import TestCase
+from django.test import TestCase, override_settings
 
 from stores.models import Store
 
@@ -58,6 +58,26 @@ class StoreDetailTests(TestCase):
         response = self.client.get("/stores/nova-shoes/")
         self.assertContains(response, "Nova Shoes")
         self.assertContains(response, "10:00–22:00")
+
+    def test_call_link(self):
+        """PRD F4: tapping the phone starts a call; spaces are removed for the tel: link."""
+        self.assertContains(self.client.get("/stores/nova-shoes/"), 'href="tel:+998710000101"')
+
+    def test_telegram_link(self):
+        self.assertContains(self.client.get("/stores/nova-shoes/"), 'href="https://t.me/GoodBuyMallBot"')
+
+    def test_buttons_hidden_without_contacts(self):
+        Store.objects.filter(slug="nova-shoes").update(phone="", telegram="")
+        html = self.client.get("/stores/nova-shoes/").content.decode()
+        self.assertNotIn("tel:", html)
+        self.assertNotIn("t.me/", html)
+        self.assertIn("data-share", html)  # sharing works without contacts
+
+    @override_settings(SITE_URL="https://goodbuy.example")
+    def test_share_link_uses_the_public_address(self):
+        """A forged Host header must not end up in a link people forward to friends."""
+        response = self.client.get("/stores/nova-shoes/", HTTP_HOST="localhost")
+        self.assertContains(response, 'data-url="https://goodbuy.example/stores/nova-shoes/"')
 
     def test_inactive_or_unknown_store_is_404(self):
         Store.objects.filter(slug="nova-shoes").update(is_active=False)

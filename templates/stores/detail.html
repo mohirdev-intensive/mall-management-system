@@ -1,19 +1,36 @@
 {% extends "base.html" %}
-{% load stores_tags %}
+{% load static stores_tags %}
 {% block title %}{{ store.name }} — GoodBuy{% endblock %}
 {% block description %}{{ store.name }}: {{ store.category.name_uz }}, {{ store.floor.name }}. {{ store.description_uz|truncatechars:120 }}{% endblock %}
+{% block head %}<script src="{% static 'js/store.js' %}" defer></script>{% endblock %}
 {% block content %}
 <header class="bar">
-  <a class="back" href="{% url 'catalog' %}" aria-label="Do'konlar">‹</a>
+  <a class="back" href="{% url 'catalog' %}" data-back aria-label="Orqaga">‹</a>
   <h1>{{ store.name }}</h1>
 </header>
+
+{# no photos yet (OPEN_QUESTIONS #3): the cover is the category icon on the brand gradient #}
+<div class="cover" role="img" aria-label="{{ store.category.name_uz }}">{% icon store.category.icon 64 %}</div>
+
 <div class="pad">
-  <div class="card-top"><span class="badge-ic big">{% icon store.category.icon 34 %}</span>
-    <div><b>{{ store.category.name_uz }}</b><small>{{ store.floor.name }}</small></div></div>
+  <p class="kicker">{{ store.category.name_uz }} · {{ store.floor.name }}</p>
+  <h2 class="title">{{ store.name }}</h2>
   {% if store.description_uz %}<p class="desc">{{ store.description_uz }}</p>{% endif %}
+
+  <div class="actions">
+    {% if store.phone %}<a class="act" href="tel:{{ store.phone|cut:' ' }}">{% icon 'texnika' 20 %}<span>Qo'ng'iroq</span></a>{% endif %}
+    {% if store.telegram %}<a class="act" href="https://t.me/{{ store.telegram }}" data-tg-link target="_blank" rel="noopener">
+      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Telegram</span></a>{% endif %}
+    <button class="act" type="button" data-share data-url="{{ share_url }}" data-text="{{ store.name }} — GoodBuy, {{ store.floor.name }}">
+      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ulashish</span></button>
+  </div>
+  <p class="toast" role="status" aria-live="polite" hidden></p>
+
   <div class="info">
     <div><span>Holat</span>{% if open_now %}<b class="open">● Hozir ochiq</b>{% else %}<b class="closed">● Hozir yopiq</b>{% endif %}</div>
     <div><span>Ish vaqti</span><b>{{ store.opens_at|time:"H:i" }}–{{ store.closes_at|time:"H:i" }}</b></div>
+    <div><span>Qavat</span><b>{{ store.floor.name }}</b></div>
+    {% if store.phone %}<div><span>Telefon</span><b>{{ store.phone }}</b></div>{% endif %}
     {% if store.sells %}<div><span>Nima sotadi</span><b>{{ store.sells }}</b></div>{% endif %}
   </div>
 </div>
