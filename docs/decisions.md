@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Shared store links are built from SITE_URL, not from the request
+Why: `request.build_absolute_uri()` takes the host from the Host header, which the client controls; a link built from a forged header would be forwarded to friends with someone else's domain. SITE_URL comes from settings (Render's RENDER_EXTERNAL_URL). Inside Telegram the share button opens Telegram's own share screen (t.me/share/url via openTelegramLink); in a browser the phone's share sheet (navigator.share), else copy to clipboard.
+Rejected: build_absolute_uri (Host header); only a copy-link button (worse on phones).
+Revisit when: a custom domain is added (set SITE_URL to it).
+
 ## 2026-12-16 — HTMX 2.0.11 self-hosted, not from a CDN
 Why: Developer approved adding HTMX (ARCHITECTURE.md stack). Taken from the npm registry tarball, whose sha512 matched the registry's `integrity` (checked 2026-12-16); licence 0BSD (copied to static/js/htmx-LICENSE.txt). Served by WhiteNoise from our own domain, so no third-party request, no CDN outage or block, and the file cannot change under us.
 Rejected: unpkg/jsDelivr `<script>` (third-party dependency at runtime; needs SRI); plain `fetch` code (works, but every page would repeat it).

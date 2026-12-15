@@ -20,7 +20,7 @@
 - **Nega:** Bitta URL — havolani ulashsa, xuddi shu natija ochiladi. `Vary` — brauzer/proksi keshi "bo'lak" javobni to'liq sahifa o'rniga bermasligi uchun (orqaga qaytganda yarim sahifa chiqib qolmasin). O'zimizdagi fayl — CDN o'zgarsa yoki bloklansa ham sayt ishlaydi; checksum — yuklangan fayl reyestrdagi bilan aynan bir xilligining isboti.
 - **Muqobil:** React/Vue SPA — 14 do'kon uchun ortiqcha; oddiy `fetch` JS — ishlaydi, lekin har sahifa uchun qayta yoziladi.
 - **Tekshiruv savoli:** Agar `Vary: HX-Request` bo'lmasa, foydalanuvchi qidiruvdan keyin boshqa sahifaga o'tib "orqaga" bossa nima ko'rishi mumkin?
-- **Holat:** needs review
+- **Holat:** understood (2026-12-16: "brauzer keshda shu manzil ostida bo'lakni saqlaydi va orqaga bosilganda to'liq sahifa o'rniga stilsiz bo'lakni ko'rsatadi; Vary kesh uchun bo'lak va to'liq sahifani ajratadi" — to'liq)
 
 ## 2026-12-16 — Qidiruv: normalizatsiya, sinonimlar va "fallback" xato yozuv
 - **Faza / stage:** Faza 4, Stage 1b-3 (`stores/search.py`)
