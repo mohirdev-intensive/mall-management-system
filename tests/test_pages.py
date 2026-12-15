@@ -31,6 +31,15 @@ class HomeTests(SimpleTestCase):
         self.assertContains(response, "GoodBuy")
         self.assertContains(response, "10:00–22:00")
 
+    def test_home_has_banner_without_svg_text(self):
+        """The banner is drawn with shapes only: <text> would depend on fonts the phone may not have."""
+        html = self.client.get("/").content.decode()
+        start = html.index('<svg class="gbb1"')
+        banner = html[start:html.index("</svg>", start)]
+        self.assertNotIn("<text", banner)
+        self.assertIn("prefers-reduced-motion", banner)  # animation stops for people who turned motion off
+        self.assertIn("Bir joyda — hammasi", html)
+
     def test_home_can_be_framed_only_by_telegram(self):
         """Telegram Web shows the Mini App in an iframe; other sites must not frame it (clickjacking)."""
         response = self.client.get("/")

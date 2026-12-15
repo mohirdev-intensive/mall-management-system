@@ -49,12 +49,14 @@ a { color: var(--accent); }
 .muted { color: var(--muted); }
 
 /* hero */
-.hero { height: 190px; position: relative; overflow: hidden; color: #fff;
+/* banner art (templates/partials/hero_banner.html) is drawn for 360x190; on wider screens it hugs the right edge and the gradient fills the rest */
+.hero { width: 100%; aspect-ratio: 36 / 19; max-height: 240px; position: relative; overflow: hidden; color: #fff;
   background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
-.hero svg { position: absolute; bottom: 0; left: 0; width: 100%; height: 110px; }
-.hero .cap { position: absolute; left: 16px; right: 16px; bottom: 14px; }
+.hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(5, 10, 20, .7)); }
+.hero .cap { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 14px; text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
 .hero .cap b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
-.hero .cap span { font-size: 13px; opacity: .85; }
+.hero .cap span { font-size: 13px; opacity: .9; }
 
 /* brand */
 .logo { display: block; width: 240px; max-width: 80%; height: auto; margin: 4px 0 2px; }
