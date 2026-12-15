@@ -4,7 +4,8 @@
 > Bu xulosa. Batafsil manbalar: `docs/PRD.md`, `TODOS.md`, `docs/decisions.md`, `docs/OPEN_QUESTIONS.md`.
 > Ular o'zgarsa, shu fayl ham yangilanadi. Oxirgi yangilanish: 2026-12-15 (Faza 2 tugadi).
 
-**Research tavsiyasi** (Faza 3 da dasturchi tanlaydi): Django + HTMX (+ kerak bo'lsa Alpine.js) + PostgreSQL (Neon), bot — Django ichida webhook, xarita — SVG + svg-pan-zoom, hosting — Koyeb bepul yoki ~$5/oy Railway (OPEN_QUESTIONS #18).
+**Tanlangan stack** (2026-12-15): Django + HTMX (+ kerak bo'lsa Alpine.js) + PostgreSQL (Neon), bot — Django ichida webhook, xarita — SVG + svg-pan-zoom.
+**Hosting:** Koyeb bepul; deploy dan keyin cold start o'lchanadi — sezilarli bo'lsa, topshirishdan oldin Railway Hobby (~$5/oy).
 
 ## Loyiha
 **GoodBuy** — o'ylab topilgan savdo markazi uchun mobile-first veb-ilova va Telegram Mini App.
@@ -21,7 +22,7 @@ Asos: `projects/mall-portal/inputs/` (buyurtmachining 3 ta ovozli xabari va TZ).
 |---|---|---|---|---|
 | 1 | Brainstorm | `docs/brainstorm/01–03`, `OPEN_QUESTIONS.md`, PRD 0.3 | ✅ tugadi | 15-dek |
 | 2 | Research | `docs/RESEARCH.md` (manbalar bilan) | ✅ tugadi | 15-dek |
-| 3 | Rejalashtirish | `ARCHITECTURE.md`, `STAGES.md`, decisions, README, HTML mockup | — | 16-dek |
+| 3 | Rejalashtirish | `ARCHITECTURE.md`, `STAGES.md`, decisions, README, HTML mockup | ⏳ boshlandi (stack va hosting tanlandi) | 15–16-dek |
 | 4 | Qurish | v0.1.0 → v0.2.0 → v0.3.0 | — | 17–25-dek |
 | 5 | Deploy | Har versiya deploy qilinadi; `DEPLOY.md` | — | har versiyada |
 | 6 | Xulosa | `PORTFOLIO.md`, `PROGRESS.md`, demo video | — | 26-dek |
@@ -49,7 +50,8 @@ Har versiya: alohida ishlaydi, deploy qilinadi, bot orqali ochiladi, `VERSION` +
 | 2026-12-15 | Faza 1 yopildi, PRD tasdiqlandi | `116e6d3` |
 | 2026-12-15 | PLAN.md qo'shildi | `5e7c98c` |
 | 2026-12-15 | Faza 2: RESEARCH.md — 7 ta o'xshash loyiha, 3 ta stack, bepul hosting limitlari, tavsiya | `86a025d` |
-| 2026-12-15 | RESEARCH.md 2-qism: 4 ta Toshkent markazi (TCM da xarita bor — xulosa tuzatildi), Alpine.js, bot jarayoni, always-on hosting, webhook qayta yuborish | shu commit |
+| 2026-12-15 | RESEARCH.md 2-qism: 4 ta Toshkent markazi (TCM da xarita bor — xulosa tuzatildi), Alpine.js, bot jarayoni, always-on hosting, webhook qayta yuborish | `9c155c8` |
+| 2026-12-15 | Research tasdiqlandi; stack va hosting qarorlari | commit qilinmagan |
 
 ## Faza 2 — Research rejasi (bajarildi, natija: `docs/RESEARCH.md`)
 **Maqsad:** stack va yechimlarni taklif qilishdan oldin faktlarni yig'ish. Har bir fakt manba havolasi va tekshirilgan sana bilan.

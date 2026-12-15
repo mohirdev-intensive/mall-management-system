@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-15 — Hosting: start on free Koyeb + Neon; measure the cold start; move to Railway Hobby (~$5/month) before submission if the delay is noticeable
+Why: Developer's decision after research (RESEARCH.md §3.1, §3.3). Koyeb free gives one always-free web service (enough, because the bot runs inside Django) but sleeps after ~1 hour idle (forum data, unverified); Neon keeps the database alive (Render free Postgres expires after 30 days). Railway Hobby ($5/month incl. $5 usage) never sleeps. This keeps "free tools only" for now and only spends money if a measurement shows a real problem. "Noticeable" threshold: ASSUMPTION — first open after ≥1 hour idle takes more than 5 seconds, median of 3 tries (waits for the developer's confirmation).
+Rejected: Render free (sleeps after 15 min, ~1 min wake-up); Oracle Always Free VM (always on and free, but ~1 day of Linux setup in a 12-day plan); paying from day one (no evidence yet that it is needed).
+Revisit when: the cold-start measurement after the first deploy (v0.1.0) is above the threshold, or Koyeb free terms change.
+
+## 2026-12-15 — Stack: Django + HTMX + PostgreSQL; bot as a webhook view inside Django; SVG map with svg-pan-zoom
+Why: Developer approved the research recommendation (RESEARCH.md §5). The developer knows Python, Django and PostgreSQL and almost no JavaScript, so 12 days go to the map, search and deploy instead of a new language. Django admin covers most of the v0.3.0 admin panel. The bot is a simple menu (PRD F6, F8), so a webhook view in the same app means one service and one deploy. Search: pg_trgm + hand-written Russian synonyms + Latin/Cyrillic transliteration. Alpine.js only for small client-side toggles if needed.
+Rejected: Next.js/React (new language and framework in 12 days); Django + Alpine only (search would need hand-written fetch/JSON code); FastAPI + static JS (admin panel written by hand); a separate aiogram process (second always-on service, Django models used twice).
+Revisit when: the bot needs multi-step dialogs (tenant cabinet after MVP) — then consider aiogram; or the UI needs rich client state that HTMX makes awkward.
+
 ## 2026-12-15 — Add a top-level PLAN.md (developer override of AGENTS.md §6)
 Why: The developer asked for one file with the project plan and everything done so far. AGENTS.md §6 says not to create new top-level docs, but the developer's explicit instruction takes precedence. To avoid two sources of truth, PLAN.md is a summary that links to PRD, TODOS, decisions and OPEN_QUESTIONS, and is updated together with them.
 Rejected: Putting the plan only in TODOS.md (it must stay short: Now / Open / Phases / Done); a project tracker page (guide/TRACKER.md) — can come later.
