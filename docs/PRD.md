@@ -77,7 +77,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 ### Qabul mezonlari (qachon "tayyor" deymiz)
 - **F1:** bosh sahifadan qidiruv, xarita va aloqa 1 bosishda; 360 px ekranda gorizontal scroll yo'q.
 - **F2:** "Oyoq kiyim" + "2-qavat" filtri faqat shu shartga mos do'konlarni ko'rsatadi.
-- **F3:** "obuv" → oyoq kiyim do'konlari; "nike" → Nike; hech narsa topilmasa "Topilmadi" va kategoriyalar ko'rsatiladi.
+- **F3:** "obuv" → oyoq kiyim do'konlari; "nike" → Nike (**ASSUMPTION:** demo do'konlar o'ylab topilgan, shuning uchun "nova" → Nova Shoes bilan tekshiriladi, decisions.md 2026-12-16); hech narsa topilmasa "Topilmadi" va kategoriyalar ko'rsatiladi.
 - **F4:** ish vaqti tugagan bo'lsa "Yopiq" yoziladi; telefon bosilsa qo'ng'iroq, Telegram bosilsa chat ochiladi.
 - **F5:** 10–15 do'konning **har biri** xaritada to'g'ri joyda qizil chiqadi; telefonda pinch-zoom va bosish ishlaydi.
 - **F6:** botda `/start` → tugma → GoodBuy Telegram ichida ochiladi.
