@@ -5,7 +5,7 @@
 > Ular o'zgarsa, shu fayl ham yangilanadi. Oxirgi yangilanish: 2026-12-15 (Faza 2 tugadi).
 
 **Tanlangan stack** (2026-12-15): Django + HTMX (+ kerak bo'lsa Alpine.js) + PostgreSQL (Neon), bot — Django ichida webhook, xarita — SVG + svg-pan-zoom.
-**Hosting:** Koyeb bepul; deploy dan keyin cold start o'lchanadi — sezilarli bo'lsa, topshirishdan oldin Railway Hobby (~$5/oy).
+**Hosting:** Render free + Neon (Koyeb bepul tarifi yopilgani uchun almashtirildi, 2026-12-15); deploy dan keyin cold start o'lchanadi — sezilarli bo'lsa, topshirishdan oldin Railway Hobby (~$5/oy).
 
 ## Loyiha
 **GoodBuy** — o'ylab topilgan savdo markazi uchun mobile-first veb-ilova va Telegram Mini App.

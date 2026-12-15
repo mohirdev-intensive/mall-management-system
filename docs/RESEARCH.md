@@ -112,7 +112,7 @@ Fikr: Django ichidagi webhook yetarli; aiogram ijarachi kabineti (MVP dan keyin,
 |---|---|---|---|
 | **Render** (web service) | Bepul web service | 15 daqiqa trafik bo'lmasa uxlaydi, uyg'onish ~1 daqiqa; uxlaganda lokal fayllar o'chadi | [render.com/docs/free](https://render.com/docs/free) |
 | **Render Postgres** | 1 GB | **30 kundan keyin muddati tugaydi** (+14 kun), backup yo'q | [render.com/docs/free](https://render.com/docs/free) |
-| **Koyeb** | Tashkilotga 1 web service, 512 MB RAM, 0,1 vCPU, 2 GB SSD | ~1 soat trafik bo'lmasa uxlaydi (forum ma'lumoti); uyg'onish 1–5 s (3-tomon, tekshirilmagan) | [Koyeb pricing FAQ](https://koyeb.com/docs/faq/pricing), [forum](https://community.koyeb.com/t/deployment-keeps-sleeping/3300) |
+| **Koyeb** ⚠️ eskirgan, §3.4 ga qarang | Tashkilotga 1 web service, 512 MB RAM, 0,1 vCPU, 2 GB SSD | ~1 soat trafik bo'lmasa uxlaydi (forum ma'lumoti); uyg'onish 1–5 s (3-tomon, tekshirilmagan) | [Koyeb pricing FAQ](https://koyeb.com/docs/faq/pricing), [forum](https://community.koyeb.com/t/deployment-keeps-sleeping/3300) |
 | **PythonAnywhere** (free) | Django uchun qulay | Tashqi so'rovlar faqat ruxsat ro'yxati orqali; api.telegram.org ro'yxatda, lekin xodimlar Telegram ishlashini **kafolatlamaydi** (forum) | [forum 36851](https://www.pythonanywhere.com/forums/topic/36851/) |
 | **Vercel Hobby** | Funksiya 300 s gacha | Faqat notijorat; limitdan oshsa jamoa to'xtatilishi mumkin | [Vercel Hobby](https://vercel.com/docs/plans/hobby) |
 | **Neon** (Postgres) | Har loyiha 1 GB, 100 CU-soat/oy | 5 daqiqa ishlatilmasa "uxlaydi" (tez uyg'onadi); eski sahifalarda boshqa raqamlar bor | [Neon plans](https://neon.com/docs/introduction/plans), [FAQ](https://neon.com/faqs/free-plan-limits-and-quotas) |
@@ -132,6 +132,32 @@ Fikr: Django ichidagi webhook yetarli; aiogram ijarachi kabineti (MVP dan keyin,
 Fikr: VPS (Oracle, Hetzner) deploy ni eng chuqur o'rgatadi (Linux, Nginx, HTTPS sertifikati, systemd) — bu dasturchining
 o'rganish maqsadi; lekin 12 kunlik muddatda vaqt oladi. PaaS (Railway, Render) — tezroq, kamroq o'rgatadi.
 
+### 3.4 Yangilanish (2026-12-15, 3-qism): Koyeb yopiq, Render free qayta tekshirildi
+**Koyeb — fakt va manbalar bir-biriga zid:**
+- **Dasturchining o'z kuzatuvi (2026-12-15):** Koyeb da akkaunt ochishda bepul tarif yangi foydalanuvchilar uchun yopiq ekani ko'rindi. Bu — eng yangi va birinchi qo'l dalil.
+- 3-tomon saytlari: Koyeb 2026-fevraldan yangi akkauntlar uchun bepul Starter ni yopgan, yangi foydalanuvchi Pro ($29/oy + hisoblash, $10 hisoblash ichida) dan boshlaydi
+  ([agentdeals — Koyeb](https://agentdeals.dev/vendor/koyeb), [agentdeals hosting 2026](https://agentdeals.dev/hosting-free-tier-comparison-2026)); boshqalari hali bepul instance ni yozadi, lekin karta va $29 hold bilan ([snapdeploy](https://snapdeploy.dev/blog/free-cloud-deployment-platforms-2026-comparison)).
+- **Rasmiy FAQ** hali ham "1 ta bepul web Service" deydi (oxirgi yangilanish 2026-05-27), lekin "fraud ga qarshi karta talab qilamiz" va **$29 pre-authorization hold** ni ham yozadi ([Koyeb pricing FAQ](https://www.koyeb.com/docs/faqs/pricing)); [narxlar sahifasida](https://www.koyeb.com/pricing) bepul web instance qatori yo'q.
+- Xulosa: rasmiy FAQ ro'yxatdan o'tish oqimidan orqada qolgan. Har holda Koyeb endi "karta siz, $0" emas → **bizning byudjet qaroriga mos emas**.
+
+**Render free — rasmiy hujjat bo'yicha** ([render.com/docs/free](https://render.com/docs/free), 2026-12-15):
+| Savol | Javob |
+|---|---|
+| Karta kerakmi | Free web service yaratish uchun talab **aytilmagan**; to'lov usuli faqat limitdan oshganda muhim: karta bo'lmasa, trafik tugasa free servislar oy oxirigacha **to'xtatiladi**, build daqiqalari tugasa yangi build lar **o'chiriladi** (eski build ishlashda davom etadi). Render ning hosting sahifalari "No credit card required" deydi ([Python hosting](https://render.com/hosting/python)) |
+| Uxlash | 15 daqiqa kiruvchi trafik bo'lmasa uxlaydi; uyg'onish **~1 daqiqa**; lokal fayllar o'chadi |
+| Soatlar | Workspace ga oyiga **750 free instance soat**; tugasa barcha free servislar oy boshigacha to'xtatiladi. 1 ta servis 31 kunlik oyda 744 soat — sig'adi |
+| Trafik / build limitlari | Raqam sahifada yo'q; "oylik limitga kiradi" deyiladi |
+| Yo'q narsalar | **Shell (SSH) yo'q**, one-off job yo'q; pre-deploy buyrug'i free da bor-yo'qligi aytilmagan |
+| Python versiyasi | `PYTHON_VERSION` env (to'liq, masalan 3.13.5) yoki `.python-version` fayli (`3.13` yetadi); aks holda sukut 3.14.10 ([python-version](https://render.com/docs/python-version)) |
+| Port va env | Sukut port **10000**; Python uchun `GUNICORN_CMD_ARGS=--preload --access-logfile - --bind=0.0.0.0:10000`; avtomatik `RENDER_EXTERNAL_HOSTNAME`, `RENDER_EXTERNAL_URL` ([environment-variables](https://render.com/docs/environment-variables)) |
+| Health check | HTTP health check yo'li (`healthCheckPath`) web servislar uchun bor; free da cheklov aytilmagan ([health-checks](https://render.com/docs/health-checks)) |
+| Django qo'llanmasi | `build.sh`: `pip install`, `collectstatic`, `migrate`; Build Command `./build.sh`; WhiteNoise + `dj-database-url` ([deploy-django](https://render.com/docs/deploy-django)). Procfile haqida hech narsa yo'q — buyruqlar dashboard yoki `render.yaml` da |
+| Render Postgres free | 30 kunda muddati tugaydi (+14 kun), 1 GB, backup yo'q → **Neon** qoladi |
+
+Fikr (AI): Render free + Neon — hozir mavjud bo'lgan eng oson $0 variant. Asosiy narx — **uyg'onish ~1 daqiqa**: bu bizning 5 s chegaramizdan
+(decisions.md) ancha katta, ya'ni o'lchov deyarli aniq "Railway ga o'tamiz" natijasini beradi. Shuning uchun Render — o'rganish va
+v0.0.1–v0.3.0 davri uchun, topshirishdan oldin Railway Hobby (~$5) yoki boshqa uxlamaydigan variant.
+
 ## 4. AI modellar / API lar
 Kerak emas: PRD da AI funksiyasi yo'q.
 
@@ -145,7 +171,8 @@ Kerak emas: PRD da AI funksiyasi yo'q.
 3. **Xarita:** inline SVG + `svg-pan-zoom` (yoki `panzoom`); har zona `store_id` bilan; **har do'kon uchun havola**
    (`/map?store=12`) — TCM dagi `?location=` kabi; botdagi "Xaritada ko'rish" shu havolani ochadi.
 4. **Qidiruv:** pg_trgm + qo'lda yozilgan ruscha sinonimlar + lotin/kirill transliteratsiyasi.
-5. **Hosting (bepul byudjet qarori bo'yicha):** veb-ilova + bot — **Koyeb bepul** (1 servis yetadi, chunki bot ichkarida;
+5. ⚠️ **2026-12-15 kechqurun eskirdi — §3.4 ga qarang (Koyeb bepul tarifi yangi akkauntlar uchun ochilmadi).**
+   **Hosting (bepul byudjet qarori bo'yicha):** veb-ilova + bot — **Koyeb bepul** (1 servis yetadi, chunki bot ichkarida;
    Render ga qaraganda kamroq uxlaydi), **database — Neon** (Render Postgres 30 kunda o'chadi).
    **Agar dasturchi oyiga ~$5 sarflashga rozi bo'lsa** — Railway Hobby: uxlamaydi, Postgres ham bor, deploy oson.
    **Agar deploy ni chuqur o'rganish ustun bo'lsa** — Oracle Always Free VM ($0, doim yoqiq), lekin Linux sozlashga ~1 kun ketadi.
@@ -162,5 +189,6 @@ Barchasi 2026-12-15 da tekshirildi.
 - Qidiruv: [Django PostgreSQL lookups](https://docs.djangoproject.com/en/stable/ref/contrib/postgres/lookups/), [UzTransliterator](https://pypi.org/project/UzTransliterator), [arXiv 2205.09578](https://arxiv.org/abs/2205.09578), [alifbo](https://pypi.org/project/alifbo/)
 - Telegram: [Mini Apps](https://core.telegram.org/bots/webapps), [Webhooks](https://core.telegram.org/bots/webhooks), [Bot API](https://core.telegram.org/bots/api), [aiogram webhook](https://docs.aiogram.dev/en/v3.33.0/dispatcher/webhook.html), [djangogram](https://github.com/ummataliyev/djangogram)
 - Stack: [django-htmx tips](https://django-htmx.readthedocs.io/en/stable/tips.html), [django-htmx-patterns](https://github.com/spookylukey/django-htmx-patterns)
+- 3-qism (2026-12-15): [Koyeb pricing FAQ (rasmiy)](https://www.koyeb.com/docs/faqs/pricing), [Koyeb pricing](https://www.koyeb.com/pricing), [agentdeals — Koyeb](https://agentdeals.dev/vendor/koyeb), [agentdeals — hosting 2026](https://agentdeals.dev/hosting-free-tier-comparison-2026), [snapdeploy 2026](https://snapdeploy.dev/blog/free-cloud-deployment-platforms-2026-comparison), [Render free](https://render.com/docs/free), [Render Python version](https://render.com/docs/python-version), [Render Django](https://render.com/docs/deploy-django), [Render env vars](https://render.com/docs/environment-variables), [Render health checks](https://render.com/docs/health-checks), [Render cold starts](https://render.com/articles/do-render-apps-sleep-or-have-cold-starts), [Render Python hosting](https://render.com/hosting/python)
 - Hosting: [Render free](https://render.com/docs/free), [Koyeb pricing FAQ](https://koyeb.com/docs/faq/pricing), [Koyeb forum](https://community.koyeb.com/t/deployment-keeps-sleeping/3300), [PythonAnywhere forum](https://www.pythonanywhere.com/forums/topic/36851/), [Vercel Hobby](https://vercel.com/docs/plans/hobby), [Vercel fair use](https://vercel.com/docs/limits/fair-use-guidelines), [Neon plans](https://neon.com/docs/introduction/plans), [Neon FAQ](https://neon.com/faqs/free-plan-limits-and-quotas), [Supabase pricing](https://supabase.com/pricing), [Supabase pausing](https://supabase.com/docs/guides/platform/project-pausing), [Cloudinary billing](https://cloudinary.com/documentation/billing_and_plans)
 - 2-qism (2026-12-15): [tcmall.uz/ru/scheme](https://tcmall.uz/ru/scheme) (brauzerda ochildi), [riviera-mall.uz](https://riviera-mall.uz/) (brauzerda ochildi), [Mega Planet — Yandex](https://yandex.com.tr/maps/org/mega_planet/207923975714/inside/), [NEXT — kupi.com](https://www.kupi.com/en-ae/explore/uzbekistan/tashkent/next-mall), [Compass — afisha.uz](https://www.afisha.uz/ru/places/trts-compass), [Compass — goldenpages](https://www.goldenpages.uz/en/company/?Id=88167), [alpinejs.dev](https://alpinejs.dev/), [Alpine Start Here](https://alpinejs.dev/start-here), [PTB custom webhook (Django)](https://docs.python-telegram-bot.org/en/latest/examples.customwebhookbot.html), [Django async](https://docs.djangoproject.com/en/stable/topics/async/), [latenode forum](https://community.latenode.com/t/configuring-async-telegram-bot-webhooks-in-django-framework/32335), [Bot API changelog](https://core.telegram.org/bots/api-changelog), [Oracle Always Free](https://docs.oracle.com/iaas/Content/FreeTier/resourceref.htm), [InfoQ — Oracle limits](https://infoq.com/news/2026/07/oracle-cloud-free-tier-limits/), [Railway plans](https://docs.railway.com/pricing/plans), [Hetzner price adjustment](https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/), [Better Stack — Hetzner](https://betterstack.com/community/guides/web-servers/hetzner-cloud-review/), [Render API hosting](https://render.com/hosting/apis), [Render cost article](https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses), [PythonAnywhere blog](https://blog.pythonanywhere.com/222/)

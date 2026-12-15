@@ -23,7 +23,7 @@ webhook, cold start o'lchovi) birinchi kuniyoq tekshiriladi. 0.0.1 — SemVer da
 - [ ] `base.html` + bosh sahifa skeleti (GoodBuy, shior, manzil, ish vaqti) — tanlangan palitra bilan
 - [ ] `/health/` → `200` va versiya
 - [ ] Neon da database, lokal Postgres yoki Neon branch bilan ishlash
-- [ ] Koyeb ga deploy (GitHub dan), `DJANGO_ALLOWED_HOSTS`
+- [ ] Render ga deploy (GitHub dan, `render.yaml` Blueprint) — `docs/DEPLOY.md`
 - [ ] BotFather da bot; `setWebhook` + `secret_token`; `/start` → salom + "GoodBuy ni ochish" (web_app tugma); menyu tugmasi
 - [ ] `docs/DEPLOY.md` 1-versiya: qadamlar va rollback (oldingi deploy ga qaytish)
 - [ ] Cold start o'lchovi boshlanadi: sayt va bot `/start`, ≥1 soat kutib, 3 marta
@@ -75,7 +75,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 **Tayyor:** PRD F11–F17 mezonlari; VERSION = 0.3.0, CHANGELOG, `git tag -a v0.3.0`.
 
 ## Yakun — 26-dek
-- [ ] Cold start natijasi bo'yicha qaror (Koyeb qoladi yoki Railway)
+- [ ] Cold start natijasi bo'yicha qaror (Render qoladi yoki Railway)
 - [ ] README (jonli havola, skrinshotlar), `docs/DEPLOY.md` (rollback bilan)
 - [ ] `PORTFOLIO.md` (dasturchi o'zi), `ai-log/PROGRESS.md`, demo video
 - [ ] Repo public, SUBMISSION.md tekshiruv ro'yxati

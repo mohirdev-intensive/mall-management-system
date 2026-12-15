@@ -11,7 +11,7 @@ flowchart LR
   TGAPI[Telegram Bot API] -->|webhook POST| App
   App -->|sendMessage| TGAPI
   Admin[Admin] -->|/admin| App
-  subgraph Koyeb [Koyeb — 1 ta bepul servis]
+  subgraph Render [Render — 1 ta bepul web servis]
     App[Django ilova<br/>sahifalar + HTMX + bot webhook + admin]
   end
   App --> DB[(Neon PostgreSQL<br/>pg_trgm)]
@@ -19,7 +19,7 @@ flowchart LR
 ```
 
 Bitta Django ilova hammasini qiladi: xaridor sahifalari, Mini App (xuddi shu sahifalar Telegram ichida), bot webhook i va admin panel.
-Sababi: bitta servis — bitta deploy, Koyeb bepul tarifiga sig'adi (decisions.md, RESEARCH.md §3.2).
+Sababi: bitta servis — bitta deploy, Render bepul tarifiga sig'adi (decisions.md, RESEARCH.md §3.2, §3.4).
 
 ## 2. Stack
 | Qatlam | Texnologiya | Qaror (decisions.md) |
@@ -30,9 +30,9 @@ Sababi: bitta servis — bitta deploy, Koyeb bepul tarifiga sig'adi (decisions.m
 | Xarita | Inline SVG + `svg-pan-zoom` | Stack |
 | Database | PostgreSQL (Neon bepul), `pg_trgm` kengaytmasi | Hosting |
 | Bot | Django view (webhook) + Bot API ga oddiy HTTPS so'rov (`requests`) | Stack; kutubxona tanlovi pastda §4.3 |
-| Hosting | Koyeb bepul (Buildpack yoki Dockerfile, `gunicorn`) — [Koyeb Django guide](https://www.koyeb.com/docs/deploy/django) | Hosting |
+| Hosting | Render free web service (Frankfurt), `render.yaml` + `build.sh`, `gunicorn` — [Render Django guide](https://render.com/docs/deploy-django); Koyeb yopilgani uchun almashtirildi | Hosting |
 | Statik fayllar | WhiteNoise (Django uchun keng tarqalgan usul; tekshirilmagan) | Stage 1a da |
-| Admin rasmlari (v0.3.0) | Cloudinary bepul — Koyeb diski doimiy emas | Stage 3 da |
+| Admin rasmlari (v0.3.0) | Cloudinary bepul — Render diski doimiy emas (uxlaganda fayllar o'chadi) | Stage 3 da |
 | Auth | Django `auth` (faqat admin; xaridor ro'yxatdan o'tmaydi) | PRD §6 |
 
 ## 3. Ma'lumotlar modeli
@@ -141,13 +141,13 @@ Admin `/admin/` → kirish (rate limit) → do'kon yoki aksiyani o'zgartiradi �
 | `/admin/` | Admin | 0.3.0 (Django admin 0.0.1 dan bor, faqat lokal ishlatiladi) |
 
 ## 5. Xavfsizlik
-- **Sirlar** faqat `.env` / Koyeb environment da: `DJANGO_SECRET_KEY`, `DATABASE_URL`, `TELEGRAM_BOT_TOKEN`,
+- **Sirlar** faqat `.env` / Render Environment da: `DJANGO_SECRET_KEY`, `DATABASE_URL`, `TELEGRAM_BOT_TOKEN`,
   `TELEGRAM_WEBHOOK_SECRET`, `DJANGO_ALLOWED_HOSTS`. `.env.example` da qiymatsiz. Brauzerga hech qanday sir chiqmaydi.
 - **Webhook:** `secret_token` sarlavhasi tekshiriladi; noto'g'risi → `403`.
 - **Mini App `initData`** (v0.2.0): HMAC-SHA-256 bilan serverda tekshiriladi, `auth_date` eskirgani rad etiladi; test bilan (TODOS).
   MVP da xaridorning shaxsi kerak emas — tekshiruv analitikada `source=telegram` ni ishonchli qilish uchun.
 - **Freym (iframe):** Telegram Web Mini App ni iframe ichida ko'rsatadi; sahifalar `frame-ancestors` bilan faqat Telegram ga ruxsat beradi (`stores/telegram_frame.py`), admin esa `DENY`.
-- **Admin:** faqat `is_staff`; login formasida rate limiting (Stage 3, AGENTS.md §7); `DEBUG=False` productionda; HTTPS (Koyeb).
+- **Admin:** faqat `is_staff`; login formasida rate limiting (Stage 3, AGENTS.md §7); `DEBUG=False` productionda; HTTPS (Render).
 - **Kiritilgan ma'lumot:** Django ORM (SQL qo'lda yozilmaydi), shablonlar avtomatik escape qiladi, qidiruv so'zi uzunligi cheklanadi.
 - **Mustaqil review:** auth va webhook kodi chiqarishdan oldin boshqa sessiyada tekshiriladi (AGENTS.md §7).
 
@@ -171,6 +171,6 @@ docs/design/             HTML mockup
 ```
 
 ## 7. Ochiq texnik savollar (Stage 1a da hal qilinadi)
-- Koyeb: Buildpack yoki Dockerfile (ikkalasi ham hujjatda bor).
+- Render build bosqichi Neon ga ulana oladimi (`migrate`) — hujjatda aytilmagan, birinchi deploy da tekshiriladi.
 - Neon ga ulanish: `DATABASE_URL` + `dj-database-url` (keng tarqalgan; tekshirilmagan).
 - Qavat SVG lari: o'zimiz chizamiz (OPEN_QUESTIONS #2) — oddiy to'rtburchak zonalar.

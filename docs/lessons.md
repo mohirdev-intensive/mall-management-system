@@ -8,6 +8,7 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-15 — RESEARCH.md recommended Koyeb's free tier from its pricing FAQ and third-party pages; at sign-up the free plan was closed for new users → Rule: before choosing a hosting/SaaS free tier, open its sign-up page (or ask the developer to) and record the date; a pricing FAQ is not proof that new accounts get the plan.
 - 2026-12-15 — Tests failed with "Missing staticfiles manifest entry": Django runs tests with DEBUG=False, and WhiteNoise's manifest storage needs collectstatic → Rule: tests use the plain StaticFilesStorage (settings.TESTING); production keeps the manifest storage.
 - 2026-12-15 — The browser pane opened mockup.html as a snapshot without a base URL, so the bundled font failed to load and looked like a bug → Rule: check pages with local files (fonts, images) through a local HTTP server, not file://.
 - 2026-12-15 — RESEARCH.md v1 said no Tashkent mall site has an interactive map; tcmall.uz/ru/scheme has one, but it is rendered by JavaScript, so search snippets and plain HTML fetches missed it → Rule: check claims about competitors' features in a real browser before writing them as facts.

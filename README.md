@@ -47,7 +47,7 @@ Shrift Manrope bilan ko'rish uchun lokal serverda oching: `python -m http.server
 - **Django ilova** (`goodbuy/` sozlamalar, `stores/` sahifalar, `bot/` Telegram webhook va `setup_bot` buyrug'i; `promos/`, `analytics/` keyingi bosqichlarda)
 - **PostgreSQL** (Neon): do'konlar, qavatlar, aksiyalar; qidiruv uchun `pg_trgm`
 - **Xarita**: inline SVG + `svg-pan-zoom`
-- **Hosting**: Koyeb (bepul), birinchi ochilish kechikishi o'lchanadi
+- **Hosting**: Render free + Neon (`render.yaml`, `build.sh`); birinchi ochilish kechikishi o'lchanadi
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

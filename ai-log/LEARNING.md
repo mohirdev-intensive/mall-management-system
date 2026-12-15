@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-15 — Build, pre-deploy va start: migrate qayerda ishlaydi
+- **Faza / stage:** Faza 4, Stage 1a (`build.sh`, `render.yaml`)
+- **Qaror / vaziyat:** Render free da pre-deploy buyrug'i yo'q, shuning uchun `migrate` build bosqichida (`build.sh`) ishlaydi.
+- **Nega:** Deploy 3 bosqich: **build** (kutubxonalar, statik fayllar), **pre-deploy** (bazani yangilash — faqat pullik), **start** (server). `migrate` start da bo'lsa, har uyg'onishda (cold start) qo'shimcha vaqt ketadi. Build da bo'lsa — bir marta, yangi kod ishga tushishidan oldin. Shuning uchun migratsiyalar "orqaga mos" bo'lishi kerak: eski kod yangi bazada ham ishlay olsin.
+- **Muqobil:** Pullik tarifda `preDeployCommand: python manage.py migrate`.
+- **Tekshiruv savoli:** Render dagi rollback nima uchun bazani avtomatik qaytarmaydi va bu nima uchun xavfli?
+- **Holat:** needs review
+
+## 2026-12-15 — Infrastructure as code: render.yaml
+- **Faza / stage:** Faza 4, Stage 1a
+- **Qaror / vaziyat:** Render sozlamalari (tarif, region, buyruqlar, health check, env nomlari) dashboard da qo'lda emas, repodagi `render.yaml` da. Sirlar faylda emas (`sync: false`).
+- **Nega:** Sozlama git da — kim, qachon, nimani o'zgartirgani ko'rinadi; boshqa odam bir tugma bilan qayta yarata oladi (AGENTS.md: DEPLOY.md "noldan"). Sir esa faylga yozilsa GitHub ga chiqib ketadi.
+- **Muqobil:** Dashboard da qo'lda sozlash — tez, lekin takrorlab bo'lmaydi va hech qayerda yozilmaydi.
+- **Tekshiruv savoli:** Nega `TELEGRAM_WEBHOOK_SECRET` uchun Render ning `generateValue` ini ishlatmadik?
+- **Holat:** needs review
+
 ## 2026-12-15 — Sozlamalar .env dan va "fail closed"
 - **Faza / stage:** Faza 4, Stage 1a (`goodbuy/settings.py`)
 - **Qaror / vaziyat:** Barcha sirlar va muhitga bog'liq qiymatlar (`DJANGO_SECRET_KEY`, `DATABASE_URL`, `TELEGRAM_*`) environment dan olinadi. `DEBUG=0` bo'lib kalit yo'q bo'lsa, ilova umuman ishga tushmaydi. Webhook ham sir sozlanmagan bo'lsa hamma so'rovni 403 qiladi.
