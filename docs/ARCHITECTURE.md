@@ -113,7 +113,7 @@ sequenceDiagram
 ### 4.2 Telegram: bot → Mini App
 1. Foydalanuvchi `/start` yuboradi → Telegram `POST /bot/webhook/` ga yuboradi.
 2. View `X-Telegram-Bot-Api-Secret-Token` sarlavhasini tekshiradi ([Bot API](https://core.telegram.org/bots/api): `setWebhook` dagi `secret_token`) — begona so'rov rad etiladi.
-3. View darhol `200` qaytaradi va `sendMessage` bilan javob yuboradi: salom + "GoodBuy ni ochish" (web_app tugma) + v0.2.0 da menyu.
+3. View javobni **HTTP javobning o'zida** qaytaradi: `{"method": "sendMessage", ...}` — salom + "GoodBuy ni ochish" (web_app tugma); v0.2.0 da menyu. Ikkinchi so'rov va token kerak emas ([Bot API](https://core.telegram.org/bots/api): "Making requests when getting updates"). Webhook, buyruqlar va menyu tugmasi `python manage.py setup_bot` bilan o'rnatiladi.
 4. Mini App = oddiy sahifa. `telegram-web-app.js` bor bo'lsa — Telegram ranglari (`--tg-theme-*`) va `BackButton` ishlatiladi; yo'q bo'lsa — oddiy brauzer rejimi.
 5. "Xaritada ko'rish" (botda) → `https://<domain>/map/?store=<slug>` ni Mini App ichida ochadi.
 
@@ -135,7 +135,7 @@ Admin `/admin/` → kirish (rate limit) → do'kon yoki aksiyani o'zgartiradi �
 | `/map/?floor=&store=` | Xarita | 0.1.0 |
 | `/promos/` | Aksiyalar | 0.2.0 |
 | `/bot/webhook/` | Telegram webhook (POST) | 0.0.1 |
-| `/health/` | `200` + versiya (AGENTS.md Faza 5) | 0.0.1 |
+| `/health/` | `200` + versiya (AGENTS.md Faza 5); database ga murojaat qilmaydi — Neon uxlay olsin | 0.0.1 |
 | `/sitemap.xml` | SEO | 0.2.0 |
 | `/privacy/` | Maxfiylik siyosati | 0.3.0 |
 | `/admin/` | Admin | 0.3.0 (Django admin 0.0.1 dan bor, faqat lokal ishlatiladi) |
@@ -146,6 +146,7 @@ Admin `/admin/` → kirish (rate limit) → do'kon yoki aksiyani o'zgartiradi �
 - **Webhook:** `secret_token` sarlavhasi tekshiriladi; noto'g'risi → `403`.
 - **Mini App `initData`** (v0.2.0): HMAC-SHA-256 bilan serverda tekshiriladi, `auth_date` eskirgani rad etiladi; test bilan (TODOS).
   MVP da xaridorning shaxsi kerak emas — tekshiruv analitikada `source=telegram` ni ishonchli qilish uchun.
+- **Freym (iframe):** Telegram Web Mini App ni iframe ichida ko'rsatadi; sahifalar `frame-ancestors` bilan faqat Telegram ga ruxsat beradi (`stores/telegram_frame.py`), admin esa `DENY`.
 - **Admin:** faqat `is_staff`; login formasida rate limiting (Stage 3, AGENTS.md §7); `DEBUG=False` productionda; HTTPS (Koyeb).
 - **Kiritilgan ma'lumot:** Django ORM (SQL qo'lda yozilmaydi), shablonlar avtomatik escape qiladi, qidiruv so'zi uzunligi cheklanadi.
 - **Mustaqil review:** auth va webhook kodi chiqarishdan oldin boshqa sessiyada tekshiriladi (AGENTS.md §7).

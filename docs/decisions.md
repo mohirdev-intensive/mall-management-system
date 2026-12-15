@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-15 — Bot answers inside the webhook HTTP response; /health/ does not touch the database
+Why: The Bot API lets a webhook reply carry the next call (`{"method": "sendMessage", ...}`, "Making requests when getting updates", core.telegram.org/bots/api). The /start reply then needs no second request and no bot token at request time, and Telegram gets its 200 at once (RESEARCH.md §2.5). The token is only used by `manage.py setup_bot` (setWebhook, commands, menu button). /health/ skips the database because the platform calls it every few seconds and would keep the free Neon database awake.
+Rejected: Calling sendMessage with `requests` inside the view (slower, a failure there could delay the 200); python-telegram-bot (needs ASGI, ARCHITECTURE.md §4.3); a database ping in /health/.
+Revisit when: the bot needs to know whether a message was delivered (the webhook reply gives no result), or sends more than one message per update.
+
+## 2026-12-15 — Local development may run on SQLite until Stage 1b; production always uses DATABASE_URL
+Why: Stage 1a has no models of its own, so `DATABASE_URL` empty → SQLite lets the developer start without a database password in .env. Stage 1b needs PostgreSQL (pg_trgm search), so from then on local runs use PostgreSQL 17 (already installed) or a Neon branch.
+Rejected: SQLite everywhere (no pg_trgm); requiring PostgreSQL from the first command (blocks the start on credentials).
+Revisit when: Stage 1b starts (switch local .env to PostgreSQL).
+
 ## 2026-12-15 — Logo: variant 2 (gold map pin with a "G" on a midnight-blue circle)
 Why: Developer's choice after comparing three variants in Telegram light and dark mode, as avatar and as favicon (OPEN_QUESTIONS #21). The pin says "find it on the map", which is GoodBuy's main job (PRD F5). `docs/design/logo.svg` and `icon.svg` are copies of variant 2, produced by `make_logos.py` (`CHOSEN = 2`).
 Rejected: Variant 1 (shopping bag — generic for shops), variant 3 (gold tile — the extra dot is noisy at 16 px).

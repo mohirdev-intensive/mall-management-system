@@ -22,8 +22,8 @@ Asos: `projects/mall-portal/inputs/` (buyurtmachining 3 ta ovozli xabari va TZ).
 |---|---|---|---|---|
 | 1 | Brainstorm | `docs/brainstorm/01–03`, `OPEN_QUESTIONS.md`, PRD 0.3 | ✅ tugadi | 15-dek |
 | 2 | Research | `docs/RESEARCH.md` (manbalar bilan) | ✅ tugadi | 15-dek |
-| 3 | Rejalashtirish | `ARCHITECTURE.md`, `STAGES.md`, decisions, README, HTML mockup | ⏳ boshlandi (stack va hosting tanlandi) | 15–16-dek |
-| 4 | Qurish | v0.1.0 → v0.2.0 → v0.3.0 | — | 17–25-dek |
+| 3 | Rejalashtirish | `ARCHITECTURE.md`, `STAGES.md`, decisions, README, HTML mockup | ✅ tasdiqlandi (2026-12-15) | 15-dek |
+| 4 | Qurish | v0.0.1 → v0.1.0 → v0.2.0 → v0.3.0 | ⏳ Stage 1a boshlandi (2026-12-15) | 15–25-dek |
 | 5 | Deploy | Har versiya deploy qilinadi; `DEPLOY.md` | — | har versiyada |
 | 6 | Xulosa | `PORTFOLIO.md`, `PROGRESS.md`, demo video | — | 26-dek |
 

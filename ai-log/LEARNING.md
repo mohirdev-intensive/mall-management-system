@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-15 — Sozlamalar .env dan va "fail closed"
+- **Faza / stage:** Faza 4, Stage 1a (`goodbuy/settings.py`)
+- **Qaror / vaziyat:** Barcha sirlar va muhitga bog'liq qiymatlar (`DJANGO_SECRET_KEY`, `DATABASE_URL`, `TELEGRAM_*`) environment dan olinadi. `DEBUG=0` bo'lib kalit yo'q bo'lsa, ilova umuman ishga tushmaydi. Webhook ham sir sozlanmagan bo'lsa hamma so'rovni 403 qiladi.
+- **Nega:** "Fail closed" — sozlash xatosi bo'lsa, tizim xavfsiz tomonga yopiladi (ishlamaydi), "ochiq" ishlab ketmaydi. Kalitsiz production — sessiya va parollarni soxtalashtirish mumkin bo'ladi.
+- **Muqobil:** Kodga sukut bo'yicha kalit yozish — tez, lekin GitHub ga chiqib ketadi va hamma deploy da bir xil bo'ladi.
+- **Tekshiruv savoli:** Agar Koyeb da `TELEGRAM_WEBHOOK_SECRET` ni qo'yishni unutsak, bot nima qiladi va nega bu yaxshi?
+- **Holat:** needs review
+
+## 2026-12-15 — Webhook javobining o'zida Bot API metodi
+- **Faza / stage:** Faza 4, Stage 1a (`bot/views.py`)
+- **Qaror / vaziyat:** `/start` ga javob alohida `sendMessage` so'rovi bilan emas, webhook ning HTTP javobida `{"method": "sendMessage", ...}` JSON i bilan qaytariladi.
+- **Nega:** Bitta so'rov kam — tezroq; Telegram 200 ni darhol oladi (qayta yubormaydi); token so'rov paytida kerak emas. Kamchiligi: xabar yetkazildimi — bilib bo'lmaydi.
+- **Muqobil:** View ichida `requests.post(.../sendMessage)` — natijani bilamiz, lekin sekinroq va xato bo'lsa javob kechikadi.
+- **Tekshiruv savoli:** Nega webhook view JSON buzilgan bo'lsa ham 200 qaytaradi?
+- **Holat:** needs review
+
 ## 2026-12-15 — Shriftni loyiha ichiga qo'shish (self-hosting) va subset
 - **Faza / stage:** Faza 3 (logo, mockup)
 - **Qaror / vaziyat:** Manrope shrifti Google Fonts saytidan ulanmadi, balki `docs/design/fonts/` ga qo'shildi. `pyftsubset` bilan faqat kerakli harflar (lotin, o'zbek/rus kirill) qoldirildi va WOFF2 ga siqildi: 164 KB → 32 KB. `font-display: swap` va `<link rel="preload">`.

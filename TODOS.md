@@ -1,28 +1,27 @@
 ## Now
-Phase 3 (planning): palette B and logo variant 2 (map pin) are chosen; design is in docs/design/.
-Waiting for the developer to approve ARCHITECTURE.md and STAGES.md; then Phase 3 closes and Stage 1a (0.0.1) starts.
+Phase 4, Stage 1a (0.0.1): local skeleton done — settings from .env, home page, /health/, bot webhook, 18 tests pass.
+Next: the developer creates Neon, Koyeb and the bot in BotFather; then first deploy, setup_bot, cold-start measurement, tag v0.0.1.
 
 ## Open
-- [ ] Phase 3: developer approves ARCHITECTURE.md and STAGES.md
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
-- [ ] Stage 1a: Django 6.1 project, stores and bot apps, requirements.txt, .env.example
-- [ ] Stage 1a: settings from .env, DEBUG off in production, WhiteNoise, /health/
-- [ ] Stage 1a: base.html and home page skeleton in the chosen palette
 - [ ] Stage 1a: Neon database and Koyeb deploy from GitHub
-- [ ] Stage 1a: bot /start with Mini App button, setWebhook with secret_token, webhook tests
+- [ ] Stage 1a: developer creates the bot in BotFather (token into .env / Koyeb only), uploads the avatar
+- [ ] Stage 1a: run `manage.py setup_bot` after deploy; check getWebhookInfo
 - [ ] Stage 1a: docs/DEPLOY.md with rollback; VERSION 0.0.1, CHANGELOG, tag v0.0.1
 - [ ] After the first deploy: measure cold start of the site and of the bot /start reply (3 tries after ≥1 h idle); if the median is above 5 s, move to Railway before submission
 - [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
-- [ ] Build: webhook view returns 200 fast; check getWebhookInfo pending_update_count after deploy (RESEARCH.md §2.5)
 - [ ] Make the repo public before submission
 
 ## Phases
-- [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
 - [ ] 5. Ship: live URL, docs/DEPLOY.md with rollback steps
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1a: Django 6.1.4 skeleton, settings from .env, WhiteNoise, Procfile (0.0.0)
+- [x] Stage 1a: home page in palette B with logo, /health/, Telegram theme script (0.0.0)
+- [x] Stage 1a: bot webhook with secret_token, /start reply with Mini App button, setup_bot command, tests (0.0.0)
+- [x] 3. Planning: docs/ARCHITECTURE.md, docs/STAGES.md, decisions, README, design mockup and logo (0.0.0)
 - [x] Phase 3: logo chosen — variant 2, map pin (0.0.0)
 - [x] Phase 3: palette B chosen; Manrope font bundled; logo variants generated (0.0.0)
 - [x] Phase 3: ARCHITECTURE.md, STAGES.md, design mockup, project README drafted (0.0.0)

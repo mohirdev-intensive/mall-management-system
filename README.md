@@ -7,7 +7,7 @@
 
 <p align="center"><b>Live demo:</b> hali yo'q — birinchi deploy Stage 1a da (v0.0.1) · <a href="#part-2-for-engineers">For engineers</a></p>
 
-> **Holat (2026-12-15):** Faza 3 — rejalashtirish. Kod hali yozilmagan. Quyida — mahsulot g'oyasi va dizayn mockupi.
+> **Holat (2026-12-15):** Faza 4, Stage 1a — Django skeleti, bosh sahifa, `/health/` va bot webhook i lokal ishlaydi; birinchi deploy hali qilinmagan.
 > Demo savdo markazi va do'konlar o'ylab topilgan.
 
 ---
@@ -44,7 +44,7 @@ Shrift Manrope bilan ko'rish uchun lokal serverda oching: `python -m http.server
 
 ## How it fits together
 
-- **Django ilova** (`goodbuy/`, `stores/`, `promos/`, `bot/`, `analytics/` — Stage 1a dan): sahifalar, HTMX bo'laklari, admin, Telegram webhook
+- **Django ilova** (`goodbuy/` sozlamalar, `stores/` sahifalar, `bot/` Telegram webhook va `setup_bot` buyrug'i; `promos/`, `analytics/` keyingi bosqichlarda)
 - **PostgreSQL** (Neon): do'konlar, qavatlar, aksiyalar; qidiruv uchun `pg_trgm`
 - **Xarita**: inline SVG + `svg-pan-zoom`
 - **Hosting**: Koyeb (bepul), birinchi ochilish kechikishi o'lchanadi
@@ -53,7 +53,18 @@ Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Run it locally
 
-Hali kod yo'q. Ishga tushirish buyruqlari Stage 1a da shu yerga yoziladi.
+Needs Python 3.13. On Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+copy .env.example .env
+.venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py runserver
+```
+
+Open http://127.0.0.1:8000 (health check: `/health/`). Tests: `.venv\Scripts\python manage.py test`.
+On macOS/Linux use `.venv/bin/python` and `cp`.
 
 ## Deploy
 
