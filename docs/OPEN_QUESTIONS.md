@@ -22,3 +22,4 @@
 | 14 | MVP dagi bot faqat Mini App ni ochadimi yoki TZ §4 dagi matnli menyu ham kerakmi? | buyurtmachi | **ASSUMPTION:** faqat `/start` + Mini App tugmasi | Botning hajmi va muddati | hal qilindi | Dasturchi TZ ning barcha MVP talablarini qilishga qaror qildi: to'liq TZ §4 menyusi v0.2.0 da (2026-12-15) |
 | 15 | Mini App ni TZ 2-bosqichidan birinchi versiyaga olib kelamizmi? | dasturchi | — | TZ §9 dan chetga chiqish | hal qilindi | Ha, sababi decisions.md da (2026-12-15) |
 | 16 | 12 kunga sig'masa, birinchi navbatda nima keyinga qoldiriladi? | dasturchi | Taklif: brainstorm/03 dagi tartib | v0.3.0 hajmi 3 kundan ancha katta | hal qilindi | 1–4 qisqartirildi; 5–6 zaxira (2026-12-15, brainstorm/03) |
+| 17 | Stack va hosting: A (Django + HTMX) tanlanadimi; veb-ilova Render yoki Koyeb da? | dasturchi | Tavsiya: A, database Neon (RESEARCH.md §5) | Faza 3 ning birinchi qarori | ochiq | |

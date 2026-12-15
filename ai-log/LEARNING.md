@@ -21,3 +21,27 @@
 - **Muqobil:** Faqat `python` yozish — lekin macOS/Linux da ko'pincha faqat `python3` bor, u yerda buziladi.
 - **Tekshiruv savoli:** Nega `python3 x || python x` xavfsizlik hooki uchun xavfli?
 - **Holat:** needs review
+
+## 2026-12-15 — Webhook va polling (Telegram bot)
+- **Faza / stage:** Faza 2 (research)
+- **Qaror / vaziyat:** Bot uchun webhook tavsiya qilindi (RESEARCH.md §2.4, §5).
+- **Nega:** Polling — bot har bir necha soniyada Telegramdan "yangi xabar bormi?" deb so'raydi, buning uchun doim ishlab turadigan dastur kerak. Webhook — Telegram o'zi bizning HTTPS manzilimizga xabarni yuboradi; oddiy veb-server yetarli. Bepul hostingda doimiy jarayon qiyin, veb-server esa bor.
+- **Muqobil:** Polling — lokal kompyuterda sinash uchun qulay (HTTPS kerak emas).
+- **Tekshiruv savoli:** Nega webhook uchun HTTPS manzil kerak, polling uchun esa kerak emas?
+- **Holat:** needs review
+
+## 2026-12-15 — Cold start ("uxlab qolish") bepul hostingda
+- **Faza / stage:** Faza 2 (research)
+- **Qaror / vaziyat:** Render bepul serveri 15 daqiqa trafik bo'lmasa uxlaydi, uyg'onishi ~1 daqiqa (RESEARCH.md §3.1).
+- **Nega:** Bepul xizmatlar resurs tejash uchun ishlatilmayotgan serverni to'xtatadi. Birinchi so'rov kelganda server qayta ishga tushadi — shu kutish "cold start". Mini App bir daqiqa ochilmasa, xaridor ketib qoladi.
+- **Muqobil:** Pullik tarif (doim yoqiq) yoki uyqusi qisqaroq xizmat (Koyeb).
+- **Tekshiruv savoli:** Nega Render bepul Postgres o'rniga Neon tavsiya qilindi?
+- **Holat:** needs review
+
+## 2026-12-15 — HTMX va server-render
+- **Faza / stage:** Faza 2 (research)
+- **Qaror / vaziyat:** Stack A (Django + HTMX) tavsiya qilindi, React (B) emas.
+- **Nega:** Server-render — sahifa HTML ko'rinishida serverda (Django shablonlari) tayyorlanadi. HTMX — HTML atributlari orqali sahifaning bir qismini serverdan qayta olib almashtiradi (masalan, qidiruv natijalari), JavaScript yozmasdan. Python/Django biladigan dasturchi uchun tez yo'l.
+- **Muqobil:** React/Next.js — brauzerda ishlaydigan murakkab interfeyslar uchun kuchli, lekin JS va React o'rganish kerak.
+- **Tekshiruv savoli:** HTMX bilan qidiruv natijasi qanday yangilanadi: brauzer butun sahifani qayta yuklaydimi?
+- **Holat:** needs review

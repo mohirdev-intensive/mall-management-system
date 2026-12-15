@@ -2,7 +2,9 @@
 
 > Bir sahifada: loyiha nima, qanday reja, hozirgacha nima qilindi, keyin nima.
 > Bu xulosa. Batafsil manbalar: `docs/PRD.md`, `TODOS.md`, `docs/decisions.md`, `docs/OPEN_QUESTIONS.md`.
-> Ular o'zgarsa, shu fayl ham yangilanadi. Oxirgi yangilanish: 2026-12-15.
+> Ular o'zgarsa, shu fayl ham yangilanadi. Oxirgi yangilanish: 2026-12-15 (Faza 2 tugadi).
+
+**Research tavsiyasi** (Faza 3 da dasturchi tanlaydi): Django + HTMX + PostgreSQL (Neon), bot webhook orqali, xarita — SVG + svg-pan-zoom.
 
 ## Loyiha
 **GoodBuy** — o'ylab topilgan savdo markazi uchun mobile-first veb-ilova va Telegram Mini App.
@@ -18,7 +20,7 @@ Asos: `projects/mall-portal/inputs/` (buyurtmachining 3 ta ovozli xabari va TZ).
 | # | Faza | Natija | Holat | Sana |
 |---|---|---|---|---|
 | 1 | Brainstorm | `docs/brainstorm/01–03`, `OPEN_QUESTIONS.md`, PRD 0.3 | ✅ tugadi | 15-dek |
-| 2 | Research | `docs/RESEARCH.md` (manbalar bilan) | ⏳ reja tasdiqlanishini kutmoqda | 15-dek |
+| 2 | Research | `docs/RESEARCH.md` (manbalar bilan) | ✅ tugadi | 15-dek |
 | 3 | Rejalashtirish | `ARCHITECTURE.md`, `STAGES.md`, decisions, README, HTML mockup | — | 16-dek |
 | 4 | Qurish | v0.1.0 → v0.2.0 → v0.3.0 | — | 17–25-dek |
 | 5 | Deploy | Har versiya deploy qilinadi; `DEPLOY.md` | — | har versiyada |
@@ -45,8 +47,10 @@ Har versiya: alohida ishlaydi, deploy qilinadi, bot orqali ochiladi, `VERSION` +
 | 2026-12-15 | PRD 0.3: TZ MVP, 3 versiya, 12 kun, 4 ta qisqartirish | `0913844` |
 | 2026-12-15 | Mentor buyruqlari AGENTS.md §8 ga yo'naltirildi | `2e4b108` |
 | 2026-12-15 | Faza 1 yopildi, PRD tasdiqlandi | `116e6d3` |
+| 2026-12-15 | PLAN.md qo'shildi | `5e7c98c` |
+| 2026-12-15 | Faza 2: RESEARCH.md — 7 ta o'xshash loyiha, 3 ta stack, bepul hosting limitlari, tavsiya | shu commit |
 
-## Faza 2 — Research rejasi (tasdiqlanishini kutmoqda)
+## Faza 2 — Research rejasi (bajarildi, natija: `docs/RESEARCH.md`)
 **Maqsad:** stack va yechimlarni taklif qilishdan oldin faktlarni yig'ish. Har bir fakt manba havolasi va tekshirilgan sana bilan.
 **Vaqt:** ~4–5 soat, 2026-12-15. **Natija:** `docs/RESEARCH.md`.
 

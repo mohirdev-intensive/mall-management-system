@@ -1,20 +1,20 @@
 ## Now
-Phase 2 (research): the plan is in PLAN.md and waits for the developer's approval.
-Next step: after approval, research and write docs/RESEARCH.md.
+Phase 2 (research) is done: docs/RESEARCH.md recommends Django + HTMX + PostgreSQL (Neon), webhook bot, SVG + svg-pan-zoom.
+Next step: Phase 3 — the developer picks the stack and hosting (OPEN_QUESTIONS #17), then ARCHITECTURE, STAGES, HTML mockup.
 
 ## Open
-- [ ] Approve the Phase 2 research plan (PLAN.md)
-- [ ] Phase 2: research into docs/RESEARCH.md (guide/02-research.md)
+- [ ] Phase 3: choose stack and hosting (OPEN_QUESTIONS #17)
+- [ ] Phase 3: ARCHITECTURE.md, STAGES.md, decisions, project README, HTML mockup
 - [ ] Make the repo public before submission
 
 ## Phases
-- [ ] 2. Research: docs/RESEARCH.md (similar products, tools, stack, with sources)
 - [ ] 3. Planning: detailed PRD, docs/ARCHITECTURE.md, docs/STAGES.md, docs/decisions.md, project README
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
 - [ ] 5. Ship: live URL, docs/DEPLOY.md with rollback steps
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] 2. Research: docs/RESEARCH.md with sources and a recommendation (0.0.0)
 - [x] 1. Brainstorm: docs/brainstorm/01–03, docs/OPEN_QUESTIONS.md, docs/PRD.md 0.3 approved (0.0.0)
 - [x] Fix mentor commands to point to AGENTS.md section 8 (0.0.0)
 - [x] Fork the template (0.0.0)
