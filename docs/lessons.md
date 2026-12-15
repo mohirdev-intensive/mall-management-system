@@ -8,6 +8,8 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-16 — With LANGUAGE_CODE="uz", Django printed `{{ 20.0 }}` as `20,0` inside SVG attributes; the browser dropped every label (tests passed, the console showed it). Rule: numbers that go into SVG/JS/CSS are formatted in Python (`f"{v:g}"`) or with `|unlocalize`, and a test checks there is no `\d,\d` in them.
+
 - 2026-12-15 — The hero with `aspect-ratio` + `max-height` shrank in width on a 560px screen: when the height hits its limit the browser derives the width back from the ratio → Rule: an element that has `aspect-ratio` and `max-height` also gets `width: 100%`.
 - 2026-12-15 — `setup_bot` hit a network timeout and the `requests` traceback printed the Bot API URL, which contains the bot token → Rule: every call whose URL holds a secret catches `requests.RequestException` and re-raises a clean error `from None`; a test checks the token is absent. A secret that was printed anywhere is rotated.
 - 2026-12-15 — `setup_bot` crashed after its Telegram calls had succeeded: the Windows console (cp1251) cannot print an emoji → Rule: management command output stays ASCII; emoji only in text sent to Telegram or the browser.

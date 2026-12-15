@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — Lokalizatsiya: sonlar kod uchun emas, odam uchun formatlanadi
+- **Faza / stage:** Faza 4, Stage 1b-6 (`/map/`)
+- **Qaror / vaziyat:** Sayt tili `uz`. Django shablonda kasr sonni o'zbekcha yozadi: `20,0`. Odam uchun to'g'ri, lekin SVG `x="20,0"` ni tushunmaydi — brauzer barcha nomlarni tashlab yubordi. Testlar o'tdi, xatoni faqat brauzer konsoli ko'rsatdi. Tuzatish: koordinatalar Python'da `f"{v:g}"` bilan (doim nuqta) tayyorlanadi; regressiya testi qo'shildi.
+- **Nega:** Ma'lumot ikki xil o'quvchiga ketadi: odam (lokal format) va mashina — SVG, JSON, JS, CSS (doim nuqta). Ularni aralashtirmaslik kerak.
+- **Muqobil:** `{% load l10n %}` va `|unlocalize` filtri — shablonda ham ishlaydi.
+- **Tekshiruv savoli:** Nega testlar o'tdi-yu, xatoni brauzer topdi? Bunday xatoni test qanday ushlaydi?
+- **Holat:** needs review
+
+## 2026-12-16 — Xarita: reja (SVG) va ma'lumot (baza) alohida
+- **Faza / stage:** Faza 4, Stage 1b-6
+- **Qaror / vaziyat:** SVG faylda faqat qavat shakli va zonalar (`id="f1-a1"`). Do'kon nomi, belgisi va havolasi bazadan olinib, zona ustiga chiziladi. `Store.zone_id` ikkalasini bog'laydi; test har do'kon zonasi rejada borligini tekshiradi. Zoom — svg-pan-zoom, pinch — o'zimizning Pointer Events kodi. Har zona oddiy `<a>` havola, shuning uchun JS siz ham ishlaydi.
+- **Nega:** Do'kon nomi o'zgarsa yoki boshqa joyga ko'chsa — admin panelda bitta maydon, rasm chizish shart emas. Ikki manba orasidagi "shartnoma" (zone_id) ni test qo'riqlaydi.
+- **Muqobil:** Nomlarni SVG ichiga yozish (har o'zgarishda yangi fayl); rasm + image map (zoomda xira, qizil belgi yo'q); Leaflet (geografik xaritalar uchun, og'irroq).
+- **Tekshiruv savoli:** Admin yangi do'kon qo'shib, zone_id ga `f1-a9` yozsa, lekin rejada bunday zona yo'q bo'lsa, xaritada nima bo'ladi va buni qanday oldini olsa bo'ladi?
+- **Holat:** needs review
+
 ## 2026-12-16 — HTMX: bitta URL, ikki javob (to'liq sahifa va bo'lak) va `Vary`
 - **Faza / stage:** Faza 4, Stage 1b-4 (`/stores/`)
 - **Qaror / vaziyat:** Qidiruv formasi oddiy HTML forma (JS siz ham ishlaydi). HTMX yozish to'xtagach 300 ms kutib `GET /stores/?q=...` yuboradi va `HX-Request` sarlavhasini qo'shadi; server unda faqat natijalar bo'lagini qaytaradi, HTMX uni `#results` ga qo'yadi va manzil satrini yangilaydi (`hx-push-url`). Javobga `Vary: HX-Request` qo'shildi. HTMX fayli CDN dan emas, o'zimizdan (`static/js/`) — npm reyestridagi sha512 bilan tekshirib.

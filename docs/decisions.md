@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Floor plan = SVG file with zone ids; store names drawn from the database
+Why: The mall gives no plan yet (OPEN_QUESTIONS), so the demo plans are generated (stores/fixtures/make_floors.py). The contract is `<rect class="zone" id="f1-a1">` = Store.zone_id; a test checks every store's zone exists. Names, icons and links are laid over the plan by the view, so renaming or moving a store is an admin edit, not a new SVG. svg-pan-zoom 3.6.2 (RESEARCH §2, BSD-2-Clause, sha512 matched the npm registry 2026-12-16) self-hosted; it has no pinch, so map.js adds one with Pointer Events. Every zone is an `<a>`, so the map works without JavaScript.
+Rejected: a raster image with an image map (blurry when zoomed, no red highlight); Leaflet (built for geographic maps, ~40 KB more); names inside the SVG (every rename would need a new file).
+Revisit when: the mall sends a real plan (convert it to this zone contract) or the mall has more than 3 floors.
+
 ## 2026-12-16 — Shared store links are built from SITE_URL, not from the request
 Why: `request.build_absolute_uri()` takes the host from the Host header, which the client controls; a link built from a forged header would be forwarded to friends with someone else's domain. SITE_URL comes from settings (Render's RENDER_EXTERNAL_URL). Inside Telegram the share button opens Telegram's own share screen (t.me/share/url via openTelegramLink); in a browser the phone's share sheet (navigator.share), else copy to clipboard.
 Rejected: build_absolute_uri (Host header); only a copy-link button (worse on phones).

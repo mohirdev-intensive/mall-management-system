@@ -1,12 +1,11 @@
 ## Now
 Phase 4, Stage 1b (0.1.0) started: catalog, search, store card, floor map. 0.0.1 released (tag local until pushed).
-Next: Stage 1b step 6 — floor maps (needs svg-pan-zoom file, ask first); developer runs cold-start rounds 2-3 (docs/DEPLOY.md).
+Next: Stage 1b step 7 — full home page, 360 px / Telegram / Lighthouse check; developer tests pinch on a real phone; developer runs cold-start rounds 2-3 (docs/DEPLOY.md).
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
 - [ ] Stage 1a: developer uploads the bot avatar in BotFather
 - [ ] Cold start rounds 2-3 (site + bot /start, ≥1 h idle), then choose hosting (OPEN_QUESTIONS #24)
-- [ ] Stage 1b-6: floor SVGs and /map/ (zoom, floor switch, red zone, zone -> card), "Xaritada ko'rish" button on the card
 - [ ] Stage 1b-7: full home page (search, categories), 360 px and Telegram check, Lighthouse
 - [ ] Stage 1b-8: release 0.1.0 (VERSION, CHANGELOG, README screenshots, tag)
 - [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
@@ -18,6 +17,7 @@ Next: Stage 1b step 6 — floor maps (needs svg-pan-zoom file, ask first); devel
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1b-6: floor map /map/ (2 SVG floors, red zone, zoom + pinch, zone -> card, card button), 86 tests (0.1.0)
 - [x] Stage 1b-5: store card actions (call, Telegram, share, back to results), 75 tests (0.1.0)
 - [x] Stage 1b-4: catalog /stores/ with filters and live search (HTMX), first store card, home search box, 71 tests (0.1.0)
 - [x] Stage 1b-3: search (normalize, Cyrillic to Latin, Russian synonyms, typo fallback), 60 tests (0.1.0)
