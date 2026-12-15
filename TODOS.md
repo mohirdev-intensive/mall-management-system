@@ -1,10 +1,9 @@
 ## Now
-Phase 4, Stage 1a (0.0.1): live on Render (https://goodbuy-kzdm.onrender.com), bot webhook set, 28 tests pass.
-Next: rotate the bot token if not done; developer runs 3 cold-start rounds (docs/DEPLOY.md); then release 0.0.1.
+Phase 4, Stage 1a (0.0.1): live on Render (https://goodbuy-kzdm.onrender.com), bot webhook set (token rotated), hero banner "Xarita", 29 tests pass.
+Next: developer runs cold-start rounds 2-3 (docs/DEPLOY.md); then release 0.0.1.
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
-- [ ] Stage 1a: rotate the bot token in @BotFather, update .env and Render, rerun setup_bot --url
 - [ ] Stage 1a: developer uploads the bot avatar in BotFather
 - [ ] Stage 1a: VERSION 0.0.1, CHANGELOG, tag v0.0.1
 - [ ] After the first deploy: measure cold start of the site and of the bot /start reply (3 tries after ≥1 h idle); if the median is above 5 s, move to Railway before submission
@@ -17,6 +16,7 @@ Next: rotate the bot token if not done; developer runs 3 cold-start rounds (docs
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1a: bot token rotated (developer), setup_bot --url rerun, getMe and getWebhookInfo OK (0.0.0)
 - [x] Stage 1a: home banner variant 1 "Xarita" (3 variants in docs/design/banners.html) (0.0.0)
 - [x] Stage 1a: bot /start opens the Mini App on Render; getWebhookInfo clean (0.0.0)
 - [x] Stage 1a: docs/DEPLOY.md with rollback; setup_bot run and checked with getWebhookInfo (0.0.0)
