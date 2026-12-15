@@ -1,10 +1,11 @@
 from django.conf import settings
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils.cache import patch_vary_headers
 from django.views.decorators.http import require_GET
 
 from .hours import is_open
+from . import floormap
 from .mall import MALL
 from .models import Category, Floor, Store
 from .search import search
@@ -51,8 +52,58 @@ def catalog(request):
 @require_GET
 @telegram_frame
 def store_detail(request, slug):
-    """PRD F4: store card with call, Telegram and share (the map button comes with the map, Stage 1b-6)."""
+    """PRD F4: store card with "show on map", call, Telegram and share."""
     store = get_object_or_404(Store.objects.active().select_related("floor", "category"), slug=slug)
     # the public address, not request.get_host(): a forged Host header must not end up in shared links
     share_url = settings.SITE_URL + store.get_absolute_url()
     return render(request, "stores/detail.html", {"store": store, "open_now": store.is_open(), "share_url": share_url})
+
+
+def _num(value):
+    """SVG numbers need a dot. Django's Uzbek/Russian locale would print 20,5 in a template, so format here."""
+    return f"{value:g}"
+
+
+def _label_lines(name, width):
+    """Store name on one line, or two when the zone is narrow (about 6.2 px per letter at 11 px)."""
+    if len(name) * 6.2 <= width - 10 or " " not in name:
+        return [name]
+    first, _, rest = name.partition(" ")
+    return [first, rest]
+
+
+@require_GET
+@telegram_frame
+def floor_map(request):
+    """PRD F5: /map/?store=<slug> opens that store's floor with its zone in red; /map/?floor=2 a floor.
+
+    Every zone is a link to the store card, so the map also works without JavaScript; map.js adds zoom.
+    """
+    floors = list(Floor.objects.all())
+    target = None
+    if request.GET.get("store"):
+        target = Store.objects.active().select_related("floor").filter(slug=request.GET["store"]).first()
+    number = request.GET.get("floor", "")
+    floor = next((f for f in floors if number.isdigit() and f.number == int(number)), None)
+    floor = floor or (target.floor if target else None) or (floors[0] if floors else None)
+    if floor is None:
+        raise Http404("No floors")
+    if target and target.floor_id != floor.id:
+        target = None  # the user switched to another floor
+
+    plan = floormap.load(floor.svg)
+    labels = []
+    for store in floor.stores.active().select_related("category"):
+        zone = plan.zones.get(store.zone_id)
+        if zone:  # a store without a zone on the plan is simply not drawn (tests keep this from happening)
+            labels.append({
+                "store": store, "lines": _label_lines(store.name, zone.w),
+                "hit": target is not None and store.pk == target.pk,
+                "x": _num(zone.x), "y": _num(zone.y), "w": _num(zone.w), "h": _num(zone.h),
+                "cx": _num(zone.cx), "icon_y": _num(zone.cy - 22), "text_y": _num(zone.cy + 12),
+            })
+    svg_open, _, svg_rest = plan.markup.partition(">")
+    return render(request, "stores/map.html", {
+        "floors": floors, "floor": floor, "target": target, "labels": labels,
+        "svg_open": svg_open + ">", "svg_body": svg_rest.rsplit("</svg>", 1)[0],
+    })

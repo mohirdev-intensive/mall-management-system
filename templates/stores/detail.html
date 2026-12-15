@@ -2,7 +2,7 @@
 {% load static stores_tags %}
 {% block title %}{{ store.name }} — GoodBuy{% endblock %}
 {% block description %}{{ store.name }}: {{ store.category.name_uz }}, {{ store.floor.name }}. {{ store.description_uz|truncatechars:120 }}{% endblock %}
-{% block head %}<script src="{% static 'js/store.js' %}" defer></script>{% endblock %}
+{% block head %}<script src="{% static 'js/page.js' %}" defer></script>{% endblock %}
 {% block content %}
 <header class="bar">
   <a class="back" href="{% url 'catalog' %}" data-back aria-label="Orqaga">‹</a>
@@ -17,6 +17,9 @@
   <h2 class="title">{{ store.name }}</h2>
   {% if store.description_uz %}<p class="desc">{{ store.description_uz }}</p>{% endif %}
 
+  <a class="btn-map" href="{% url 'map' %}?store={{ store.slug }}">
+    <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>
+    Xaritada ko'rish · {{ store.floor.name }}</a>
   <div class="actions">
     {% if store.phone %}<a class="act" href="tel:{{ store.phone|cut:' ' }}">{% icon 'texnika' 20 %}<span>Qo'ng'iroq</span></a>{% endif %}
     {% if store.telegram %}<a class="act" href="https://t.me/{{ store.telegram }}" data-tg-link target="_blank" rel="noopener">

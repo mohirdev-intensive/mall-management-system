@@ -1,4 +1,4 @@
-// Store card: share, Telegram links and the back button, in Telegram and in a normal browser.
+// Inner pages (store card, map): share, Telegram links and the back button, in Telegram and in a browser.
 (function () {
   var tg = window.Telegram && window.Telegram.WebApp;
   var inTelegram = !!(tg && tg.initData);

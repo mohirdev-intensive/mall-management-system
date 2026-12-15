@@ -15,3 +15,11 @@ def icon(name, size=22):
     return format_html('<svg class="ic" width="{}" height="{}" viewBox="-12 -12 24 24" aria-hidden="true">'
                        '<path d="{}" fill="none" stroke="currentColor" stroke-width="1.7" '
                        'stroke-linecap="round" stroke-linejoin="round"/></svg>', size, size, path)
+
+
+@register.simple_tag
+def icon_path(name):
+    """Just the <path> of an icon, for use inside another SVG (the floor map)."""
+    path = ICONS.get(name)
+    return format_html('<path d="{}" fill="none" stroke="currentColor" stroke-width="1.7" '
+                       'stroke-linecap="round" stroke-linejoin="round"/>', path) if path else ""
