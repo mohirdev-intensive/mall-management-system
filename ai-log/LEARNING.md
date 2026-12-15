@@ -14,13 +14,21 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — HTMX: bitta URL, ikki javob (to'liq sahifa va bo'lak) va `Vary`
+- **Faza / stage:** Faza 4, Stage 1b-4 (`/stores/`)
+- **Qaror / vaziyat:** Qidiruv formasi oddiy HTML forma (JS siz ham ishlaydi). HTMX yozish to'xtagach 300 ms kutib `GET /stores/?q=...` yuboradi va `HX-Request` sarlavhasini qo'shadi; server unda faqat natijalar bo'lagini qaytaradi, HTMX uni `#results` ga qo'yadi va manzil satrini yangilaydi (`hx-push-url`). Javobga `Vary: HX-Request` qo'shildi. HTMX fayli CDN dan emas, o'zimizdan (`static/js/`) — npm reyestridagi sha512 bilan tekshirib.
+- **Nega:** Bitta URL — havolani ulashsa, xuddi shu natija ochiladi. `Vary` — brauzer/proksi keshi "bo'lak" javobni to'liq sahifa o'rniga bermasligi uchun (orqaga qaytganda yarim sahifa chiqib qolmasin). O'zimizdagi fayl — CDN o'zgarsa yoki bloklansa ham sayt ishlaydi; checksum — yuklangan fayl reyestrdagi bilan aynan bir xilligining isboti.
+- **Muqobil:** React/Vue SPA — 14 do'kon uchun ortiqcha; oddiy `fetch` JS — ishlaydi, lekin har sahifa uchun qayta yoziladi.
+- **Tekshiruv savoli:** Agar `Vary: HX-Request` bo'lmasa, foydalanuvchi qidiruvdan keyin boshqa sahifaga o'tib "orqaga" bossa nima ko'rishi mumkin?
+- **Holat:** needs review
+
 ## 2026-12-16 — Qidiruv: normalizatsiya, sinonimlar va "fallback" xato yozuv
 - **Faza / stage:** Faza 4, Stage 1b-3 (`stores/search.py`)
 - **Qaror / vaziyat:** Qidiruv 4 qadam: (1) so'zni bitta ko'rinishga keltirish — kichik harf, bitta apostrof, kirill → lotin; (2) kategoriya sinonimlari ("obuv" → Oyoq kiyim); (3) nom / sotadi / kategoriya bo'yicha topish va tartiblash; (4) hech narsa topilmasa — xato yozilgan so'zni taxmin qilish (difflib va pg_trgm).
 - **Nega:** Bazada matn faqat lotinda, sinonimlar ham shu funksiyadan o'tadi — shuning uchun "обувь", "obuv", "OBUV" bitta so'zga aylanadi va solishtirish oddiy bo'ladi. pg_trgm so'zni 3 harfli bo'laklarga ajratib o'xshashlikni o'lchaydi; qisqa so'zlarda ("kofe" ~ "kolonka") adashadi, shuning uchun u faqat zaxira (fallback) sifatida ishlaydi. Qidiruv matni ORM ga parametr sifatida beriladi — SQL injection bo'lmaydi (testda `'; DROP TABLE` tekshirilgan).
 - **Muqobil:** PostgreSQL full-text search — lug'at kerak, o'zbek lug'ati yo'q; Elasticsearch — 14 do'kon uchun juda katta.
 - **Tekshiruv savoli:** Nega "kofe" qidirilganda pg_trgm ni har doim ishlatmadik, va "nova shos" baribir qanday topiladi?
-- **Holat:** needs review
+- **Holat:** understood, qisman (2026-12-16: tartibni to'g'ri aytdi — avval nom, keyin mahsulot, topilmasa xato yozuv sifatida o'xshashlar. "Nega" qismi aytilmadi: har doim yoqilsa qisqa so'zlarda begona do'konlar chiqadi — "kofe" → "kolonka", "ko'ylak")
 
 ## 2026-12-16 — Migratsiya, PostgreSQL kengaytmasi (pg_trgm) va "idempotent" seed
 - **Faza / stage:** Faza 4, Stage 1b-1/1b-2

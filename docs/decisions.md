@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — HTMX 2.0.11 self-hosted, not from a CDN
+Why: Developer approved adding HTMX (ARCHITECTURE.md stack). Taken from the npm registry tarball, whose sha512 matched the registry's `integrity` (checked 2026-12-16); licence 0BSD (copied to static/js/htmx-LICENSE.txt). Served by WhiteNoise from our own domain, so no third-party request, no CDN outage or block, and the file cannot change under us.
+Rejected: unpkg/jsDelivr `<script>` (third-party dependency at runtime; needs SRI); plain `fetch` code (works, but every page would repeat it).
+Revisit when: a security release of HTMX appears (update the file and re-check the checksum).
+
 ## 2026-12-16 — Search: exact matches first, typo tolerance only as a fallback
 Why: With pg_trgm applied to every query, short words matched unrelated stores at any useful threshold: "kofe" brought Classic Men, Gadget Uy, Mini Olam and Urban Look ("kolonka", "ko'ylak", "konstruktor"; tried on the demo data 2026-12-16). So stores are found by name, "what it sells" and category (Russian/Cyrillic synonyms after normalisation), ranked name > sells > category; only when that finds nothing, typos are tried: a category word almost the same (difflib ratio ≥ 0.85, words of 5+ letters: "kosmetka") and pg_trgm word similarity ≥ 0.4 on name/sells ("nova shos", "tecpoint").
 Rejected: pg_trgm always on (false matches above); full-text search with a Russian/Uzbek dictionary (PostgreSQL has no Uzbek dictionary; overkill for 14 stores).
