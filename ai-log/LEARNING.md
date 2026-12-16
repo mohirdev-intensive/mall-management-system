@@ -21,7 +21,7 @@
 - **Muqobil:** `signature` (Ed25519) — tokeni yo'q uchinchi tomon tekshirishi uchun; bizga kerak emas. Har so'rovda tekshirish — oddiy sahifa so'rovlarida initData yuborilmaydi, shuning uchun bir marta tekshirib, sessiyada saqlaymiz.
 - **Mustaqil ko'rib chiqish nimani o'rgatdi:** birinchi variantda `csrf_exempt` bor edi — "Telegram ichida CSRF yo'q" deb o'ylagandim. Lekin sahifa bizniki, token bor; usiz boshqa sayt foydalanuvchini *hujumchining* akkaunti bilan kiritib qo'yishi mumkin edi (login CSRF). Xavfli kodni boshqa ko'z bilan tekshirish shuning uchun kerak.
 - **Tekshiruv savoli:** Kimdir brauzer konsolida `user.id` ni boshqa odamning id siga o'zgartirib `/tg/auth/` ga yubordi. Server buni qanday biladi va javob qanday bo'ladi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-16: dasturchi to'g'ri javob berdi (id o'zgarsa hash mos kelmaydi → 403, sessiya ochilmaydi). Aniqlik: hujumchi yangi hash yasay olmaydi, chunki buning uchun bot tokeni kerak, u faqat serverda.
 
 ## 2026-12-16 — Telegram bot tugmalari: reply keyboard, inline keyboard, web_app
 - **Faza / stage:** Faza 4, Stage 2-3 (`bot/replies.py`)
@@ -208,3 +208,13 @@
 - **Muqobil:** React/Next.js — brauzerda ishlaydigan murakkab interfeyslar uchun kuchli, lekin JS va React o'rganish kerak.
 - **Tekshiruv savoli:** HTMX bilan qidiruv natijasi qanday yangilanadi: brauzer butun sahifani qayta yuklaydimi?
 - **Holat:** needs review
+
+## 2026-12-16 — iframe ichida cookie nega ishlamaydi va token nima beradi
+
+- **Mavzu:** third-party cookie, iframe, imzolangan token (Django `signing`)
+- **Nima qaror qilindi:** Mini App kirishi cookie/sessiya o'rniga imzolangan token qaytaradi; sahifa uni `sessionStorage` da saqlaydi va `X-GoodBuy-TG` sarlavhasida yuboradi.
+- **Nega:** Telegram Web va Desktop sahifamizni telegram.org ichidagi iframe'da ochadi. Brauzer uchun bu "begona sayt ichidagi sayt" — bunday joyda bizning cookie'larimiz bloklanadi (Safari, Chrome). Token esa cookie emas: uni JavaScript o'zi yuboradi, brauzer hech narsani avtomatik qo'shmaydi. Shu sababli CSRF ham kerak emas: hujumchi so'rov yuborsa token *uning o'z* sahifasiga qaytadi, qurbonni tizimga kiritmaydi.
+- **Muqobil:** `SameSite=None` cookie — zamonaviy brauzerlar baribir to'sadi; har so'rovda initData yuborish — har gal HMAC va 1 soatda eskiradi.
+- **Tekshiruv savoli:** Token `SECRET_KEY` bilan imzolangan. Kimdir token ichidagi id ni o'zgartirsa nima bo'ladi, va nega `SECRET_KEY` hech qachon kodga yozilmaydi?
+- **Holat:** needs review
+
