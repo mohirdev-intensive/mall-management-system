@@ -1,0 +1,61 @@
+"""Promotions of a store or of the whole mall (PRD F7, docs/ARCHITECTURE.md §3).
+
+A promotion is visible only while starts_at <= now <= ends_at. There is no job that switches
+expired ones off: every query filters by the current time (PromotionQuerySet.current).
+"""
+from django.core.exceptions import ValidationError
+from django.db import models
+from django.db.models import Q
+from django.utils import timezone
+
+from stores.models import Store
+
+
+class PromotionQuerySet(models.QuerySet):
+    def current(self, now=None):
+        """Running now, and not attached to a hidden store."""
+        now = now or timezone.now()
+        return (self.filter(starts_at__lte=now, ends_at__gte=now)
+                .filter(Q(store__isnull=True) | Q(store__is_active=True)))
+
+
+class Promotion(models.Model):
+    store = models.ForeignKey(Store, on_delete=models.CASCADE, null=True, blank=True, related_name="promotions",
+                              help_text="Bo'sh — butun savdo markazi aksiyasi")
+    title_uz = models.CharField(max_length=120)
+    title_ru = models.CharField(max_length=120, blank=True)
+    conditions_uz = models.TextField(blank=True, help_text="Shartlar: nimaga, qancha, kim uchun")
+    conditions_ru = models.TextField(blank=True)
+    starts_at = models.DateTimeField()
+    ends_at = models.DateTimeField()
+    image = models.CharField(max_length=200, blank=True,
+                             help_text="static/ ichidagi rasm; bo'sh — do'kon kategoriyasining rasmi. Yuklash 0.3.0 da")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = PromotionQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["ends_at", "title_uz"]  # the one ending soonest first
+
+    def __str__(self):
+        return self.title_uz
+
+    def clean(self):
+        if self.starts_at and self.ends_at and self.ends_at <= self.starts_at:
+            raise ValidationError({"ends_at": "Tugash vaqti boshlanishdan keyin bo'lishi kerak"})
+
+    @property
+    def is_mall_wide(self):
+        return self.store_id is None
+
+    def is_current(self, now=None):
+        now = now or timezone.now()
+        return self.starts_at <= now <= self.ends_at
+
+    @property
+    def photo(self):
+        """Static path of the banner: own image, else the store's category photo, else None (icon)."""
+        if self.image:
+            return self.image
+        return self.store.category.photo if self.store_id else None

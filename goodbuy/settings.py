@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.postgres",  # pg_trgm lookups (search, Stage 1b)
     "stores",
+    "promos",
     "bot",
 ]
 

@@ -18,5 +18,5 @@ class CategoryAdmin(admin.ModelAdmin):
 class StoreAdmin(admin.ModelAdmin):
     list_display = ["name", "category", "floor", "zone_id", "opens_at", "closes_at", "is_active"]
     list_filter = ["floor", "category", "is_active"]
-    search_fields = ["name", "sells"]
+    search_fields = ["name", "sells"]  # also used by the store autocomplete in promos admin
     prepopulated_fields = {"slug": ["name"]}
