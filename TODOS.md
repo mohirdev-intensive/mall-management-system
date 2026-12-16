@@ -3,7 +3,6 @@ Phase 4, Stage 2 (0.2.0): 2-1…2-4 done (promotions, store photos, bot menu, Mi
 Next: developer checks the Mini App in Telegram Desktop/Web; then 2-5 languages (F9), the biggest step of Stage 2.
 
 ## Open
-- [ ] CI: check in Render Dashboard -> Settings that Auto-Deploy shows "After CI Checks Pass" (Blueprint sync); set it there if not
 - [ ] Stage 2-5: languages uz Latin / uz Cyrillic / ru (F9)
 - [ ] Stage 2-6: SEO: sitemap.xml, robots.txt, per-page title and description (F10)
 - [ ] Stage 2-7/2-8: live check, Lighthouse, release 0.2.0
@@ -20,7 +19,7 @@ Next: developer checks the Mini App in Telegram Desktop/Web; then 2-5 languages 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] CI: GitHub Actions runs makemigrations --check and tests on PostgreSQL 17, first run green; render.yaml autoDeployTrigger checksPass (0.2.0)
+- [x] CI: GitHub Actions runs makemigrations --check and tests on PostgreSQL 17, first run green; Render Auto-Deploy "After CI Checks Pass" (developer set it in the Dashboard; render.yaml checksPass) (0.2.0)
 - [x] Stage 2-4: Mini App initData signature check (bot/webapp.py), /tg/auth/ puts the Telegram user id in the session, CSRF on, 1 h window, rate limit 60/min in a DB cache, independent review fixed, 24 tests (0.2.0)
 - [x] Stage 2-3: bot menu (7 TZ items + open app), free text = search with card and map buttons, running promotions, address with open/closed, 17 bot tests (0.2.0)
 - [x] Fix: each store of a category has its own card picture (7 new photos, Store.cover, data migration), developer report 2026-12-16 (0.2.0)
