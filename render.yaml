@@ -7,7 +7,9 @@ services:
     plan: free               # sleeps after 15 min idle, ~1 min wake-up (docs/decisions.md)
     region: frankfurt        # closest Render region to Tashkent; cannot be changed later
     branch: main
-    autoDeployTrigger: commit
+    # Deploy only after GitHub Actions CI is green (.github/workflows/ci.yml). A commit with no checks
+    # is NOT deployed (render.com/docs/deploys); emergency: Dashboard -> Manual Deploy (docs/DEPLOY.md).
+    autoDeployTrigger: checksPass
     buildCommand: bash build.sh
     # Render sets GUNICORN_CMD_ARGS (bind 0.0.0.0:10000, --preload, access log)
     startCommand: gunicorn goodbuy.wsgi --workers 2
