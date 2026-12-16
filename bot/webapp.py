@@ -15,9 +15,14 @@ import re
 import time
 from urllib.parse import parse_qsl
 
+from django.core import signing
+
 MAX_AGE = 60 * 60        # initData is a bearer token: refuse it an hour after the Mini App opened
 HASH_FORMAT = re.compile(r"[0-9a-f]{64}")
 CLOCK_SKEW = 60          # allow the phone's clock to be a minute ahead
+TOKEN_SALT = "goodbuy.tg-user"
+TOKEN_MAX_AGE = 12 * 60 * 60   # a Mini App visit; after that telegram.js simply signs in again
+TOKEN_HEADER = "HTTP_X_GOODBUY_TG"
 
 
 class InvalidInitData(ValueError):
@@ -63,3 +68,23 @@ def validate_init_data(init_data: str, bot_token: str, now: float | None = None,
     if not isinstance(fields.get("user"), dict) or not isinstance(fields["user"].get("id"), int):
         raise InvalidInitData("no user id")
     return fields
+
+
+def make_token(user: dict) -> str:
+    """A signed, timestamped token with the Telegram user (Django signing, key = SECRET_KEY).
+
+    Not a cookie: Telegram Web and Desktop show the Mini App inside an iframe of another site, where
+    browsers block our cookies. The page keeps the token in sessionStorage and sends it in a header.
+    """
+    return signing.dumps({"id": user["id"], "name": str(user.get("first_name", ""))[:64]}, salt=TOKEN_SALT)
+
+
+def user_from_request(request) -> dict | None:
+    """The Telegram user of a request that carries a valid, fresh token; None otherwise."""
+    token = request.META.get(TOKEN_HEADER, "")
+    if not token:
+        return None
+    try:
+        return signing.loads(token, salt=TOKEN_SALT, max_age=TOKEN_MAX_AGE)
+    except signing.BadSignature:  # also SignatureExpired
+        return None

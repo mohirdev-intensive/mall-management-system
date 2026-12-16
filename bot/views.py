@@ -10,7 +10,7 @@ from django.views.decorators.http import require_POST
 from goodbuy.ratelimit import client_ip, hit
 
 from .replies import reply_to
-from .webapp import InvalidInitData, validate_init_data
+from .webapp import InvalidInitData, make_token, validate_init_data
 
 log = logging.getLogger(__name__)
 SECRET_HEADER = "X-Telegram-Bot-Api-Secret-Token"
@@ -48,12 +48,15 @@ def webhook(request):
 AUTH_LIMIT, AUTH_WINDOW = 60, 60
 
 
-@require_POST  # CSRF stays on: without it, evil.site could sign a visitor in as the attacker (login CSRF)
+@csrf_exempt  # safe: sets no cookie and changes no session; the token goes back only to the calling page
+@require_POST
 def webapp_auth(request):
-    """Mini App sends Telegram.WebApp.initData here once per session (static/js/telegram.js).
+    """Mini App sends Telegram.WebApp.initData here once per visit (static/js/telegram.js).
 
-    If Telegram signed it for our bot, the Telegram user id goes into the session: later steps use it
-    (tenant flow F13a, "source: telegram" in analytics). Nothing is trusted before this check.
+    If Telegram signed it for our bot, the answer carries a signed token with the Telegram user id;
+    later steps send it back in the X-GoodBuy-TG header (tenant flow F13a, "source: telegram" in
+    analytics). No cookie is used, so it works inside the Telegram Web / Desktop iframe too
+    (OPEN_QUESTIONS #27). Nothing is trusted before the signature check.
     """
     if not hit("webapp-auth", client_ip(request), AUTH_LIMIT, AUTH_WINDOW):
         return JsonResponse({"ok": False, "error": "too many requests"}, status=429)
@@ -62,8 +65,4 @@ def webapp_auth(request):
     except InvalidInitData as exc:
         log.info("webapp auth refused: %s", exc)  # the reason only, never the data
         return JsonResponse({"ok": False}, status=403)
-    user = data["user"]
-    request.session.flush()  # new, empty session: nothing from a previous user on a shared phone, new id
-    request.session["tg_user_id"] = user["id"]
-    request.session["tg_first_name"] = str(user.get("first_name", ""))[:64]
-    return JsonResponse({"ok": True})
+    return JsonResponse({"ok": True, "token": make_token(data["user"])})

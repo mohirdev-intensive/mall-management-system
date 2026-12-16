@@ -13,18 +13,24 @@
   tg.ready();
   tg.expand();
 
-  // Once per session: send the signed initData to the server, which checks Telegram's signature
-  // (bot/webapp.py). initDataUnsafe is never sent or trusted. A failure changes nothing on the page.
-  var done = false;
-  try { done = sessionStorage.getItem("gb-tg-auth") === "1"; } catch (e) {}
-  var csrf = document.querySelector('meta[name="csrf-token"]');
-  if (done || !window.fetch || !csrf) return;
+  // Once per visit: send the signed initData to the server, which checks Telegram's signature
+  // (bot/webapp.py) and returns a signed token. No cookie: Telegram Web / Desktop show this page in an
+  // iframe where browsers block cookies. Later requests send the token in the X-GoodBuy-TG header.
+  // initDataUnsafe is never sent or trusted. A failure changes nothing on the page.
+  var KEY = "gb-tg-token", token = null;
+  try { token = sessionStorage.getItem(KEY); } catch (e) {}
+  window.GoodBuy = window.GoodBuy || {};
+  window.GoodBuy.tgHeaders = function () { return token ? {"X-GoodBuy-TG": token} : {}; };
+  if (token || !window.fetch) return;
   fetch("/tg/auth/", {
     method: "POST",
-    credentials: "same-origin",
-    headers: {"Content-Type": "application/x-www-form-urlencoded", "X-CSRFToken": csrf.content},
+    credentials: "omit",
+    headers: {"Content-Type": "application/x-www-form-urlencoded"},
     body: "init_data=" + encodeURIComponent(tg.initData)
-  }).then(function (r) {
-    if (r.ok) { try { sessionStorage.setItem("gb-tg-auth", "1"); } catch (e) {} }
-  }).catch(function () {});
+  }).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !data.token) return;
+      token = data.token;
+      try { sessionStorage.setItem(KEY, token); } catch (e) {}
+    }).catch(function () {});
 })();

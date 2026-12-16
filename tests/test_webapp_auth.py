@@ -6,10 +6,12 @@ import time
 from urllib.parse import urlencode
 
 from django.core.cache import cache
-from django.test import SimpleTestCase, TestCase, override_settings
+from unittest import mock
+
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 
 from bot import views
-from bot.webapp import InvalidInitData, validate_init_data
+from bot.webapp import TOKEN_MAX_AGE, InvalidInitData, user_from_request, validate_init_data
 
 TOKEN = "123456:TEST-token-for-tests-only"
 NOW = 1_800_000_000
@@ -102,45 +104,48 @@ class EndpointTests(TestCase):
     def post(self, init_data, **extra):
         return self.client.post(self.URL, {"init_data": init_data}, **extra)
 
-    def test_valid_data_signs_the_session_in(self):
-        response = self.post(sign(fields(auth_date=int(time.time()))))
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(self.client.session["tg_user_id"], 777)
-        self.assertEqual(self.client.session["tg_first_name"], "Ali")
+    def fresh(self, **kw):
+        return sign(fields(auth_date=int(time.time()), **kw))
 
-    def test_sign_in_starts_a_new_empty_session(self):
-        """New session id (no fixation) and nothing left from a previous user on a shared phone."""
-        session = self.client.session
-        session["leftover"] = "from user A"
-        session.save()
-        old_key = session.session_key
-        self.post(sign(fields(auth_date=int(time.time()))))
-        self.assertNotEqual(self.client.session.session_key, old_key)
-        self.assertNotIn("leftover", self.client.session)
+    def test_valid_data_returns_a_token_with_the_user(self):
+        response = self.post(self.fresh())
+        self.assertEqual(response.status_code, 200)
+        request = RequestFactory().get("/", HTTP_X_GOODBUY_TG=response.json()["token"])
+        self.assertEqual(user_from_request(request), {"id": 777, "name": "Ali"})
+
+    def test_no_cookie_is_set(self):
+        """Telegram Web / Desktop frame the page on another site, where our cookies are blocked
+        (OPEN_QUESTIONS #27), so sign-in must not depend on one."""
+        response = self.post(self.fresh())
+        self.assertEqual(dict(response.cookies), {})
+
+    def test_works_without_csrf_token(self):
+        """Nothing ambient is set, so a cross-site POST gains nothing (no login CSRF), and the
+        iframe in Telegram Web has no CSRF cookie to send."""
+        client = self.client_class(enforce_csrf_checks=True)
+        self.assertEqual(client.post(self.URL, {"init_data": self.fresh()}).status_code, 200)
+
+    def test_tampered_token_is_refused(self):
+        token = self.post(self.fresh()).json()["token"]
+        request = RequestFactory().get("/", HTTP_X_GOODBUY_TG=token[:-2] + "xx")
+        self.assertIsNone(user_from_request(request))
+        self.assertIsNone(user_from_request(RequestFactory().get("/")))
+
+    def test_old_token_is_refused(self):
+        token = self.post(self.fresh()).json()["token"]
+        request = RequestFactory().get("/", HTTP_X_GOODBUY_TG=token)
+        with mock.patch("django.core.signing.time.time", return_value=time.time() + TOKEN_MAX_AGE + 60):
+            self.assertIsNone(user_from_request(request))
 
     def test_long_first_name_is_cut(self):
-        self.post(sign(fields(auth_date=int(time.time()), user={"id": 5, "first_name": "A" * 300})))
-        self.assertEqual(len(self.client.session["tg_first_name"]), 64)
+        token = self.post(self.fresh(user={"id": 5, "first_name": "A" * 300})).json()["token"]
+        self.assertEqual(len(user_from_request(RequestFactory().get("/", HTTP_X_GOODBUY_TG=token))["name"]), 64)
 
-    def test_post_without_csrf_token_is_refused(self):
-        """Login CSRF: another site must not be able to sign a visitor in as the attacker."""
-        client = self.client_class(enforce_csrf_checks=True)
-        response = client.post(self.URL, {"init_data": sign(fields(auth_date=int(time.time())))})
+    def test_forged_data_gets_403_and_no_token(self):
+        forged = self.fresh().replace("%22id%22%3A777", "%22id%22%3A1")
+        response = self.post(forged)
         self.assertEqual(response.status_code, 403)
-        self.assertNotIn("tg_user_id", client.session)
-
-    def test_post_with_the_pages_csrf_token_works(self):
-        client = self.client_class(enforce_csrf_checks=True)
-        html = client.get("/").content.decode()
-        token = html.split('name="csrf-token" content="')[1].split('"')[0]
-        response = client.post(self.URL, {"init_data": sign(fields(auth_date=int(time.time())))},
-                               HTTP_X_CSRFTOKEN=token)
-        self.assertEqual(response.status_code, 200)
-
-    def test_forged_data_gets_403_and_no_session(self):
-        forged = sign(fields(auth_date=int(time.time()))).replace("%22id%22%3A777", "%22id%22%3A1")
-        self.assertEqual(self.post(forged).status_code, 403)
-        self.assertNotIn("tg_user_id", self.client.session)
+        self.assertNotIn("token", response.json())
 
     def test_outdated_data_gets_403(self):
         self.assertEqual(self.post(sign(fields(auth_date=int(time.time()) - 2 * 86400))).status_code, 403)
