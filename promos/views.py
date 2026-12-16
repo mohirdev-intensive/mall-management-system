@@ -1,11 +1,12 @@
 from django.shortcuts import render
+from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_GET
 
 from stores.telegram_frame import telegram_frame
 
 from .models import Promotion
 
-KINDS = {"mall": "Savdo markazi", "store": "Do'konlar"}
+KINDS = {"mall": _("Savdo markazi"), "store": _("Do'konlar")}
 
 
 @require_GET

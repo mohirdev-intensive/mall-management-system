@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% load static stores_tags %}
-{% block title %}{% if target %}{{ target.name }} xaritada{% else %}{{ floor.name }} xaritasi{% endif %} — GoodBuy{% endblock %}
+{% load static i18n stores_tags %}
+{% block title %}{% if target %}{% blocktranslate with name=target.name %}{{ name }} xaritada{% endblocktranslate %}{% else %}{% blocktranslate with floor=floor.label %}{{ floor }} xaritasi{% endblocktranslate %}{% endif %} — GoodBuy{% endblock %}
 {% block head %}
 <script src="{% static 'js/svg-pan-zoom.min.js' %}" defer></script>
 <script src="{% static 'js/map.js' %}" defer></script>
@@ -8,14 +8,14 @@
 {% endblock %}
 {% block content %}
 <header class="bar">
-  <a class="back" href="{% if target %}{{ target.get_absolute_url }}{% else %}{% url 'home' %}{% endif %}" data-back aria-label="Orqaga">‹</a>
-  <h1>Qavat xaritasi</h1>
+  <a class="back" href="{% if target %}{{ target.get_absolute_url }}{% else %}{% url 'home' %}{% endif %}" data-back aria-label="{% translate "Orqaga" %}">‹</a>
+  <h1>{% translate "Qavat xaritasi" %}</h1>
 </header>
 
-<nav class="pad floors" aria-label="Qavatlar">
+<nav class="pad floors" aria-label="{% translate "Qavatlar" %}">
   {% for f in floors %}
   <a href="{% url 'map' %}?floor={{ f.number }}{% if target and target.floor_id == f.id %}&store={{ target.slug }}{% endif %}"
-     class="chip-a{% if f == floor %} on{% endif %}"{% if f == floor %} aria-current="page"{% endif %}>{{ f.name }}</a>
+     class="chip-a{% if f == floor %} on{% endif %}"{% if f == floor %} aria-current="page"{% endif %}>{{ f.label }}</a>
   {% endfor %}
 </nav>
 
@@ -24,7 +24,7 @@
   {{ svg_body|safe }}
   <g class="labels">
   {% for l in labels %}
-    <a href="{{ l.store.get_absolute_url }}" class="lab{% if l.hit %} hit{% endif %}" aria-label="{{ l.store.name }}, {{ l.store.category.name_uz }}">
+    <a href="{{ l.store.get_absolute_url }}" class="lab{% if l.hit %} hit{% endif %}" aria-label="{{ l.store.name }}, {{ l.store.category.name }}">
       <rect x="{{ l.x }}" y="{{ l.y }}" width="{{ l.w }}" height="{{ l.h }}" rx="8"/>
       {# icon is 24x24: shift it left by 9 so its centre (at scale .75) sits on cx #}
       <g transform="translate({{ l.cx }} {{ l.icon_y }}) scale(.75) translate(-12 0)" class="lab-ic">{% icon_path l.store.category.icon %}</g>
@@ -34,9 +34,9 @@
   </g>
   </svg>
   <div class="zoom-btns" hidden>
-    <button type="button" data-zoom="in" aria-label="Yaqinlashtirish">+</button>
-    <button type="button" data-zoom="out" aria-label="Uzoqlashtirish">−</button>
-    <button type="button" data-zoom="fit" aria-label="Butun qavat">⤢</button>
+    <button type="button" data-zoom="in" aria-label="{% translate "Yaqinlashtirish" %}">+</button>
+    <button type="button" data-zoom="out" aria-label="{% translate "Uzoqlashtirish" %}">−</button>
+    <button type="button" data-zoom="fit" aria-label="{% translate "Butun qavat" %}">⤢</button>
   </div>
 </div>
 
@@ -44,11 +44,11 @@
   {% if target %}
   <a class="row target" href="{{ target.get_absolute_url }}">
     <span class="dot-red" aria-hidden="true"></span>
-    <span class="txt"><b>{{ target.name }}</b><small>{{ floor.name }} · qizil bilan belgilangan</small></span>
-    <em>Kartochka ›</em>
+    <span class="txt"><b>{{ target.name }}</b><small>{{ floor.label }} · {% translate "qizil bilan belgilangan" %}</small></span>
+    <em>{% translate "Kartochka ›" %}</em>
   </a>
   {% else %}
-  <p class="hint">Do'konni bosing — kartochkasi ochiladi. Ikki barmoq bilan kattalashtiring.</p>
+  <p class="hint">{% translate "Do'konni bosing — kartochkasi ochiladi. Ikki barmoq bilan kattalashtiring." %}</p>
   {% endif %}
 </div>
 {% endblock %}

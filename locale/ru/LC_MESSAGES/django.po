@@ -1,0 +1,319 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GoodBuy\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Savdo markazi"
+msgstr "Торговый центр"
+
+msgid "Do'konlar"
+msgstr "Магазины"
+
+msgid "🛍 GoodBuy ni ochish"
+msgstr "🛍 Открыть GoodBuy"
+
+msgid ""
+"Assalomu alaykum! 👋 <b>GoodBuy</b> — kerakli do'konni tez toping.\n"
+"\n"
+"Pastdagi menyudan tanlang yoki shunchaki yozing: <i>obuv</i>, <i>telefon</i>, <i>kofe</i>."
+msgstr ""
+"Здравствуйте! 👋 <b>GoodBuy</b> — быстро найдите нужный магазин.\n"
+"\n"
+"Выберите в меню внизу или просто напишите: <i>обувь</i>, <i>телефон</i>, <i>кофе</i>."
+
+msgid "🔍 Do'kon topish"
+msgstr "🔍 Найти магазин"
+
+msgid "🗺 Qavatlar xaritasi"
+msgstr "🗺 Карта этажей"
+
+msgid "🏷 Aksiyalar"
+msgstr "🏷 Акции"
+
+msgid "ℹ️ Biz haqimizda"
+msgstr "ℹ️ О нас"
+
+msgid "📍 Manzil va ish vaqti"
+msgstr "📍 Адрес и часы работы"
+
+msgid "📞 Bog'lanish"
+msgstr "📞 Контакты"
+
+msgid "🌐 Til"
+msgstr "🌐 Язык"
+
+msgid ""
+"Do'kon nomini yoki nima kerakligini yozing, masalan: <i>krossovka</i>, <i>atir</i>, <i>osh</i>.\n"
+"Yoki kategoriyani tanlang:"
+msgstr ""
+"Напишите название магазина или что вы ищете, например: <i>кроссовки</i>, <i>духи</i>, <i>плов</i>.\n"
+"Или выберите категорию:"
+
+msgid "Do'kon yoki mahsulot"
+msgstr "Магазин или товар"
+
+msgid "🟢 hozir ochiq"
+msgstr "🟢 сейчас открыто"
+
+msgid "🔴 hozir yopiq"
+msgstr "🔴 сейчас закрыто"
+
+msgid ""
+"Qaysi qavat xaritasini ochamiz? Do'konni bosing — kartochkasi ochiladi."
+msgstr ""
+"Карту какого этажа открыть? Нажмите на магазин — откроется его карточка."
+
+msgid "🏷 <b>Hozirgi aksiyalar</b>\n"
+msgstr "🏷 <b>Текущие акции</b>\n"
+
+msgid ""
+"<b>%(name)s</b> — %(floors)s qavatli savdo markazi, %(stores)s ta do'kon: kiyim, poyabzal, texnika, kafe, sovg'alar va boshqalar.\n"
+"\n"
+"<i>Demo loyiha: savdo markazi va do'konlar o'ylab topilgan.</i>"
+msgstr ""
+"<b>%(name)s</b> — торговый центр: этажей — %(floors)s, магазинов — %(stores)s: одежда, обувь, техника, кафе, подарки и другое.\n"
+"\n"
+"<i>Демо-проект: торговый центр и магазины вымышлены.</i>"
+
+msgid ""
+"Do'kon bilan bog'lanish uchun uning kartochkasida «Qo'ng'iroq» yoki "
+"«Telegram» tugmasini bosing."
+msgstr ""
+"Чтобы связаться с магазином, нажмите «Позвонить» или «Telegram» в его "
+"карточке."
+
+msgid "%(count)s ta do'kon"
+msgid_plural "%(count)s ta do'kon"
+msgstr[0] "%(count)s магазин"
+msgstr[1] "%(count)s магазина"
+msgstr[2] "%(count)s магазинов"
+
+msgid "Hozircha aksiya yo'q. Yangi aksiyalar shu yerda chiqadi."
+msgstr "Сейчас акций нет. Новые акции появятся здесь."
+
+msgid "%(date)sgacha"
+msgstr "до %(date)s"
+
+msgid "🕙 <b>Ish vaqti:</b> har kuni %(hours)s (%(status)s)"
+msgstr "🕙 <b>Часы работы:</b> ежедневно %(hours)s (%(status)s)"
+
+msgid "📍 <b>Manzil:</b> %(address)s"
+msgstr "📍 <b>Адрес:</b> %(address)s"
+
+msgid "📞 <b>Telefon:</b> %(phone)s"
+msgstr "📞 <b>Телефон:</b> %(phone)s"
+
+msgid "«%(query)s» bo'yicha do'kon topilmadi. Kategoriyani tanlab ko'ring:"
+msgstr "По запросу «%(query)s» магазинов не найдено. Выберите категорию:"
+
+msgid "📍 Xaritada ko'rish"
+msgstr "📍 Показать на карте"
+
+msgid "Menyu pastda 👇"
+msgstr "Меню внизу 👇"
+
+msgid "Barcha aksiyalar"
+msgstr "Все акции"
+
+msgid "🗺 Qavat xaritasi"
+msgstr "🗺 Карта этажа"
+
+msgid "🛍 Do'konlar"
+msgstr "🛍 Магазины"
+
+msgid "Yana %(more)s ta — barchasi"
+msgid_plural "Yana %(more)s ta — barchasi"
+msgstr[0] "Ещё %(more)s — все"
+msgstr[1] "Ещё %(more)s — все"
+msgstr[2] "Ещё %(more)s — все"
+
+msgid "GoodBuy savdo markazi: do'konlar, qavat xaritasi va aksiyalar."
+msgstr "Торговый центр GoodBuy: магазины, карта этажей и акции."
+
+msgid "Aksiyalar"
+msgstr "Акции"
+
+msgid ""
+"GoodBuy savdo markazi va do'konlarining hozir amaldagi aksiyalari va "
+"chegirmalari."
+msgstr "Текущие акции и скидки торгового центра GoodBuy и его магазинов."
+
+msgid "Bosh sahifa"
+msgstr "Главная"
+
+msgid "Aksiya turi"
+msgstr "Тип акции"
+
+msgid "Hammasi"
+msgstr "Все"
+
+msgid "bugun tugaydi"
+msgstr "заканчивается сегодня"
+
+msgid "%(counter)s kun qoldi"
+msgid_plural "%(counter)s kun qoldi"
+msgstr[0] "остался %(counter)s день"
+msgstr[1] "осталось %(counter)s дня"
+msgstr[2] "осталось %(counter)s дней"
+
+msgid "do'kon ›"
+msgstr "магазин ›"
+
+msgid "Hozircha aksiya yo'q"
+msgstr "Сейчас акций нет"
+
+msgid ""
+"Yangi aksiyalar shu yerda chiqadi. Hozircha <a "
+"href=\"%(catalog_url)s\">do'konlarni ko'ring</a>."
+msgstr ""
+"Новые акции появятся здесь. А пока <a href=\"%(catalog_url)s\">посмотрите "
+"магазины</a>."
+
+msgid ""
+"GoodBuy savdo markazidagi barcha do'konlar: qidiruv, kategoriya va qavat "
+"bo'yicha."
+msgstr ""
+"Все магазины торгового центра GoodBuy: поиск по названию, категории и этажу."
+
+msgid "Masalan: obuv, telefon, kofe"
+msgstr "Например: обувь, телефон, кофе"
+
+msgid "Kategoriya"
+msgstr "Категория"
+
+msgid "Qavat"
+msgstr "Этаж"
+
+msgid "Barcha qavatlar"
+msgstr "Все этажи"
+
+msgid "Ko'rsatish"
+msgstr "Показать"
+
+msgid "Orqaga"
+msgstr "Назад"
+
+msgid "Xaritada ko'rish"
+msgstr "Показать на карте"
+
+msgid "Qo'ng'iroq"
+msgstr "Позвонить"
+
+msgid "Ulashish"
+msgstr "Поделиться"
+
+msgid "Aksiya"
+msgstr "Акция"
+
+msgid "Holat"
+msgstr "Статус"
+
+msgid "Hozir ochiq"
+msgstr "Сейчас открыто"
+
+msgid "Hozir yopiq"
+msgstr "Сейчас закрыто"
+
+msgid "Ish vaqti"
+msgstr "Часы работы"
+
+msgid "Telefon"
+msgstr "Телефон"
+
+msgid "Nima sotadi"
+msgstr "Что продаёт"
+
+msgid "GoodBuy savdo markazi"
+msgstr "Торговый центр GoodBuy"
+
+msgid "Savdo markazi ichi: eskalatorlar va do'konlar"
+msgstr "Внутри торгового центра: эскалаторы и магазины"
+
+msgid "Bir joyda — hammasi"
+msgstr "Всё в одном месте"
+
+msgid "%(floors)s qavat · %(stores)s do'kon"
+msgstr "Этажей: %(floors)s · магазинов: %(stores)s"
+
+msgid "har kuni"
+msgstr "ежедневно"
+
+msgid "Kategoriyalar"
+msgstr "Категории"
+
+msgid "Barcha do'konlar →"
+msgstr "Все магазины →"
+
+msgid "Barchasi →"
+msgstr "Все →"
+
+msgid "Qavat xaritasi"
+msgstr "Карта этажей"
+
+msgid "Do'konni qizil belgida ko'ring →"
+msgstr "Магазин отмечен красным →"
+
+msgid "Savdo markazi binosi kechasi"
+msgstr "Здание торгового центра ночью"
+
+msgid "Manzil"
+msgstr "Адрес"
+
+msgid "Aloqa"
+msgstr "Контакты"
+
+msgid ""
+"Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — "
+"Unsplash"
+msgstr "Демо-проект: торговый центр и данные вымышлены, фото — Unsplash"
+
+msgid "%(name)s xaritada"
+msgstr "%(name)s на карте"
+
+msgid "%(floor)s xaritasi"
+msgstr "Карта: %(floor)s"
+
+msgid "Qavatlar"
+msgstr "Этажи"
+
+msgid "Yaqinlashtirish"
+msgstr "Приблизить"
+
+msgid "Uzoqlashtirish"
+msgstr "Отдалить"
+
+msgid "Butun qavat"
+msgstr "Весь этаж"
+
+msgid "qizil bilan belgilangan"
+msgstr "отмечен красным"
+
+msgid "Kartochka ›"
+msgstr "Карточка ›"
+
+msgid ""
+"Do'konni bosing — kartochkasi ochiladi. Ikki barmoq bilan kattalashtiring."
+msgstr "Нажмите на магазин — откроется карточка. Увеличивайте двумя пальцами."
+
+msgid "%(counter)s ta do'kon"
+msgid_plural "%(counter)s ta do'kon"
+msgstr[0] "%(counter)s магазин"
+msgstr[1] "%(counter)s магазина"
+msgstr[2] "%(counter)s магазинов"
+
+msgid "Ochiq"
+msgstr "Открыто"
+
+msgid "Yopiq"
+msgstr "Закрыто"
+
+msgid "Topilmadi"
+msgstr "Ничего не найдено"
+
+msgid "«%(q)s» bo'yicha do'kon yo'q. Kategoriyani tanlab ko'ring:"
+msgstr "По запросу «%(q)s» магазинов нет. Выберите категорию:"

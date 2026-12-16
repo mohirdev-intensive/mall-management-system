@@ -1,3 +1,4 @@
+from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
 from django.urls import path
 
@@ -5,12 +6,20 @@ from bot.views import webapp_auth, webhook
 from promos.views import promo_list
 from stores.views import catalog, floor_map, health, home, store_detail
 
-urlpatterns = [
+# Pages for people: Uzbek without a prefix (/stores/), Russian under /ru/ (/ru/stores/). The language lives
+# in the URL, not in a cookie: Telegram Web/Desktop show the Mini App in an iframe where cookies are blocked
+# (OPEN_QUESTIONS #27), and a shared link keeps its language (docs/decisions.md 2026-12-16).
+urlpatterns = i18n_patterns(
     path("", home, name="home"),
     path("stores/", catalog, name="catalog"),
     path("stores/<slug:slug>/", store_detail, name="store_detail"),
     path("map/", floor_map, name="map"),
     path("promos/", promo_list, name="promos"),
+    prefix_default_language=False,
+)
+
+# Machine endpoints and the admin keep one address.
+urlpatterns += [
     path("health/", health, name="health"),
     path("bot/webhook/", webhook, name="bot-webhook"),
     path("tg/auth/", webapp_auth, name="webapp-auth"),

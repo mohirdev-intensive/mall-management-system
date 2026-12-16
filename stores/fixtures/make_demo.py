@@ -4,8 +4,15 @@ Run: python stores/fixtures/make_demo.py   Load: python manage.py loaddata demo
 DEMO DATA: store names, phones and descriptions are invented (docs/decisions.md). Phone numbers use the
 "000" block so they reach no one; the Telegram link of every store opens our own bot.
 """
+import importlib.util
 import json
 from pathlib import Path
+
+# Russian texts have one source: the data migration that fills them in the live database (F9).
+_spec = importlib.util.spec_from_file_location(
+    "ru_texts", Path(__file__).resolve().parent.parent / "migrations" / "0004_demo_russian_texts.py")
+RU = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(RU)
 
 CATEGORIES = [  # slug, uz, ru, icon, synonyms (uz/ru Latin spelling, ru Cyrillic)
     ("kiyim", "Kiyim", "Одежда", "kiyim",
@@ -64,7 +71,7 @@ STORE_PHOTOS = {"classic-men", "sport-step", "gadget-uy", "milliy-taom", "atir-d
 
 
 def build():
-    out = [{"model": "stores.floor", "pk": n, "fields": {"number": n, "name": f"{n}-qavat", "svg": f"floors/floor-{n}.svg"}}
+    out = [{"model": "stores.floor", "pk": n, "fields": {"number": n, "name": f"{n}-qavat", "name_ru": RU.FLOORS_RU[n], "svg": f"floors/floor-{n}.svg"}}
            for n in (1, 2)]
     cat_pk = {}
     for i, (slug, uz, ru, icon, syn) in enumerate(CATEGORIES, 1):
@@ -74,7 +81,7 @@ def build():
     for i, (floor, zone, slug, name, cat, sells, op, cl, desc) in enumerate(STORES, 1):
         out.append({"model": "stores.store", "pk": i, "fields": {
             "slug": slug, "name": name, "floor": floor, "category": cat_pk[cat], "description_uz": desc,
-            "description_ru": "", "sells": sells, "zone_id": zone, "phone": f"+998 71 000 {floor:02d} {i:02d}",
+            "description_ru": RU.STORES_RU[slug][0], "sells": sells, "sells_ru": RU.STORES_RU[slug][1], "zone_id": zone, "phone": f"+998 71 000 {floor:02d} {i:02d}",
             "telegram": "GoodBuyMallBot", "opens_at": op + ":00", "closes_at": cl + ":00", "photo": f"img/store/{slug}.webp" if slug in STORE_PHOTOS else "",
             "is_active": True, "updated_at": "2026-12-16T00:00:00Z"}})
     return out

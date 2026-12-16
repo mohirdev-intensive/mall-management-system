@@ -1,19 +1,21 @@
-{% load stores_tags %}
+{% load i18n stores_tags %}
 {% if result.stores %}
-  <p class="count">{{ result.stores|length }} ta do'kon{% if result.categories %} · {% for c in result.categories %}{{ c.name_uz }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+  {% with n=result.stores|length %}
+  <p class="count">{% blocktranslate count counter=n %}{{ counter }} ta do'kon{% plural %}{{ counter }} ta do'kon{% endblocktranslate %}{% if result.categories %} · {% for c in result.categories %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+  {% endwith %}
   <ul class="list">
   {% for s in result.stores %}
     <li><a class="row" href="{{ s.get_absolute_url }}">
       <span class="badge-ic">{% icon s.category.icon %}</span>
-      <span class="txt"><b>{{ s.name }}</b><small>{{ s.category.name_uz }} · {{ s.floor.name }}</small></span>
-      {% if s.is_open %}<em class="open">Ochiq</em>{% else %}<em class="closed">Yopiq</em>{% endif %}
+      <span class="txt"><b>{{ s.name }}</b><small>{{ s.category.name }} · {{ s.floor.label }}</small></span>
+      {% if s.is_open %}<em class="open">{% translate "Ochiq" %}</em>{% else %}<em class="closed">{% translate "Yopiq" %}</em>{% endif %}
     </a></li>
   {% endfor %}
   </ul>
 {% else %}
   <div class="empty">
-    <b>Topilmadi</b>
-    <p>«{{ q }}» bo'yicha do'kon yo'q. Kategoriyani tanlab ko'ring:</p>
-    <div class="cats">{% for c in categories %}<a href="{% url 'catalog' %}?category={{ c.slug }}">{% icon c.icon 18 %}{{ c.name_uz }}</a>{% endfor %}</div>
+    <b>{% translate "Topilmadi" %}</b>
+    <p>{% blocktranslate %}«{{ q }}» bo'yicha do'kon yo'q. Kategoriyani tanlab ko'ring:{% endblocktranslate %}</p>
+    <div class="cats">{% for c in categories %}<a href="{% url 'catalog' %}?category={{ c.slug }}">{% icon c.icon 18 %}{{ c.name }}</a>{% endfor %}</div>
   </div>
 {% endif %}

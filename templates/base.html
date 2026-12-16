@@ -1,10 +1,11 @@
-{% load static %}<!DOCTYPE html>
-<html lang="uz">
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}GoodBuy — Find It. Love It. Buy It.{% endblock %}</title>
-  <meta name="description" content="{% block description %}GoodBuy savdo markazi: do'konlar, qavat xaritasi va aksiyalar.{% endblock %}">
+  <meta name="description" content="{% block description %}{% translate "GoodBuy savdo markazi: do'konlar, qavat xaritasi va aksiyalar." %}{% endblock %}">
   <meta name="theme-color" content="#1D3B63">
   <link rel="icon" href="{% static 'img/icon.svg' %}" type="image/svg+xml">
   <link rel="preload" href="{% static 'fonts/Manrope-var.woff2' %}" as="font" type="font/woff2" crossorigin>
@@ -15,6 +16,13 @@
   {% block head %}{% endblock %}
 </head>
 <body>
-  <main class="page">{% block content %}{% endblock %}</main>
+  <main class="page">
+    {# F9: the same page in the other language; the language lives in the URL (/ru/...) #}
+    <nav class="lang" aria-label="Til / Язык">
+      {% for l in lang_links %}<a href="{{ l.url }}" hreflang="{{ l.code }}" lang="{{ l.code }}" title="{{ l.name }}"
+        {% if l.on %}class="on" aria-current="true"{% endif %}>{{ l.label }}</a>{% endfor %}
+    </nav>
+    {% block content %}{% endblock %}
+  </main>
 </body>
 </html>

@@ -8,7 +8,7 @@ from promos.models import Promotion
 
 from .hours import is_open
 from . import floormap
-from .mall import MALL
+from .mall import MALL, mall_info
 from .models import Category, Floor, Store
 from .search import search
 from .telegram_frame import telegram_frame
@@ -28,7 +28,7 @@ def health(request):
 @telegram_frame
 def home(request):
     return render(request, "stores/home.html", {
-        "mall": MALL, "open_now": is_open(MALL["opens_at"], MALL["closes_at"]),
+        "mall": mall_info(), "open_now": is_open(MALL["opens_at"], MALL["closes_at"]),
         "categories": Category.objects.all(),
         # F7: three running promotions, the one ending soonest first; the block is hidden when there are none
         "promos": Promotion.objects.current().select_related("store__category", "store__floor")[:3],

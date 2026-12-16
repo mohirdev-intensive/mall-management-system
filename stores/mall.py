@@ -5,12 +5,20 @@ this to the database so the admin can edit it.
 """
 from datetime import time
 
+from goodbuy.i18n import pick
+
 MALL = {
     "name": "GoodBuy",
     "address": "Toshkent sh., Demo ko'chasi, 1",
+    "address_ru": "г. Ташкент, ул. Демо, 1",
     "opens_at": time(10, 0),
     "closes_at": time(22, 0),
     "phone": "+998 71 000 00 00",
     "floors": 2,
     "stores": 14,
 }
+
+
+def mall_info():
+    """MALL with "address" in the active language (F9)."""
+    return {**MALL, "address": pick(MALL["address"], MALL["address_ru"])}

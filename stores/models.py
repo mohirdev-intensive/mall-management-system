@@ -1,10 +1,13 @@
 """Mall data: floors, categories and stores (docs/ARCHITECTURE.md §3).
 
-Uzbek Cyrillic is never stored: it is derived from the Latin text when needed (ARCHITECTURE.md §3).
+Texts have an Uzbek column and a Russian one (F9); Russian falls back to Uzbek. Uzbek Cyrillic is never
+stored: search turns it into Latin (stores/search.py, ARCHITECTURE.md §3).
 """
 from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
+
+from goodbuy.i18n import pick
 
 from .hours import is_open
 
@@ -20,7 +23,8 @@ phone_validator = RegexValidator(r"^\+?[0-9 ()-]{7,20}$", "Masalan: +998 71 000 
 
 class Floor(models.Model):
     number = models.PositiveSmallIntegerField(unique=True)
-    name = models.CharField(max_length=60)
+    name = models.CharField(max_length=60, help_text="O'zbekcha, masalan 1-qavat")
+    name_ru = models.CharField(max_length=60, blank=True, help_text="Ruscha, masalan 1-й этаж")
     svg = models.CharField(max_length=100, help_text="static/ ichidagi fayl, masalan floors/floor-1.svg")
 
     class Meta:
@@ -28,6 +32,11 @@ class Floor(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def label(self):
+        """Floor name in the active language (F9)."""
+        return pick(self.name, self.name_ru)
 
 
 class Category(models.Model):
@@ -44,6 +53,11 @@ class Category(models.Model):
 
     def __str__(self):
         return self.name_uz
+
+    @property
+    def name(self):
+        """Category name in the active language (F9)."""
+        return pick(self.name_uz, self.name_ru)
 
     def synonym_list(self):
         return [s.strip() for s in self.synonyms.split(",") if s.strip()]
@@ -75,6 +89,7 @@ class Store(models.Model):
     description_uz = models.TextField(blank=True)
     description_ru = models.TextField(blank=True)
     sells = models.TextField(blank=True, help_text="Nima sotadi, vergul bilan: krossovka, etik, sport kiyim")
+    sells_ru = models.TextField(blank=True, help_text="Ruscha, faqat ko'rsatish uchun: кроссовки, сапоги")
     zone_id = models.CharField(max_length=30, unique=True, validators=[zone_id_validator],
                                help_text="Qavat SVG sidagi zona id si")
     phone = models.CharField(max_length=20, blank=True, validators=[phone_validator])
@@ -92,6 +107,14 @@ class Store(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def description(self):
+        return pick(self.description_uz, self.description_ru)
+
+    @property
+    def sells_text(self):
+        return pick(self.sells, self.sells_ru)
 
     def get_absolute_url(self):
         return reverse("store_detail", args=[self.slug])

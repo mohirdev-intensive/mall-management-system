@@ -4,6 +4,7 @@ Fixed dates, Tashkent time. The developer or the admin changes them in /admin/ (
 docs/OPEN_QUESTIONS.md). Stores are looked up by slug, so this does not depend on database ids.
 """
 from datetime import datetime
+from importlib import import_module
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Asia/Tashkent")
@@ -42,12 +43,14 @@ def load():
 
     from .models import Promotion
 
+    # Russian conditions have one source: the data migration that fills them in the live database (F9)
+    conditions_ru = import_module("promos.migrations.0002_demo_russian_conditions").CONDITIONS_RU
     stores = {s.slug: s for s in Store.objects.all()}
     created = 0
     for slug, title_uz, title_ru, cond, start, end in PROMOTIONS:
         if slug and slug not in stores:
             continue
         Promotion.objects.create(store=stores.get(slug), title_uz=title_uz, title_ru=title_ru,
-                                 conditions_uz=cond, starts_at=_at(start), ends_at=_at(end, end=True))
+                                 conditions_uz=cond, conditions_ru=conditions_ru.get(title_uz, ""), starts_at=_at(start), ends_at=_at(end, end=True))
         created += 1
     return created

@@ -59,6 +59,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",  # language from the URL prefix (/ru/...), F9
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -79,6 +80,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "goodbuy.context.site",
+                "goodbuy.context.languages",
             ],
         },
     },
@@ -103,7 +105,12 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
+# F9 / TZ §6: interface in Uzbek (Latin, default, no URL prefix) and Russian (/ru/...). Uzbek Cyrillic is
+# handled by search only, as the TZ asks (docs/decisions.md 2026-12-16). Source strings in the code are Uzbek;
+# Russian lives in locale/ru/LC_MESSAGES/django.po (compiled by scripts/compile_messages.py).
 LANGUAGE_CODE = "uz"
+LANGUAGES = [("uz", "O'zbekcha"), ("ru", "Русский")]
+LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Asia/Tashkent"
 USE_I18N = True
 USE_TZ = True

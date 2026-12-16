@@ -1,0 +1,3 @@
+# Developer tools, not needed on Render. Install: pip install -r requirements-dev.txt
+-r requirements.txt
+polib==1.2.0            # scripts/i18n.py: Russian .po -> .mo without GNU gettext (F9)

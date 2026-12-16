@@ -1,50 +1,50 @@
 {% extends "base.html" %}
-{% load static stores_tags %}
+{% load static i18n stores_tags %}
 {% block title %}{{ store.name }} — GoodBuy{% endblock %}
-{% block description %}{{ store.name }}: {{ store.category.name_uz }}, {{ store.floor.name }}. {{ store.description_uz|truncatechars:120 }}{% endblock %}
+{% block description %}{{ store.name }}: {{ store.category.name }}, {{ store.floor.label }}. {{ store.description|truncatechars:120 }}{% endblock %}
 {% block head %}<script src="{% static 'js/page.js' %}" defer></script>{% endblock %}
 {% block content %}
 <header class="bar">
-  <a class="back" href="{% url 'catalog' %}" data-back aria-label="Orqaga">‹</a>
+  <a class="back" href="{% url 'catalog' %}" data-back aria-label="{% translate "Orqaga" %}">‹</a>
   <h1>{{ store.name }}</h1>
 </header>
 
 {# own demo photo, else the category's photo, else the icon; uploads come with the admin in 0.3.0 #}
 {% if store.cover %}
 <div class="cover cover-photo"><img src="{% static store.cover %}" width="720" height="450" fetchpriority="high"
-  alt="{{ store.category.name_uz }}"></div>
+  alt="{{ store.category.name }}"></div>
 {% else %}
-<div class="cover" role="img" aria-label="{{ store.category.name_uz }}">{% icon store.category.icon 64 %}</div>
+<div class="cover" role="img" aria-label="{{ store.category.name }}">{% icon store.category.icon 64 %}</div>
 {% endif %}
 
 <div class="pad">
-  <p class="kicker">{{ store.category.name_uz }} · {{ store.floor.name }}</p>
+  <p class="kicker">{{ store.category.name }} · {{ store.floor.label }}</p>
   <h2 class="title">{{ store.name }}</h2>
-  {% if store.description_uz %}<p class="desc">{{ store.description_uz }}</p>{% endif %}
+  {% if store.description %}<p class="desc">{{ store.description }}</p>{% endif %}
 
   <a class="btn-map" href="{% url 'map' %}?store={{ store.slug }}">
     <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>
-    Xaritada ko'rish · {{ store.floor.name }}</a>
+    {% translate "Xaritada ko'rish" %} · {{ store.floor.label }}</a>
   <div class="actions">
-    {% if store.phone %}<a class="act" href="tel:{{ store.phone|cut:' ' }}">{% icon 'texnika' 20 %}<span>Qo'ng'iroq</span></a>{% endif %}
+    {% if store.phone %}<a class="act" href="tel:{{ store.phone|cut:' ' }}">{% icon 'texnika' 20 %}<span>{% translate "Qo'ng'iroq" %}</span></a>{% endif %}
     {% if store.telegram %}<a class="act" href="https://t.me/{{ store.telegram }}" data-tg-link target="_blank" rel="noopener">
       <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Telegram</span></a>{% endif %}
-    <button class="act" type="button" data-share data-url="{{ share_url }}" data-text="{{ store.name }} — GoodBuy, {{ store.floor.name }}">
-      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ulashish</span></button>
+    <button class="act" type="button" data-share data-url="{{ share_url }}" data-text="{{ store.name }} — GoodBuy, {{ store.floor.label }}">
+      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{% translate "Ulashish" %}</span></button>
   </div>
   <p class="toast" role="status" aria-live="polite" hidden></p>
 
   {% if promos %}
-  <h3 class="h2">Aksiya</h3>
+  <h3 class="h2">{% translate "Aksiya" %}</h3>
   <ul class="promo-list">{% for p in promos %}{% include "promos/_mini.html" %}{% endfor %}</ul>
   {% endif %}
 
   <div class="info">
-    <div><span>Holat</span>{% if open_now %}<b class="open">● Hozir ochiq</b>{% else %}<b class="closed">● Hozir yopiq</b>{% endif %}</div>
-    <div><span>Ish vaqti</span><b>{{ store.opens_at|time:"H:i" }}–{{ store.closes_at|time:"H:i" }}</b></div>
-    <div><span>Qavat</span><b>{{ store.floor.name }}</b></div>
-    {% if store.phone %}<div><span>Telefon</span><b>{{ store.phone }}</b></div>{% endif %}
-    {% if store.sells %}<div><span>Nima sotadi</span><b>{{ store.sells }}</b></div>{% endif %}
+    <div><span>{% translate "Holat" %}</span>{% if open_now %}<b class="open">● {% translate "Hozir ochiq" %}</b>{% else %}<b class="closed">● {% translate "Hozir yopiq" %}</b>{% endif %}</div>
+    <div><span>{% translate "Ish vaqti" %}</span><b>{{ store.opens_at|time:"H:i" }}–{{ store.closes_at|time:"H:i" }}</b></div>
+    <div><span>{% translate "Qavat" %}</span><b>{{ store.floor.label }}</b></div>
+    {% if store.phone %}<div><span>{% translate "Telefon" %}</span><b>{{ store.phone }}</b></div>{% endif %}
+    {% if store.sells_text %}<div><span>{% translate "Nima sotadi" %}</span><b>{{ store.sells_text }}</b></div>{% endif %}
   </div>
 </div>
 {% endblock %}

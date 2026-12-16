@@ -8,6 +8,7 @@ from django.db import models
 from django.db.models import Q
 from django.utils import timezone
 
+from goodbuy.i18n import pick
 from stores.models import Store
 
 
@@ -37,6 +38,15 @@ class Promotion(models.Model):
 
     class Meta:
         ordering = ["ends_at", "title_uz"]  # the one ending soonest first
+
+    @property
+    def title(self):
+        """Title in the active language (F9); Russian falls back to Uzbek."""
+        return pick(self.title_uz, self.title_ru)
+
+    @property
+    def conditions(self):
+        return pick(self.conditions_uz, self.conditions_ru)
 
     def __str__(self):
         return self.title_uz
