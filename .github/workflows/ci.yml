@@ -45,8 +45,15 @@ jobs:
         with:
           python-version-file: .python-version
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-dev.txt
       - name: Migrations match the models
         run: python manage.py makemigrations --check --dry-run
+      # F9: Django's own extractor (needs GNU gettext) re-reads every text; a text without Russian, or a .mo
+      # that was not recompiled after editing the .po, fails here (scripts/i18n.py check).
+      - name: Every interface text has a Russian translation
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y --no-install-recommends gettext
+          python manage.py makemessages -l ru --no-obsolete --ignore "docs/*" --ignore "guide/*" --ignore "projects/*" --ignore "ai-log/*" --ignore "scripts/*" --ignore "tests/*"
+          python scripts/i18n.py check
       - name: Tests
         run: python manage.py test
