@@ -5,13 +5,21 @@ The cache is a table in PostgreSQL (settings.CACHES), so both gunicorn workers s
 from django.core.cache import cache
 
 
+# Render appends the visitor's address and then 2 more of its own proxy hops to X-Forwarded-For.
+# Checked on the live site 2026-12-16 (OPEN_QUESTIONS #26): a phone that sent no header got 3 entries
+# with its own address first; a request with a faked header got 4 entries, the fake one first.
+RENDER_PROXY_HOPS = 2
+
+
 def client_ip(request):
-    """The visitor's address: the LAST X-Forwarded-For entry, the one our own proxy adds; earlier entries
-    come from the client and can be faked. ASSUMPTION: Render's docs do not say this, check it after
-    deploy (docs/OPEN_QUESTIONS.md #26)."""
-    forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if forwarded:
-        return forwarded.split(",")[-1].strip()
+    """The visitor's address: the X-Forwarded-For entry just before Render's own hops (3rd from the end).
+
+    Entries before it come from the client and can be faked; the first one is NOT safe. If the header has
+    fewer entries than Render adds (local runs, tests without the header), use REMOTE_ADDR.
+    """
+    parts = [p.strip() for p in request.META.get("HTTP_X_FORWARDED_FOR", "").split(",") if p.strip()]
+    if len(parts) > RENDER_PROXY_HOPS:
+        return parts[-(RENDER_PROXY_HOPS + 1)]
     return request.META.get("REMOTE_ADDR", "")
 
 

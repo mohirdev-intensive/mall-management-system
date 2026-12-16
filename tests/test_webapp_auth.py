@@ -11,6 +11,7 @@ from unittest import mock
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 
 from bot import views
+from goodbuy.ratelimit import client_ip
 from bot.webapp import TOKEN_MAX_AGE, InvalidInitData, user_from_request, validate_init_data
 
 TOKEN = "123456:TEST-token-for-tests-only"
@@ -153,15 +154,36 @@ class EndpointTests(TestCase):
     def test_get_is_not_allowed(self):
         self.assertEqual(self.client.get(self.URL).status_code, 405)
 
+    # Render's shape (OPEN_QUESTIONS #26): "<what the client sent>, <visitor>, <render hop>, <render hop>"
+    def via_render(self, visitor, faked=""):
+        return (faked + ", " if faked else "") + f"{visitor}, 10.1.0.1, 10.1.0.2"
+
     def test_rate_limited_per_address(self):
         for _ in range(views.AUTH_LIMIT):
-            self.assertEqual(self.post("x").status_code, 403)
-        self.assertEqual(self.post("x").status_code, 429)
-        # another address is not affected
-        self.assertEqual(self.post("x", HTTP_X_FORWARDED_FOR="10.0.0.9").status_code, 403)
+            self.assertEqual(self.post("x", HTTP_X_FORWARDED_FOR=self.via_render("5.5.5.5")).status_code, 403)
+        self.assertEqual(self.post("x", HTTP_X_FORWARDED_FOR=self.via_render("5.5.5.5")).status_code, 429)
+        # another visitor behind the same Render hops is not affected
+        self.assertEqual(self.post("x", HTTP_X_FORWARDED_FOR=self.via_render("6.6.6.6")).status_code, 403)
 
     def test_faked_forwarded_entries_do_not_bypass_the_limit(self):
-        """Only the last X-Forwarded-For entry (added by the proxy) counts; the client controls the rest."""
+        """A client can put anything in front; only the entry Render adds before its own hops counts."""
         for i in range(views.AUTH_LIMIT + 1):
-            response = self.post("x", HTTP_X_FORWARDED_FOR=f"1.1.1.{i}, 10.0.0.5")
+            response = self.post("x", HTTP_X_FORWARDED_FOR=self.via_render("5.5.5.5", faked=f"1.1.1.{i}"))
         self.assertEqual(response.status_code, 429)
+
+
+class ClientIpTests(SimpleTestCase):
+    def ip(self, forwarded=None):
+        extra = {"HTTP_X_FORWARDED_FOR": forwarded} if forwarded is not None else {}
+        return client_ip(RequestFactory().get("/", REMOTE_ADDR="127.0.0.9", **extra))
+
+    def test_visitor_is_the_entry_before_renders_two_hops(self):
+        self.assertEqual(self.ip("185.1.2.3, 10.1.0.1, 10.1.0.2"), "185.1.2.3")
+
+    def test_faked_first_entry_is_ignored(self):
+        self.assertEqual(self.ip("203.0.113.7, 185.1.2.3, 10.1.0.1, 10.1.0.2"), "185.1.2.3")
+
+    def test_short_or_missing_header_falls_back_to_remote_addr(self):
+        self.assertEqual(self.ip("10.1.0.1, 10.1.0.2"), "127.0.0.9")
+        self.assertEqual(self.ip(""), "127.0.0.9")
+        self.assertEqual(self.ip(), "127.0.0.9")
