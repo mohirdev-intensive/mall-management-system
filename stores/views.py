@@ -1,3 +1,5 @@
+import logging
+
 from django.conf import settings
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
@@ -13,6 +15,8 @@ from .models import Category, Floor, Store
 from .search import search
 from .telegram_frame import telegram_frame
 
+log = logging.getLogger(__name__)
+
 
 @require_GET
 def health(request):
@@ -27,6 +31,11 @@ def health(request):
 @require_GET
 @telegram_frame
 def home(request):
+    # TEMPORARY (OPEN_QUESTIONS #26): the developer opens /?ipcheck=1 from a phone and compares these
+    # values with "what is my IP". Only that request is logged. Remove after the check.
+    if request.GET.get("ipcheck") == "1":
+        log.warning("IPCHECK x-forwarded-for=%r remote-addr=%r",
+                    request.META.get("HTTP_X_FORWARDED_FOR", ""), request.META.get("REMOTE_ADDR", ""))
     return render(request, "stores/home.html", {
         "mall": MALL, "open_now": is_open(MALL["opens_at"], MALL["closes_at"]),
         "categories": Category.objects.all(),
