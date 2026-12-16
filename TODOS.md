@@ -1,12 +1,12 @@
 ## Now
 Phase 4: 0.1.0 released (2026-12-16) — search, catalog, store card, floor map, home with photos; Lighthouse mobile 93/100/100/100.
-Developer checked pinch-zoom on a real phone and cold-start rounds 2–3 ("good"); the numbers still go into docs/DEPLOY.md.
+Developer checked pinch-zoom on a real phone. Site opened in 3 s (bot and Chrome) — a warm value; cold rounds 2–3 (≥1 h idle) still needed.
 Next: tag v0.1.0, then Stage 2 (0.2.0): promotions, full bot menu, languages, SEO.
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
 - [ ] Stage 1a: developer uploads the bot avatar in BotFather
-- [ ] Cold start: write the developer's round 2-3 numbers into docs/DEPLOY.md, then choose hosting (OPEN_QUESTIONS #24)
+- [ ] Cold start rounds 2-3 after ≥1 h idle (site + bot /start), then choose hosting (OPEN_QUESTIONS #24)
 - [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
 - [ ] Stage 3: F13a minimal tenant flow (bot promotion -> admin approval), last task, first to cut
 - [ ] Make the repo public before submission

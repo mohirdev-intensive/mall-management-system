@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — Reliz tegi (git tag) va rollback
+- **Faza / stage:** Faza 4, Stage 1b-8 (0.1.0 relizi)
+- **Qaror / vaziyat:** Har bir relizga annotatsiyali teg qo'yiladi: `git tag -a v0.1.0 -m "..."` va `git push --tags`. Teg — bitta commitga qo'yilgan doimiy nom.
+- **Nega:** 0.2.0 buzilsa, `v0.1.0` oxirgi ishlagan kodni darhol ko'rsatadi: Render'da shu commitni qayta deploy qilamiz (docs/DEPLOY.md, rollback), `git diff v0.1.0 v0.2.0` esa xatoni qidirish joyini toraytiradi. Commit hash ham shuni qiladi, lekin uni eslab qolish qiyin va u "reliz" ekanini aytmaydi.
+- **Muqobil:** GitHub Releases (teg + izoh + fayllar) — portfolio uchun chiroyliroq, lekin asosi baribir teg; branch (`release/0.1`) — reliz keyin tuzatilib turadigan bo'lsa kerak, bizda emas.
+- **Tekshiruv savoli:** Nega har bir relizga `git tag` qo'yamiz va 0.2.0 buzilsa u qanday yordam beradi?
+- **Holat:** understood — 2026-12-16: dasturchi o'z so'zlari bilan to'g'ri javob berdi (oxirgi ishlagan kodga qaytish va `git diff v0.1.0 v0.2.0` bilan farqni ko'rish).
+
 ## 2026-12-16 — Bosh sahifada kategoriyalar: kim uchun va nega
 - **Faza / stage:** Faza 4, Stage 1b-7 (tekshiruv savoli)
 - **Qaror / vaziyat:** Bosh sahifaga kategoriyalar bloki qo'shiladi. TZ: "asosiy ma'lumot 2–3 bosishda".

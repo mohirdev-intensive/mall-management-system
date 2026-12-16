@@ -72,3 +72,5 @@ Taqqoslash uchun "issiq" qiymat: raunddan keyin 10 s ichida curl buyrug'ini yana
 | 2 | | | | | | |
 | 3 | | | | | | |
 | **Median** | | | | | | |
+
+Izoh (2026-12-16 ~15:00): dasturchi sayt Telegram bot orqali ham, Chrome'da ham **3 s** da ochilganini aytdi. Tanaffus vaqti yozilmagan, o'sha soatda sayt bir necha marta ochilgan (deploy, Lighthouse, skrinshotlar) — shuning uchun bu **issiq** qiymat deb hisoblandi, 2-raund emas. 2–3-raundlar hali kerak.
