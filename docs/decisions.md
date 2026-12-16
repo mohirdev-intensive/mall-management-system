@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — CI on GitHub Actions; Render deploys only after checks pass (autoDeployTrigger: checksPass)
+Why: AGENTS.md §7 says a deploy must not go out if tests fail, but Render deployed every push to main and tests ran only when someone remembered (review of 2026-12-16). The workflow runs `makemigrations --check` and the full suite on PostgreSQL 17 (pg_trgm, same engine as Neon). render.com/docs/deploys (read 2026-12-16): with "After CI Checks Pass" Render deploys only when all checks succeed and does NOT deploy a commit with zero checks, so CI is pushed and seen green first, and only then the trigger is switched (TODOS). Cost: the repo is private, GitHub Free for organizations includes $12/month of Actions compute (~2,000 Linux minutes); one run is a few minutes. Public repos are free.
+Rejected: tests inside `build.sh` (slower deploys and the test database would be created on the production Neon server); local tests only (forgotten; differs from a clean machine).
+Revisit when: the org disables Actions or minutes run out (then switch back to `commit` and run tests by hand), or a staging service is added (deploy staging on commit, production on checks).
+
 ## 2026-12-16 — Rate-limit key: the X-Forwarded-For entry 3rd from the end (Render adds 2 hops); supersedes the "last entry" assumption in the sign-in entry below
 Why: tested on the live site with a temporary log (OPEN_QUESTIONS #26). A phone on mobile data that sent no header got 3 entries, its own address first. A request with a faked `X-Forwarded-For: 203.0.113.7` got 4 entries with the fake first. So Render keeps what the client sends, then appends the visitor and 2 hops of its own: the first entry is forgeable, the last is Render's own address (it would have put every visitor in one bucket).
 Rejected: first entry (anyone can fake it and skip the limit); last entry (Render's hop, one shared bucket for everyone); REMOTE_ADDR (Render's proxy address).

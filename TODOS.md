@@ -3,6 +3,7 @@ Phase 4, Stage 2 (0.2.0): 2-1…2-4 done (promotions, store photos, bot menu, Mi
 Next: developer checks the Mini App in Telegram Desktop/Web; then 2-5 languages (F9), the biggest step of Stage 2.
 
 ## Open
+- [ ] CI: after the first green run on GitHub, set render.yaml autoDeployTrigger to checksPass (and in the Render Dashboard if the Blueprint does not sync)
 - [ ] Stage 2-5: languages uz Latin / uz Cyrillic / ru (F9)
 - [ ] Stage 2-6: SEO: sitemap.xml, robots.txt, per-page title and description (F10)
 - [ ] Stage 2-7/2-8: live check, Lighthouse, release 0.2.0

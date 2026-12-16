@@ -33,8 +33,14 @@
    → `getWebhookInfo` da `url` to'g'ri, `last error` yo'q. Telegramda `/start` → "GoodBuy ni ochish" → Mini App ochiladi.
 
 ## Keyingi deploylar
-`main` ga push → Render avtomatik deploy qiladi (`autoDeployTrigger: commit`). Push dan oldin: testlar o'tishi shart
-(`.venv\Scripts\python manage.py test`). Deploy dan keyin `/health/` dagi `version` yangi `VERSION` ga tengligini tekshiring.
+`main` ga push → GitHub Actions **CI** (`.github/workflows/ci.yml`): PostgreSQL 17 bilan `makemigrations --check`
+va barcha testlar. Render `autoDeployTrigger: checksPass` bilan faqat CI yashil bo'lsa deploy qiladi
+(render.com/docs/deploys, 2026-12-16: check umuman bo'lmasa ham deploy **bo'lmaydi**). CI qizil bo'lsa: GitHub → Actions →
+xato qadamni o'qing, tuzating, yana push qiling; sayt eski versiyada ishlab turadi.
+Push dan oldin lokal testlar ham foydali (`.venv\Scripts\python manage.py test`). Deploy dan keyin `/health/` dagi
+`version` yangi `VERSION` ga tengligini tekshiring.
+- **Shoshilinch deploy CI siz** (masalan GitHub Actions ishlamay qolsa): Render Dashboard → servis → **Manual Deploy →
+  Deploy latest commit**. Faqat testlar lokal o'tgan bo'lsa.
 
 ## Orqaga qaytarish (rollback)
 1. **Tez yo'l:** Render Dashboard → servis → oldingi muvaffaqiyatli deploy → **Rollback** (Render ning rollback imkoniyati;

@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — CI: testlar o'tmasa deploy chiqmasin (GitHub Actions + Render checksPass)
+- **Faza / stage:** Faza 4, Stage 2 (`.github/workflows/ci.yml`, `render.yaml`)
+- **Qaror / vaziyat:** Avval Render har push'da darhol deploy qilardi, testlar esa faqat bizning kompyuterda, "esdan chiqmasa" ishlardi. Endi har push'da GitHub Actions toza Linux mashinada PostgreSQL 17 ni ko'taradi, `requirements.txt` ni o'rnatadi, `makemigrations --check` (model o'zgarib, migratsiya unutilmaganmi) va 156 ta testni ishga tushiradi. Render `autoDeployTrigger: checksPass` bilan faqat check yashil bo'lsa deploy qiladi.
+- **Nega:** Qoida odam xotirasiga emas, mashinaga topshirilsa ishonchli bo'ladi. CI yana bir narsani ushlaydi: "mening kompyuterimda ishlaydi" xatolari (`.env` dagi qiymat, o'rnatilgan, lekin `requirements.txt` da yo'q paket). CI bazasi job ichida yashaydi va job tugagach yo'qoladi, shuning uchun parol `goodbuy` bo'lishi xavfsiz: u sir emas.
+- **Muqobil:** `build.sh` ichida testlarni ishga tushirish (Render build sekinlashadi va test bazasi uchun production Neon'ga ulanadi — xavfli); faqat lokal testlar (unutiladi). Qadamlar tartibi muhim: avval CI qo'shib yashil bo'lishini ko'ramiz, keyin `checksPass` — aks holda check yo'q commit umuman deploy bo'lmaydi.
+- **Tekshiruv savoli:** Siz modelga yangi maydon qo'shdingiz, testlar lokal o'tdi, lekin `makemigrations` ni unutdingiz va push qildingiz. Nima bo'ladi: CI, Render va jonli sayt bilan?
+- **Holat:** needs review
+
 ## 2026-12-16 — Mini App ma'lumotiga nega ishonib bo'lmaydi: initData va HMAC imzo
 - **Faza / stage:** Faza 4, Stage 2-4 (`bot/webapp.py`, `/tg/auth/`)
 - **Qaror / vaziyat:** Mini App ochilganda Telegram sahifaga `initData` beradi: foydalanuvchi (id, ism), `auth_date` va `hash`. Brauzerdagi JS uni `/tg/auth/` ga yuboradi; server `hash` ni bot tokeni bilan qayta hisoblaydi (HMAC-SHA-256). Mos kelsa va ma'lumot 1 soatdan eski bo'lmasa — foydalanuvchi id si yangi, bo'sh sessiyaga yoziladi. So'rov sahifadagi CSRF tokeni bilan keladi. Manzil bo'yicha daqiqasiga 60 ta so'rov chegarasi (hisob PostgreSQL jadvalida, ikkala gunicorn jarayoni uchun bitta).

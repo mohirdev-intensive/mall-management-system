@@ -1,0 +1,52 @@
+# CI: run the test suite on every push and pull request (AGENTS.md §7: a deploy must not go out
+# if tests fail). Render waits for this check before deploying (render.yaml autoDeployTrigger).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch cancels the older run, so only the latest commit is tested.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Same database engine as production (Neon runs PostgreSQL 17); search needs pg_trgm,
+    # which the official image ships with.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: goodbuy
+          POSTGRES_PASSWORD: goodbuy
+          POSTGRES_DB: goodbuy
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U goodbuy"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+
+    env:
+      # Throwaway values for a database that lives only inside this job. No real secret here.
+      DATABASE_URL: postgresql://goodbuy:goodbuy@localhost:5432/goodbuy
+      DJANGO_DEBUG: "1"   # same as local test runs (.env); the test runner itself still sets DEBUG=False
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Migrations match the models
+        run: python manage.py makemigrations --check --dry-run
+      - name: Tests
+        run: python manage.py test
