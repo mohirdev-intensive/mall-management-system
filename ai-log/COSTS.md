@@ -8,5 +8,6 @@
 | Sana | Vosita / model | Faza | Vaqt (soat) | Tokenlar (in / out) | Narx ($) | Izoh |
 |---|---|---|---|---|---|---|
 | 2026-12-14 – 2026-12-15 | Claude Code / Claude Opus 5.5 | 1 (brainstorm) | ~4,6 (21:49–02:25, boshidan oxirigacha; faol vaqt noma'lum) | unknown (Desktop ilovada in/out ko'rinmaydi; kontekst ~224k) | unknown (Pro obuna, alohida $ yo'q; 5 soatlik limitning 15%) | Tahlil, PRD 0.1→0.3, 3 ta hook tuzatildi |
+| 2026-12-15 – 2026-12-16 | Claude Code / Claude Opus 5.5 | 2–4 (research, rejalash, Stage 1a–1b) | ~20,7 (12-15 18:36 – 12-16 15:19, tungi va kunduzgi tanaffuslar bilan; faol vaqt noma'lum) | unknown (Desktop ilovada in/out ko'rinmaydi; kontekst 166k / 400k) | unknown (Pro obuna, alohida $ yo'q; 5 soatlik limitning 32%, haftalik 22%) | RESEARCH, ARCHITECTURE, STAGES; Render + Neon deploy; 0.0.1 va 0.1.0; ish parallel sessiyalarda — bu davr uchun boshqa qator qo'shilmasin |
 
-**Jami:** ~4,6 soat · tokenlar unknown · $ unknown (Pro obuna)
+**Jami:** ~25,3 soat (4,6 + 20,7; boshidan oxirigacha, faol vaqt kamroq) · tokenlar unknown · $ unknown (Pro obuna)
