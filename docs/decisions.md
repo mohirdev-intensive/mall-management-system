@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Rate-limit key: the X-Forwarded-For entry 3rd from the end (Render adds 2 hops); supersedes the "last entry" assumption in the sign-in entry below
+Why: tested on the live site with a temporary log (OPEN_QUESTIONS #26). A phone on mobile data that sent no header got 3 entries, its own address first. A request with a faked `X-Forwarded-For: 203.0.113.7` got 4 entries with the fake first. So Render keeps what the client sends, then appends the visitor and 2 hops of its own: the first entry is forgeable, the last is Render's own address (it would have put every visitor in one bucket).
+Rejected: first entry (anyone can fake it and skip the limit); last entry (Render's hop, one shared bucket for everyone); REMOTE_ADDR (Render's proxy address).
+Revisit when: Render changes its proxy chain (the test `ClientIpTests` documents the shape; re-run the header check after a hosting move).
+
 ## 2026-12-16 — Mini App sign-in returns a signed token (header), not a session cookie; supersedes "user id goes into the Django session" below
 Why: the developer decided the Mini App must also work in Telegram Web and Desktop (OPEN_QUESTIONS #27). There the page runs in an iframe of telegram.org, a third-party context where browsers block or partition our cookies, so neither the session nor the CSRF cookie would arrive. `/tg/auth/` now checks initData as before and answers with `django.core.signing` token (user id + first name, salt `goodbuy.tg-user`, 12 h); telegram.js keeps it in sessionStorage and sends it as `X-GoodBuy-TG`. Because the endpoint sets nothing ambient (no cookie, no session), it no longer needs CSRF: a cross-site POST only hands a token to the attacker's own page, which does not sign the victim in (the login-CSRF risk from the review is gone by design, not by a check).
 Rejected: session cookie with `SameSite=None; Secure` (Safari and Chrome's third-party cookie limits still drop it); Telegram CloudStorage (async and Telegram-only, no gain over a header); sending raw initData on every request (re-checks HMAC each time, and initData expires after 1 h).

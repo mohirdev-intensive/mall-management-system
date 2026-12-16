@@ -1,6 +1,6 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-3 live. 2-4 done locally: initData check; sign-in now returns a signed token (works in Telegram Web/Desktop, #27 closed); temporary `/?ipcheck=1` log for #26.
-Next: push; developer compares the IPCHECK log line with "what is my IP"; set client_ip accordingly and remove the log; then 2-5 languages (F9).
+Phase 4, Stage 2 (0.2.0): 2-1…2-4 done (promotions, store photos, bot menu, Mini App sign-in with a signed token; #26 and #27 closed).
+Next: developer checks the Mini App in Telegram Desktop/Web; then 2-5 languages (F9), the biggest step of Stage 2.
 
 ## Open
 - [ ] Stage 2-5: languages uz Latin / uz Cyrillic / ru (F9)

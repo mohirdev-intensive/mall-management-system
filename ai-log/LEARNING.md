@@ -218,3 +218,12 @@
 - **Tekshiruv savoli:** Token `SECRET_KEY` bilan imzolangan. Kimdir token ichidagi id ni o'zgartirsa nima bo'ladi, va nega `SECRET_KEY` hech qachon kodga yozilmaydi?
 - **Holat:** needs review
 
+## 2026-12-16 — X-Forwarded-For: qaysi qiymatga ishonsa bo'ladi
+
+- **Mavzu:** reverse proxy, X-Forwarded-For, soxtalashtirish (spoofing)
+- **Nima qaror qilindi:** So'rovlar chegarasi uchun foydalanuvchi manzili = sarlavhaning oxiridan 3-qiymati.
+- **Nega:** Har bir proksi o'zidan oldingi manzilni ro'yxat oxiriga qo'shadi, lekin mijoz yuborgan qiymatlarni o'chirmaydi. Dasturchi tekshirdi: soxta `203.0.113.7` birinchi o'ringa tushdi (demak 1-qiymatni har kim yozadi), sarlavhasiz so'rovda 3 ta qiymat (demak Render 2 ta o'z qiymatini qo'shadi). Ishonchli qiymat — o'zimizning ishonchli proksilarimiz qo'shgan qiymatlardan bittasi oldingi.
+- **Muqobil:** 1-qiymat (soxtalashtiriladi), oxirgi qiymat (Render'ning ichki manzili — hamma bitta "manzil"da qolardi).
+- **Tekshiruv savoli:** Agar ertaga sayt Render'dan Cloudflare + boshqa hostingga ko'chsa, `client_ip` dagi raqam nega o'zgarishi mumkin va buni qanday tekshirasiz?
+- **Holat:** needs review
+
