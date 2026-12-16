@@ -71,8 +71,9 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 - [ ] Event yozish (qidiruv, kartochka, aksiya, aloqa) + kunlik hisobot sahifasi (F15)
 - [ ] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17)
 - [ ] Mustaqil review: auth, webhook, initData (AGENTS.md §7)
-**Testlar:** staff bo'lmagan foydalanuvchi admin ga kira olmaydi; ko'p urinish bloklanadi; event yoziladi; hisobot to'g'ri sanaydi.
-**Tayyor:** PRD F11–F17 mezonlari; VERSION = 0.3.0, CHANGELOG, `git tag -a v0.3.0`.
+- [ ] F13a (oxirgi, zaxira): ijarachi Telegram ID ↔ do'kon; botda aksiya yuborish → "kutilmoqda" → admin tasdiqlaydi
+**Testlar:** bog'lanmagan foydalanuvchi aksiya yubora olmaydi; tasdiqlanmagan aksiya ko'rinmaydi; staff bo'lmagan foydalanuvchi admin ga kira olmaydi; ko'p urinish bloklanadi; event yoziladi; hisobot to'g'ri sanaydi.
+**Tayyor:** PRD F11–F17 (+ F13a, agar vaqt yetsa) mezonlari; VERSION = 0.3.0, CHANGELOG, `git tag -a v0.3.0`.
 
 ## Yakun — 26-dek
 - [ ] Cold start natijasi bo'yicha qaror (Render qoladi yoki Railway)

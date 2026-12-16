@@ -73,6 +73,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 | F15 | **Analitika (sodda):** qidiruvlar, kartochka va aksiya ko'rishlar, aloqa bosishlarini yozib borish; kunlik jami va eng ko'p qidirilgan so'zlar | 3 | TZ §3, §10 (soddalashtirilgan) |
 | F16 | **Xavfsizlik:** rate limiting, kiritilgan ma'lumotni tekshirish; Mini App ma'lumotini serverda tekshirish (v2) | 3 | TZ §6–7 |
 | F17 | **Maxfiylik siyosati** va shaxsiy ma'lumotga rozilik | 3 | TZ §7 |
+| F13a | **Ijarachi (minimal):** admin ijarachining Telegram ID sini bitta do'konga bog'laydi; ijarachi botda aksiya yuboradi → "kutilmoqda" → admin tasdiqlagach saytda va botda chiqadi. **Zaxira:** 0.3.0 kechiksa birinchi qisqartiriladi | 3 | Xabar 2, TZ §4–5 (dasturchi qarori, 2026-12-16) |
 
 ### Qabul mezonlari (qachon "tayyor" deymiz)
 - **F1:** bosh sahifadan qidiruv, xarita va aloqa 1 bosishda; 360 px ekranda gorizontal scroll yo'q.
@@ -91,6 +92,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 - **F15:** admin kunlar bo'yicha qidiruv, kartochka ko'rish va aloqa bosishlar sonini va top-10 qidiruv so'zini ko'radi.
 - **F16:** login formasiga ketma-ket ko'p urinish vaqtincha bloklanadi.
 - **F17:** maxfiylik siyosati sahifasi bor; telefon raqami faqat rozilik bilan yig'iladi.
+- **F13a:** bog'lanmagan Telegram foydalanuvchisi aksiya yubora olmaydi; ijarachi faqat o'z do'koniga yuboradi; tasdiqlanmagan aksiya saytda ham, botda ham ko'rinmaydi.
 
 ## 6. Nofunksional talablar
 - **Mobile-first:** telefon uchun, noutbukda ham ishlaydi; 360 px dan (TZ §8). "to'lov moslashgan" = "to'liq moslashgan" — **ASSUMPTION** (OPEN_QUESTIONS #7).
@@ -106,7 +108,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 | Onlayn sotuv, marketplace, to'lovlar (Click/Payme), yetkazib berish | TZ §9 ham keyinga qo'ygan; huquqiy tekshiruv kerak | TZ 3-bosqich |
 | QR navigatsiya ("Siz shu yerdasiz") | TZ §9: 2-bosqich | TZ 2-bosqich |
 | Tovar katalogi, tadbirlar taqvimi, ijarachi uchun kengaytirilgan analitika | TZ §9: 2-bosqich | TZ 2-bosqich |
-| F13 — Ijarachi kabineti (sayt va bot), moderatsiya, o'zgarishlar tarixi (TZ §4–5) | 12 kunga sig'maydi (~3 kun); ruxsatlar kodi eng xavfli qism | MVP dan keyingi birinchi versiya |
+| F13 — Ijarachi kabineti (sayt va bot), moderatsiya, o'zgarishlar tarixi (TZ §4–5); minimal qismi F13a sifatida 0.3.0 da | 12 kunga sig'maydi (~3 kun); ruxsatlar kodi eng xavfli qism | MVP dan keyingi birinchi versiya |
 | 4 ta rol, adminlar uchun 2FA (TZ §5, §7) | ~1 kun; demo da bitta admin yetarli | Ijarachi kabineti bilan birga |
 | CSV/Excel import (TZ §8) | 10–15 do'kon qo'lda kiritiladi | Haqiqiy do'konlar ro'yxati kelganda |
 | Kun/hafta/oy hisobotlari (TZ §3) | Sodda kunlik statistika yetarli | Analitika kengaytirilganda |
