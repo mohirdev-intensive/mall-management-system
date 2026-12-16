@@ -58,7 +58,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 - [x] Bot menyusi: Do'kon topish, Qavatlar xaritasi, Aksiyalar, Biz haqimizda, Manzil/ish vaqti, Bog'lanish, Til (F8) — **zaxira:** tugmalar Mini App sahifalarini ochadi
 - [ ] Tillar: o'zbek lotin (asosiy), kirill (transliteratsiya), rus (F9) — **zaxira:** rus interfeysi keyinga
 - [ ] SEO: `sitemap.xml`, meta, structured data (F10)
-- [ ] Mini App `initData` serverda tekshirish (F16 qismi)
+- [x] Mini App `initData` serverda tekshirish (F16 qismi)
 **Testlar:** muddati o'tgan aksiya chiqmaydi (sayt va bot); `initData` soxta/eski hash bilan rad etiladi; til almashtirish saqlanadi.
 **Tayyor:** PRD F7–F10 mezonlari; VERSION = 0.2.0, CHANGELOG, `git tag -a v0.2.0`.
 

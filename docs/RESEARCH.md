@@ -54,7 +54,7 @@ Xalqaro amaliyotda va TCM da "ro'yxat → do'konni bosish → xaritada ajratish 
   (BotFather `/setmenubutton`), inline rejim, **to'g'ridan-to'g'ri havola** `https://t.me/<bot>/<app>`, attachment menu.
 - **Xavfsizlik:** `initData` foydalanuvchi ma'lumotini olib keladi va **serverda tekshirilishi shart**;
   `initDataUnsafe` ga ishonmaslik kerak. Algoritm: bot tokenidan "WebAppData" kaliti bilan HMAC-SHA-256,
-  so'ng `hash` bilan solishtirish, `auth_date` eskirmaganini tekshirish (sahifaning bu qismi qisqacha o'qildi — tekshirilmagan).
+  so'ng `hash` bilan solishtirish, `auth_date` eskirmaganini tekshirish. (2026-12-16 da rasmiy sahifadan to'liq o'qib tekshirildi: data-check-string — `hash` dan boshqa barcha maydonlar, alifbo tartibida, `\n` bilan; kalit = HMAC_SHA256(token, "WebAppData"); Stage 2-4 da `bot/webapp.py`.)
 - **Dizayn:** Telegram mavzu ranglari CSS o'zgaruvchilari sifatida (`--tg-theme-bg-color`); balandlik uchun
   `viewportStableHeight`; fullscreen da `safeAreaInset`; `BackButton`; past quvvatli Android'da kamroq animatsiya.
 - **Hujjatda yo'q:** sahifa oddiy brauzerda ochilganda nima bo'lishi. Xulosa: sahifa Telegramsiz ham ishlashi kerak,

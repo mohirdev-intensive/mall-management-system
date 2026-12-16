@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Mini App sign-in: server checks initData (HMAC), user id goes into the Django session
+Why: TZ §6 requires checking Mini App data on the server; `initDataUnsafe` can be edited by anyone. telegram.js POSTs `initData` once per browser session to `/tg/auth/` with the page's CSRF token; `bot/webapp.py` checks the signature exactly as core.telegram.org/bots/webapps describes (read 2026-12-16), refuses a malformed hash, data older than 1 h or from the future, then stores `tg_user_id` in a NEW empty session (flush). Rate limit 60/min per address, counted in a PostgreSQL cache table shared by both gunicorn workers; the address is the LAST X-Forwarded-For entry (ASSUMPTION, OPEN_QUESTIONS #26). An independent review (fresh agent, code only) found: login CSRF via csrf_exempt, a 500 on a non-ASCII hash, a per-worker limit, a 24 h window, old session data kept — all fixed here, with tests.
+Rejected: csrf_exempt (login CSRF: another site could sign a visitor in as the attacker); trusting initDataUnsafe (forgeable); validating on every request (initData is not sent with normal page loads); Ed25519 `signature` check (we own the bot token, HMAC is enough); in-memory cache (counts per worker); Redis (one more service).
+Revisit when: Telegram Web / Desktop must keep the session (OPEN_QUESTIONS #27), or a feature needs the user on every request (middleware reading the session).
+
 ## 2026-12-16 — Bot menu: reply keyboard + web_app buttons, no callback buttons; any other text is a search
 Why: the webhook answers with ONE Bot API call in its HTTP response (decision of Stage 1a: no second request, fast 200). Callback buttons would need a second call (answerCallbackQuery), so the menu is a persistent reply keyboard (each button sends its text back) and every result button is a `web_app` button that opens the store card, the map or the catalog as a Mini App. Treating free text as a search matches the site's search box and the TZ ("bot natijasida do'kon kartochkasi va «Xaritada ko'rish»").
 Rejected: inline callback menu with editMessageText (nicer, but 2 calls per tap and state handling); only Mini App buttons (the reserve plan of PRD F8 — not needed, the full menu fit in one step).

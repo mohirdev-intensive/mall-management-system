@@ -14,6 +14,15 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — Mini App ma'lumotiga nega ishonib bo'lmaydi: initData va HMAC imzo
+- **Faza / stage:** Faza 4, Stage 2-4 (`bot/webapp.py`, `/tg/auth/`)
+- **Qaror / vaziyat:** Mini App ochilganda Telegram sahifaga `initData` beradi: foydalanuvchi (id, ism), `auth_date` va `hash`. Brauzerdagi JS uni `/tg/auth/` ga yuboradi; server `hash` ni bot tokeni bilan qayta hisoblaydi (HMAC-SHA-256). Mos kelsa va ma'lumot 1 soatdan eski bo'lmasa — foydalanuvchi id si yangi, bo'sh sessiyaga yoziladi. So'rov sahifadagi CSRF tokeni bilan keladi. Manzil bo'yicha daqiqasiga 60 ta so'rov chegarasi (hisob PostgreSQL jadvalida, ikkala gunicorn jarayoni uchun bitta).
+- **Nega:** Brauzerda hamma narsani o'zgartirish mumkin: `initDataUnsafe.user.id = 1` deb yozish bir qator kod. HMAC imzoni esa faqat bot tokenini biladigan tomon — Telegram va bizning server — yasay oladi. Token faqat serverda (.env / Render), shuning uchun soxta id imzodan o'tmaydi. `auth_date` tekshiruvi eski, qayerdadir ushlab olingan ma'lumotni qayta ishlatishga yo'l qo'ymaydi. `compare_digest` taqqoslash vaqtidan hech narsa bilib bo'lmasligi uchun.
+- **Muqobil:** `signature` (Ed25519) — tokeni yo'q uchinchi tomon tekshirishi uchun; bizga kerak emas. Har so'rovda tekshirish — oddiy sahifa so'rovlarida initData yuborilmaydi, shuning uchun bir marta tekshirib, sessiyada saqlaymiz.
+- **Mustaqil ko'rib chiqish nimani o'rgatdi:** birinchi variantda `csrf_exempt` bor edi — "Telegram ichida CSRF yo'q" deb o'ylagandim. Lekin sahifa bizniki, token bor; usiz boshqa sayt foydalanuvchini *hujumchining* akkaunti bilan kiritib qo'yishi mumkin edi (login CSRF). Xavfli kodni boshqa ko'z bilan tekshirish shuning uchun kerak.
+- **Tekshiruv savoli:** Kimdir brauzer konsolida `user.id` ni boshqa odamning id siga o'zgartirib `/tg/auth/` ga yubordi. Server buni qanday biladi va javob qanday bo'ladi?
+- **Holat:** needs review
+
 ## 2026-12-16 — Telegram bot tugmalari: reply keyboard, inline keyboard, web_app
 - **Faza / stage:** Faza 4, Stage 2-3 (`bot/replies.py`)
 - **Qaror / vaziyat:** Menyu — **reply keyboard** (yozish maydoni ostidagi doimiy tugmalar; bosilsa tugma matni botga xabar bo'lib keladi). Natijalardagi tugmalar — **inline keyboard** ichida **web_app** tugmalar: bosilsa sayt sahifasi (kartochka, xarita) Telegram ichida Mini App bo'lib ochiladi. **Callback** tugmalar ishlatilmadi. Menyuda bo'lmagan har qanday matn — qidiruv.
