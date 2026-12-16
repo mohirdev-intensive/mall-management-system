@@ -54,7 +54,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 ## Stage 2 — Aksiyalar va Telegram · 0.2.0
 **Maqsad:** aksiyalar, botning to'liq menyusi, 3 til, SEO.
 **Vazifalar:**
-- [ ] Promotion modeli, aksiyalar sahifasi, bosh sahifa bloki, muddati o'tgani ko'rinmaydi (F7) — 2-1 (model, admin, demo) bajarildi
+- [ ] Promotion modeli, aksiyalar sahifasi, bosh sahifa bloki, muddati o'tgani ko'rinmaydi (F7) — 2-1 (model, admin, demo) va 2-2 (sahifa, bosh sahifa bloki, kartochka) bajarildi
 - [ ] Bot menyusi: Do'kon topish, Qavatlar xaritasi, Aksiyalar, Biz haqimizda, Manzil/ish vaqti, Bog'lanish, Til (F8) — **zaxira:** tugmalar Mini App sahifalarini ochadi
 - [ ] Tillar: o'zbek lotin (asosiy), kirill (transliteratsiya), rus (F9) — **zaxira:** rus interfeysi keyinga
 - [ ] SEO: `sitemap.xml`, meta, structured data (F10)

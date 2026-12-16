@@ -1,10 +1,9 @@
 ## Now
-Phase 4, Stage 2 (0.2.0) started 2026-12-16 after the developer approved the task list. 0.1.0 is live and tagged.
-2-1 done locally: promos app, Promotion model, admin with status filter, 6 invented demo promotions loaded by seed_demo.
-Next: 2-2 promotions page, home block and card block (F7); developer: GitHub Release check, cold-start rounds after >=1 h idle.
+Phase 4, Stage 2 (0.2.0). 2-1 (promotions model, admin, demo) committed; 2-2 (promotions page, home block, card block) done locally.
+Push is waiting: GitHub and Neon were unreachable (network drops, 2026-12-16 ~15:50-16:20).
+Next: run the full test suite, push (deploy adds the promos table and demo promotions), then 2-3 full bot menu (F8).
 
 ## Open
-- [ ] Stage 2-2: /promos/ page, home "Aksiyalar" block, store card promotion (F7)
 - [ ] Stage 2-3: full bot menu (F8)
 - [ ] Stage 2-4: Mini App initData check on the server; test rejects a forged or outdated hash
 - [ ] Stage 2-5: languages uz Latin / uz Cyrillic / ru (F9)
@@ -23,6 +22,7 @@ Next: 2-2 promotions page, home block and card block (F7); developer: GitHub Rel
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2-2: /promos/ page (mall / store filter, "N kun qoldi"), home block (3 soonest), store card block; Uzbek short dates; 360 px checked (0.2.0)
 - [x] Stage 2-1: promos app: Promotion model (store empty = mall-wide), current() date filter, admin with status filter, 6 demo promotions via seed_demo (0.2.0)
 - [x] Stage 1b-8: release 0.1.0 — VERSION, CHANGELOG, README with 4 screenshots, STAGES and PLAN.md updated (0.1.0)
 - [x] Stage 1b: developer checked pinch-zoom on a real phone (0.1.0)
