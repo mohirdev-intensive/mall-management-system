@@ -17,6 +17,22 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-16 — Find a store and see it on the floor map (0.1.0)
+Source: developer, 2026-12-16 (Stage 1b of docs/STAGES.md)
+
+### Added
+- Store catalog with category and floor filters.
+- Live search (HTMX) by store name and by what it sells; understands Russian words ("obuv", "kosmetika", "detskiy"), Cyrillic spelling and small typos.
+- "Nothing found" state that offers the categories instead.
+- Store card: category photo, description, floor, hours with "open now / closed", call, Telegram, share, "show on map".
+- Floor map for 2 floors: the store is marked in red, zoom buttons, pinch-zoom on phones, tapping a store opens its card.
+- Home page: mall photo, search, 8 category tiles with photos, a card that opens the floor map, address, hours and contact.
+- Demo mall data loaded on every deploy: 2 floors, 8 categories, 14 invented stores.
+- Free Unsplash photos as WebP with credits in static/img/CREDITS.md.
+
+### Changed
+- The home page's large photo is preloaded and lower photos load only when scrolled to (Lighthouse mobile 93 / 100 / 100 / 100).
+
 ## 2026-12-15 — Skeleton live on Render, Telegram bot opens the Mini App (0.0.1)
 Source: developer, 2026-12-15 (Stage 1a of docs/STAGES.md)
 

@@ -36,20 +36,20 @@ webhook, cold start o'lchovi) birinchi kuniyoq tekshiriladi. 0.0.1 — SemVer da
 ## Stage 1b — Topish va ko'rsatish · 0.1.0
 **Maqsad:** xaridor do'konni topadi, kartochkasini ko'radi va xaritada qizil bilan ko'radi.
 **Vazifalar:**
-- [ ] Modellar: Floor, Category (sinonimlar), Store (`zone_id`, ish vaqti); migratsiya + `pg_trgm`
-- [ ] Demo ma'lumot: 2 qavat, 10–15 o'ylab topilgan do'kon (`fixtures/demo.json`)
-- [ ] Katalog: kategoriya va qavat filtri (F2)
-- [ ] Qidiruv: normalize + ruscha sinonimlar + kirill→lotin + pg_trgm; HTMX bilan natija (F3)
-- [ ] Kartochka: "hozir ochiq/yopiq", qo'ng'iroq, Telegram, ulashish, "Xaritada ko'rish" (F4)
-- [ ] Qavat SVG lari (2 ta), `map.js`: svg-pan-zoom, qavat almashtirish, zona qizil, zonani bosish → kartochka (F5)
-- [ ] Bosh sahifa to'liq: hero, qidiruv, kategoriyalar (F1)
-- [ ] Mockup dagi dizayn tizimi (palitra, yorug'/qorong'i, Telegram ranglari)
+- [x] Modellar: Floor, Category (sinonimlar), Store (`zone_id`, ish vaqti); migratsiya + `pg_trgm`
+- [x] Demo ma'lumot: 2 qavat, 10–15 o'ylab topilgan do'kon (`fixtures/demo.json`)
+- [x] Katalog: kategoriya va qavat filtri (F2)
+- [x] Qidiruv: normalize + ruscha sinonimlar + kirill→lotin + pg_trgm; HTMX bilan natija (F3)
+- [x] Kartochka: "hozir ochiq/yopiq", qo'ng'iroq, Telegram, ulashish, "Xaritada ko'rish" (F4)
+- [x] Qavat SVG lari (2 ta), `map.js`: svg-pan-zoom, qavat almashtirish, zona qizil, zonani bosish → kartochka (F5)
+- [x] Bosh sahifa to'liq: hero, qidiruv, kategoriyalar (F1)
+- [x] Mockup dagi dizayn tizimi (palitra, yorug'/qorong'i, Telegram ranglari)
 **Testlar:** "obuv" → oyoq kiyim do'konlari; "кийим" = "kiyim"; noto'g'ri yozilgan nom topiladi; topilmadi holati;
 filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning `zone_id` si SVG da bor.
 **Tayyor:**
-- [ ] PRD F1–F5 qabul mezonlari bajarildi; telefonda (360 px) va Telegram ichida tekshirildi
-- [ ] Lighthouse mobil o'lchandi (maqsad ≥80)
-- [ ] VERSION = 0.1.0, CHANGELOG, README skrinshotlari, `git tag -a v0.1.0`
+- [x] PRD F1–F5 qabul mezonlari bajarildi; telefonda (360 px) va Telegram ichida tekshirildi
+- [x] Lighthouse mobil o'lchandi (maqsad ≥80)
+- [x] VERSION = 0.1.0, CHANGELOG, README skrinshotlari, `git tag -a v0.1.0`
 
 ## Stage 2 — Aksiyalar va Telegram · 0.2.0
 **Maqsad:** aksiyalar, botning to'liq menyusi, 3 til, SEO.

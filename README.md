@@ -1,14 +1,14 @@
 <h1 align="center">GoodBuy</h1>
 
 <p align="center">
-  Savdo markazi portali: kerakli do'konni toping, qavat xaritasida ko'ring, aksiyalarni biling — saytda va Telegramda.<br>
-  <sub>Versiya 0.0.0 (rejalashtirish) · mobil veb + Telegram Mini App · Django · HTMX · PostgreSQL</sub>
+  Savdo markazi portali: kerakli do'konni toping va qavat xaritasida ko'ring — saytda va Telegramda.<br>
+  <sub>Versiya 0.1.0 · mobil veb + Telegram Mini App · Django · HTMX · PostgreSQL</sub>
 </p>
 
-<p align="center"><b>Live demo:</b> <a href="https://goodbuy-kzdm.onrender.com">goodbuy-kzdm.onrender.com</a> (Render free: 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilish ~1 daqiqa) · Telegram bot: Stage 1a · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><a href="https://goodbuy-kzdm.onrender.com"><b>Live demo</b></a> (Render free: 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilish sekin) · Telegram: <a href="https://t.me/GoodBuyMallBot">@GoodBuyMallBot</a> · <a href="#part-2-for-engineers">For engineers</a></p>
 
-> **Holat (2026-12-15):** Faza 4, Stage 1a — Django skeleti, bosh sahifa, `/health/` va bot webhook i lokal ishlaydi; birinchi deploy hali qilinmagan.
-> Demo savdo markazi va do'konlar o'ylab topilgan.
+> **Holat (2026-12-16):** 0.1.0 — qidiruv, katalog, kartochka va qavat xaritasi jonli saytda ishlaydi.
+> Demo savdo markazi va do'konlar o'ylab topilgan; rasmlar Unsplash ([mualliflar](static/img/CREDITS.md)).
 
 ---
 
@@ -23,13 +23,36 @@ Ma'lumot Instagram, Telegram kanallari va eski saytlar orasida tarqoq; Toshkentd
 GoodBuy — bitta ishonchli manba: do'konni nomi yoki "nima sotadi" bo'yicha (ruscha "obuv" ham) topadi, kartochkasini
 ko'rsatadi va qavat xaritasida qizil bilan belgilaydi. Xuddi shu ilova Telegram bot ichida Mini App bo'lib ochiladi.
 
-## Rejadagi imkoniyatlar
+<table>
+<tr>
+<td width="25%"><img src="docs/readme/home.jpg" alt="Bosh sahifa: savdo markazi rasmi, qidiruv va kategoriya plitkalari"></td>
+<td width="25%"><img src="docs/readme/search.jpg" alt="Qidiruv: 'obuv' so'zi bo'yicha 2 ta oyoq kiyim do'koni"></td>
+<td width="25%"><img src="docs/readme/card.jpg" alt="Nova Shoes kartochkasi: hozir ochiq, qo'ng'iroq, Telegram, xaritada ko'rish"></td>
+<td width="25%"><img src="docs/readme/map.jpg" alt="1-qavat xaritasi: Nova Shoes qizil bilan belgilangan"></td>
+</tr>
+<tr><td>Bosh sahifa</td><td>Qidiruv</td><td>Kartochka</td><td>Xarita</td></tr>
+</table>
 
-| Versiya | Nima beradi |
-|---|---|
-| 0.1.0 | Qidiruv, katalog, do'kon kartochkasi, qavat xaritasi (zoom, qizil belgi), Telegram bot → Mini App |
-| 0.2.0 | Aksiyalar, botning to'liq menyusi, o'zbek (lotin/kirill) va rus tillari, SEO |
-| 0.3.0 | Admin panel, o'zgarishlar jurnali, oddiy analitika, xavfsizlik |
+## Kategoriya yoki qidiruv bilan toping
+
+Bosh sahifada 8 ta kategoriya rasm bilan turadi: do'kon nomini bilmagan xaridor bitta bosishda kerakli turdagi do'konlarga
+o'tadi. Qidiruv yozish paytida natija beradi va ruscha so'zlarni ("obuv", "kosmetika", "detskiy"), kirill yozuvini
+va kichik xatolarni tushunadi. Hech narsa topilmasa, kategoriyalar taklif qilinadi.
+
+## Kartochka: hozir ochiqmi, qanday bog'lanish
+
+Kartochka do'kon qavatini, ish vaqtini va **hozir ochiq yoki yopiqligini** ko'rsatadi. Bir bosishda qo'ng'iroq qilish,
+Telegram'da yozish, havolani ulashish yoki xaritada ko'rish mumkin.
+
+## Qavat xaritasida qizil belgi
+
+Xarita do'konni qizil bilan belgilaydi va unga yaqinlashtiradi. Telefonda ikki barmoq bilan kattalashtiriladi,
+boshqa do'konni bosish uning kartochkasini ochadi. 2 ta qavat, 14 ta do'kon.
+
+## Keyingi versiyalar
+
+0.2.0 — aksiyalar, botning to'liq menyusi, o'zbek (lotin/kirill) va rus tillari, SEO.
+0.3.0 — admin panel, o'zgarishlar jurnali, analitika, xavfsizlik. Reja: [docs/STAGES.md](docs/STAGES.md).
 
 ## Dizayn
 
@@ -47,7 +70,8 @@ Shrift Manrope bilan ko'rish uchun lokal serverda oching: `python -m http.server
 
 - **Django ilova** (`goodbuy/` sozlamalar, `stores/` sahifalar, `bot/` Telegram webhook va `setup_bot` buyrug'i; `promos/`, `analytics/` keyingi bosqichlarda)
 - **PostgreSQL** (Neon): do'konlar, qavatlar, aksiyalar; qidiruv uchun `pg_trgm`
-- **Xarita**: inline SVG + `svg-pan-zoom`
+- **Qidiruv** (`stores/search.py`): kirill→lotin, ruscha sinonimlar, `pg_trgm` bilan xatoga chidamli
+- **Xarita**: inline SVG + `svg-pan-zoom` + telefon uchun pinch
 - **Hosting**: Render free + Neon (`render.yaml`, `build.sh`); birinchi ochilish kechikishi o'lchanadi
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -61,6 +85,7 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 copy .env.example .env
 .venv\Scripts\python manage.py migrate
+.venv\Scripts\python manage.py seed_demo
 .venv\Scripts\python manage.py runserver
 ```
 
