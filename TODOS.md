@@ -1,6 +1,6 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-3 live (promotions, store photos, full bot menu). 2-4 (Mini App initData check, /tg/auth/) done locally; independent review found 7 issues, all fixed.
-Next: push, check X-Forwarded-For on Render (OPEN_QUESTIONS #26); then 2-5 languages (F9), the biggest step of Stage 2.
+Phase 4, Stage 2 (0.2.0): 2-1…2-3 live. 2-4 done locally: initData check; sign-in now returns a signed token (works in Telegram Web/Desktop, #27 closed); temporary `/?ipcheck=1` log for #26.
+Next: push; developer compares the IPCHECK log line with "what is my IP"; set client_ip accordingly and remove the log; then 2-5 languages (F9).
 
 ## Open
 - [ ] Stage 2-5: languages uz Latin / uz Cyrillic / ru (F9)
