@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — Telegram bot tugmalari: reply keyboard, inline keyboard, web_app
+- **Faza / stage:** Faza 4, Stage 2-3 (`bot/replies.py`)
+- **Qaror / vaziyat:** Menyu — **reply keyboard** (yozish maydoni ostidagi doimiy tugmalar; bosilsa tugma matni botga xabar bo'lib keladi). Natijalardagi tugmalar — **inline keyboard** ichida **web_app** tugmalar: bosilsa sayt sahifasi (kartochka, xarita) Telegram ichida Mini App bo'lib ochiladi. **Callback** tugmalar ishlatilmadi. Menyuda bo'lmagan har qanday matn — qidiruv.
+- **Nega:** Bizning webhook har bir xabarga bitta javobni HTTP javobning o'zida qaytaradi (tez va oddiy). Callback tugma bosilganda Telegram `answerCallbackQuery` ni kutadi — bu ikkinchi so'rov bo'lardi. Reply keyboard va web_app tugmalar bunga muhtoj emas. Foydalanuvchi matni HTML ga qo'yilishidan oldin escape qilinadi (`<b>` yozsa, qalin bo'lib qolmasin).
+- **Muqobil:** callback tugmalar + `editMessageText` — bir xabar ichida "sahifalar" almashadi, chiroyliroq, lekin har bosishda 2 so'rov va holatni saqlash kerak. Ijarachi aksiya yuborganda (F13a) ko'p bosqichli dialog kerak bo'ladi — o'shanda qo'shamiz.
+- **Tekshiruv savoli:** Foydalanuvchi botga "🏷 Aksiyalar" tugmasini bosdi. Bot buni qanday biladi va nega bu tugma callback emas?
+- **Holat:** needs review
+
 ## 2026-12-16 — Muddati o'tgan aksiyani yashirish: cron emas, so'rovda filtr
 - **Faza / stage:** Faza 4, Stage 2-1 (`promos/models.py`)
 - **Qaror / vaziyat:** Aksiyada "faol" degan bayroq yo'q. Har bir so'rov `Promotion.objects.current()` orqali o'tadi: `starts_at <= hozir <= ends_at`, va do'kon yashirilgan bo'lsa uning aksiyasi ham chiqmaydi. `store` bo'sh bo'lsa — butun savdo markazi aksiyasi (alohida `is_mall_wide` maydoni yo'q).

@@ -1,10 +1,9 @@
 ## Now
-Phase 4, Stage 2 (0.2.0). 2-1 (promotions model, admin, demo) committed; 2-2 (promotions page, home block, card block) done locally.
-Push is waiting: GitHub and Neon were unreachable (network drops, 2026-12-16 ~15:50-16:20).
-Next: run the full test suite, push (deploy adds the promos table and demo promotions), then 2-3 full bot menu (F8).
+Phase 4, Stage 2 (0.2.0): 2-1 and 2-2 (promotions) live; store photo fix and 2-3 (full bot menu, F8) committed locally.
+After push: the developer sends /start to the bot to get the new menu; optional `setup_bot --url` adds /menu to the command list.
+Next: 2-4 Mini App initData check on the server.
 
 ## Open
-- [ ] Stage 2-3: full bot menu (F8)
 - [ ] Stage 2-4: Mini App initData check on the server; test rejects a forged or outdated hash
 - [ ] Stage 2-5: languages uz Latin / uz Cyrillic / ru (F9)
 - [ ] Stage 2-6: SEO: sitemap.xml, robots.txt, per-page title and description (F10)
@@ -22,6 +21,7 @@ Next: run the full test suite, push (deploy adds the promos table and demo promo
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2-3: bot menu (7 TZ items + open app), free text = search with card and map buttons, running promotions, address with open/closed, 17 bot tests (0.2.0)
 - [x] Fix: each store of a category has its own card picture (7 new photos, Store.cover, data migration), developer report 2026-12-16 (0.2.0)
 - [x] Stage 2-2: /promos/ page (mall / store filter, "N kun qoldi"), home block (3 soonest), store card block; Uzbek short dates; 360 px checked (0.2.0)
 - [x] Stage 2-1: promos app: Promotion model (store empty = mall-wide), current() date filter, admin with status filter, 6 demo promotions via seed_demo (0.2.0)

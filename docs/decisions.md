@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Bot menu: reply keyboard + web_app buttons, no callback buttons; any other text is a search
+Why: the webhook answers with ONE Bot API call in its HTTP response (decision of Stage 1a: no second request, fast 200). Callback buttons would need a second call (answerCallbackQuery), so the menu is a persistent reply keyboard (each button sends its text back) and every result button is a `web_app` button that opens the store card, the map or the catalog as a Mini App. Treating free text as a search matches the site's search box and the TZ ("bot natijasida do'kon kartochkasi va «Xaritada ko'rish»").
+Rejected: inline callback menu with editMessageText (nicer, but 2 calls per tap and state handling); only Mini App buttons (the reserve plan of PRD F8 — not needed, the full menu fit in one step).
+Revisit when: a menu item needs several steps of dialog (e.g. tenant sends a promotion in F13a) — then add callback handling and allowed_updates=["message","callback_query"].
+
 ## 2026-12-16 — Own demo photo for the second store of each category (Store.photo as a static path)
 Why: the developer saw that two stores of one category showed the same card picture. 7 more free Unsplash photos (static/img/store/) go into the existing `Store.photo` field; `Store.cover` = own photo, else category photo, else icon. The live database already had its stores, so a data migration (stores 0002) fills only empty photos; demo.json has the same paths for a fresh database.
 Rejected: 14 new photos (7 stores already match their category photo well, +7 × ~80 KB is enough); uploading through the admin now (file storage on Render free is wiped on every deploy — comes with 0.3.0 and a storage decision).
