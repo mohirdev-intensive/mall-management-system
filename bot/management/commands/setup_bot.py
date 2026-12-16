@@ -27,11 +27,12 @@ class Command(BaseCommand):
                 call("setWebhook", url=site + "/bot/webhook/",
                      secret_token=secret,
                      allowed_updates=["message"], drop_pending_updates=True)
-                call("setMyCommands", commands=[{"command": "start", "description": "GoodBuy ni ochish"}])
+                call("setMyCommands", commands=[{"command": "start", "description": "GoodBuy ni ochish"},
+                                                {"command": "menu", "description": "Menyuni ko'rsatish"}])
                 call("setChatMenuButton", menu_button={
                     "type": "web_app", "text": "GoodBuy",
                     "web_app": {"url": site + "/"}})
-                self.stdout.write(self.style.SUCCESS("Webhook, /start command and menu button set"))
+                self.stdout.write(self.style.SUCCESS("Webhook, /start and /menu commands and menu button set"))
             info = call("getWebhookInfo")
         except TelegramError as exc:
             raise CommandError(str(exc)) from exc

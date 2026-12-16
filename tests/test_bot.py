@@ -3,7 +3,13 @@ import json
 from unittest import mock
 
 from django.core.management import CommandError, call_command
-from django.test import SimpleTestCase, override_settings
+from datetime import timedelta
+
+from django.test import SimpleTestCase, TestCase, override_settings
+from django.utils import timezone
+
+from bot import replies
+from promos.models import Promotion
 
 SECRET = "test-secret-123"
 URL = "/bot/webhook/"
@@ -42,27 +48,95 @@ class WebhookSecurityTests(SimpleTestCase):
 
 
 @override_settings(TELEGRAM_WEBHOOK_SECRET=SECRET, SITE_URL="https://goodbuy.example")
-class WebhookReplyTests(SimpleTestCase):
+class WebhookReplyTests(TestCase):
+    """PRD F8 / TZ §4: every menu item answers; a store result has a card and a "show on map" button."""
+    fixtures = ["demo"]
+
     def post(self, body):
         return self.client.post(URL, data=json.dumps(body), content_type="application/json",
                                 headers={"X-Telegram-Bot-Api-Secret-Token": SECRET})
 
-    def test_start_replies_with_open_app_button(self):
-        data = self.post(update("/start")).json()
+    def ask(self, text):
+        return self.post(update(text)).json()
+
+    def buttons(self, data):
+        return [b for row in data["reply_markup"]["inline_keyboard"] for b in row]
+
+    def test_start_shows_the_menu_with_all_tz_items(self):
+        data = self.ask("/start")
         self.assertEqual(data["method"], "sendMessage")
         self.assertEqual(data["chat_id"], 42)
-        self.assertIn("GoodBuy", data["text"])
-        button = data["reply_markup"]["inline_keyboard"][0][0]
-        self.assertEqual(button["web_app"]["url"], "https://goodbuy.example/")
+        self.assertIn("Assalomu alaykum", data["text"])
+        keyboard = data["reply_markup"]["keyboard"]
+        labels = [b["text"] for row in keyboard for b in row]
+        for item in [replies.FIND, replies.MAP, replies.PROMOS, replies.ABOUT, replies.ADDRESS, replies.CONTACT,
+                     replies.LANGUAGE]:
+            self.assertIn(item, labels)
+        self.assertEqual(keyboard[0][0]["web_app"]["url"], "https://goodbuy.example/")
+        self.assertTrue(data["reply_markup"]["is_persistent"])
 
     def test_start_with_bot_name_and_payload(self):
-        data = self.post(update("/start@GoodBuyBot promo")).json()
-        self.assertIn("Assalomu alaykum", data["text"])
+        self.assertIn("Assalomu alaykum", self.ask("/start@GoodBuyBot promo")["text"])
 
-    def test_other_text_gets_fallback_with_button(self):
-        data = self.post(update("salom")).json()
-        self.assertIn("faqat ilovani", data["text"])
-        self.assertIn("web_app", data["reply_markup"]["inline_keyboard"][0][0])
+    def test_every_menu_item_answers(self):
+        for item in replies.MENU:
+            with self.subTest(item=item):
+                data = self.ask(item)
+                self.assertEqual(data["method"], "sendMessage")
+                self.assertTrue(data["text"].strip())
+
+    def test_search_result_has_card_and_map_buttons(self):
+        data = self.ask("obuv")
+        self.assertIn("Nova Shoes", data["text"])
+        urls = [b["web_app"]["url"] for b in self.buttons(data)]
+        self.assertIn("https://goodbuy.example/stores/nova-shoes/", urls)
+        self.assertIn("https://goodbuy.example/map/?store=nova-shoes", urls)
+
+    def test_search_understands_russian_and_cyrillic(self):
+        self.assertIn("Nova Shoes", self.ask("обувь")["text"])
+        self.assertIn("Urban Look", self.ask("кийим")["text"])
+
+    def test_not_found_offers_categories(self):
+        data = self.ask("qwertyzz")
+        self.assertIn("topilmadi", data["text"])
+        self.assertIn("https://goodbuy.example/stores/?category=kiyim", [b["web_app"]["url"] for b in self.buttons(data)])
+
+    def test_long_result_is_cut_with_a_link_to_all(self):
+        with mock.patch.object(replies, "MAX_STORES", 1):
+            data = self.ask("obuv")  # 2 stores, only 1 fits
+        rows = data["reply_markup"]["inline_keyboard"]
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[-1][0]["web_app"]["url"], "https://goodbuy.example/stores/?q=obuv")
+        self.assertIn("Yana 1 ta", rows[-1][0]["text"])
+
+    def test_apostrophe_is_kept_readable(self):
+        self.assertIn("Do'kon", replies.escape("Do'kon"))
+
+    def test_user_text_is_escaped(self):
+        data = self.ask("<b>x</b>&")
+        self.assertNotIn("<b>x</b>", data["text"])
+        self.assertIn("&lt;b&gt;", data["text"])
+
+    def test_map_offers_each_floor(self):
+        urls = [b["web_app"]["url"] for b in self.buttons(self.ask(replies.MAP))]
+        self.assertEqual(urls, ["https://goodbuy.example/map/?floor=1", "https://goodbuy.example/map/?floor=2"])
+
+    def test_promotions_show_running_only(self):
+        now = timezone.now()
+        Promotion.objects.create(title_uz="Running promo", starts_at=now - timedelta(days=1), ends_at=now + timedelta(days=3))
+        Promotion.objects.create(title_uz="Expired promo", starts_at=now - timedelta(days=9), ends_at=now - timedelta(days=1))
+        text = self.ask(replies.PROMOS)["text"]
+        self.assertIn("Running promo", text)
+        self.assertNotIn("Expired promo", text)
+        self.assertIn("gacha", text)
+
+    def test_no_promotions(self):
+        self.assertIn("aksiya yo'q", self.ask(replies.PROMOS)["text"])
+
+    def test_address_has_hours_and_status(self):
+        text = self.ask(replies.ADDRESS)["text"]
+        self.assertIn("10:00–22:00", text)
+        self.assertRegex(text, "hozir (ochiq|yopiq)")
 
     def test_group_messages_are_ignored(self):
         response = self.post(update("/start", chat_type="group"))
