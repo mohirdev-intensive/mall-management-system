@@ -39,6 +39,11 @@
   </ul>
   <p class="all"><a href="{% url 'catalog' %}">Barcha do'konlar →</a></p>
 
+  {% if promos %}
+  <h2 class="h2 h2-link">Aksiyalar <a href="{% url 'promos' %}">Barchasi →</a></h2>
+  <ul class="promo-list">{% for p in promos %}{% include "promos/_mini.html" %}{% endfor %}</ul>
+  {% endif %}
+
   <a class="map-card" href="{% url 'map' %}">
     {% include "partials/hero_banner.html" %}
     <span class="map-cap"><b>Qavat xaritasi</b><span>Do'konni qizil belgida ko'ring →</span></span>

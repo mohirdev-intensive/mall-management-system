@@ -1,0 +1,7 @@
+{% load static promos_tags %}{# one promotion as a compact row: home page and store card #}
+<li><a class="promo-mini" href="{% url 'promos' %}#p{{ p.pk }}">
+  {% if p.photo %}<img src="{% static p.photo %}" width="56" height="56" loading="lazy" decoding="async" alt="">
+  {% else %}<span class="promo-ic">{% include "promos/_tag.svg" %}</span>{% endif %}
+  <span class="txt"><b>{{ p.title_uz }}</b>
+    <small>{% if p.store %}{{ p.store.name }} · {{ p.store.floor.name }}{% else %}Savdo markazi{% endif %} · {{ p.ends_at|uzdate:"full" }}gacha</small></span>
+</a></li>

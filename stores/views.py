@@ -4,6 +4,8 @@ from django.shortcuts import get_object_or_404, render
 from django.utils.cache import patch_vary_headers
 from django.views.decorators.http import require_GET
 
+from promos.models import Promotion
+
 from .hours import is_open
 from . import floormap
 from .mall import MALL
@@ -28,6 +30,8 @@ def home(request):
     return render(request, "stores/home.html", {
         "mall": MALL, "open_now": is_open(MALL["opens_at"], MALL["closes_at"]),
         "categories": Category.objects.all(),
+        # F7: three running promotions, the one ending soonest first; the block is hidden when there are none
+        "promos": Promotion.objects.current().select_related("store__category", "store__floor")[:3],
     })
 
 
@@ -59,7 +63,9 @@ def store_detail(request, slug):
     store = get_object_or_404(Store.objects.active().select_related("floor", "category"), slug=slug)
     # the public address, not request.get_host(): a forged Host header must not end up in shared links
     share_url = settings.SITE_URL + store.get_absolute_url()
-    return render(request, "stores/detail.html", {"store": store, "open_now": store.is_open(), "share_url": share_url})
+    promos = store.promotions.current().select_related("store__category", "store__floor")
+    return render(request, "stores/detail.html", {"store": store, "open_now": store.is_open(), "share_url": share_url,
+                                                  "promos": promos})
 
 
 def _num(value):

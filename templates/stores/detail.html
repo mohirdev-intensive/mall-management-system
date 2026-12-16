@@ -34,6 +34,11 @@
   </div>
   <p class="toast" role="status" aria-live="polite" hidden></p>
 
+  {% if promos %}
+  <h3 class="h2">Aksiya</h3>
+  <ul class="promo-list">{% for p in promos %}{% include "promos/_mini.html" %}{% endfor %}</ul>
+  {% endif %}
+
   <div class="info">
     <div><span>Holat</span>{% if open_now %}<b class="open">● Hozir ochiq</b>{% else %}<b class="closed">● Hozir yopiq</b>{% endif %}</div>
     <div><span>Ish vaqti</span><b>{{ store.opens_at|time:"H:i" }}–{{ store.closes_at|time:"H:i" }}</b></div>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static promos_tags %}
+{% block title %}Aksiyalar — GoodBuy{% endblock %}
+{% block description %}GoodBuy savdo markazi va do'konlarining hozir amaldagi aksiyalari va chegirmalari.{% endblock %}
+{% block content %}
+<header class="bar">
+  <a class="back" href="{% url 'home' %}" aria-label="Bosh sahifa">‹</a>
+  <h1>Aksiyalar</h1>
+</header>
+
+<div class="pad">
+  <nav class="chips" aria-label="Aksiya turi">
+    <a class="chip-a{% if not kind %} on{% endif %}" href="{% url 'promos' %}"{% if not kind %} aria-current="page"{% endif %}>Hammasi</a>
+    {% for key, label in kinds.items %}
+    <a class="chip-a{% if kind == key %} on{% endif %}" href="{% url 'promos' %}?kind={{ key }}"{% if kind == key %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if promos %}
+  <ul class="promos">
+    {% for p in promos %}
+    <li class="promo" id="p{{ p.pk }}">
+      <div class="promo-img{% if not p.photo %} promo-img-plain{% endif %}">
+        {% if p.photo %}<img src="{% static p.photo %}" width="720" height="450" {% if forloop.counter > 2 %}loading="lazy" {% endif %}decoding="async" alt="">{% endif %}
+        <span class="promo-who">{% if p.store %}{{ p.store.name }}{% else %}{% include "promos/_tag.svg" %} Savdo markazi{% endif %}</span>
+      </div>
+      <div class="promo-body">
+        <h2>{{ p.title_uz }}</h2>
+        {% if p.conditions_uz %}<p>{{ p.conditions_uz }}</p>{% endif %}
+        <div class="promo-foot">
+          {% with left=p.ends_at|days_left %}
+          <span>{{ p.starts_at|uzdate }} — {{ p.ends_at|uzdate }}{% if left == 0 %} · <b class="soon">bugun tugaydi</b>{% elif left <= 3 %} · <b class="soon">{{ left }} kun qoldi</b>{% endif %}</span>
+          {% endwith %}
+          {% if p.store %}<a href="{{ p.store.get_absolute_url }}">{{ p.store.floor.name }} · do'kon ›</a>{% endif %}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty">
+    <b>Hozircha aksiya yo'q</b>
+    <p>Yangi aksiyalar shu yerda chiqadi. Hozircha <a href="{% url 'catalog' %}">do'konlarni ko'ring</a>.</p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+"""Promotion pages (PRD F7): an expired promotion is not shown on /promos/, the home page or the store card.
+
+Dates here are relative to the real "now", because the views use the current time.
+"""
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+from django.test import SimpleTestCase, TestCase
+from django.utils import timezone
+
+from promos.models import Promotion
+from promos.templatetags.promos_tags import days_left, uzdate
+from stores.models import Store
+
+TZ = ZoneInfo("Asia/Tashkent")
+
+
+def make(title, store=None, start=-1, end=5):
+    now = timezone.now()
+    return Promotion.objects.create(store=store, title_uz=title, conditions_uz=f"{title} shartlari",
+                                    starts_at=now + timedelta(days=start), ends_at=now + timedelta(days=end))
+
+
+class PromoPageTests(TestCase):
+    fixtures = ["demo"]
+
+    def setUp(self):
+        self.nova = Store.objects.get(slug="nova-shoes")
+        make("Running store promo", self.nova)
+        make("Running mall promo")
+        make("Expired promo", self.nova, start=-10, end=-1)
+        make("Future promo", self.nova, start=2, end=9)
+
+    def test_shows_only_running_promotions(self):
+        html = self.client.get("/promos/").content.decode()
+        self.assertIn("Running store promo", html)
+        self.assertIn("Running mall promo", html)
+        self.assertNotIn("Expired promo", html)
+        self.assertNotIn("Future promo", html)
+
+    def test_kind_filter(self):
+        mall = self.client.get("/promos/?kind=mall").content.decode()
+        self.assertIn("Running mall promo", mall)
+        self.assertNotIn("Running store promo", mall)
+        store = self.client.get("/promos/?kind=store").content.decode()
+        self.assertIn("Running store promo", store)
+        self.assertNotIn("Running mall promo", store)
+        self.assertEqual(self.client.get("/promos/?kind=<script>").status_code, 200)  # unknown kind = all
+
+    def test_store_promo_links_to_its_card(self):
+        self.assertContains(self.client.get("/promos/"), 'href="/stores/nova-shoes/"')
+
+    def test_empty_state(self):
+        Promotion.objects.all().delete()
+        self.assertContains(self.client.get("/promos/"), "Hozircha aksiya yo'q")
+
+    def test_home_block_shows_running_only(self):
+        html = self.client.get("/").content.decode()
+        self.assertIn("Aksiyalar", html)
+        self.assertIn('href="/promos/"', html)
+        self.assertIn("Running store promo", html)
+        self.assertNotIn("Expired promo", html)
+
+    def test_home_block_hidden_without_promotions(self):
+        Promotion.objects.all().delete()
+        self.assertNotContains(self.client.get("/"), 'class="promo-list"')
+
+    def test_home_block_shows_at_most_three(self):
+        for i in range(4):
+            make(f"Extra {i}")
+        self.assertEqual(self.client.get("/").content.decode().count('class="promo-mini"'), 3)
+
+    def test_store_card_shows_its_own_running_promotion(self):
+        other = make("Other store promo", Store.objects.get(slug="techpoint"))
+        html = self.client.get("/stores/nova-shoes/").content.decode()
+        self.assertIn("Running store promo", html)
+        self.assertNotIn("Expired promo", html)
+        self.assertNotIn(other.title_uz, html)
+        self.assertNotIn("Running mall promo", html)
+
+    def test_page_is_framed_by_telegram_only(self):
+        self.assertIn("frame-ancestors", self.client.get("/promos/")["Content-Security-Policy"])
+
+
+class DateFilterTests(SimpleTestCase):
+    def test_uzdate(self):
+        self.assertEqual(uzdate(datetime(2026, 12, 31, 23, 59, tzinfo=TZ)), "31-dek")
+        self.assertEqual(uzdate(datetime(2027, 1, 7, tzinfo=TZ)), "7-yan")
+
+    def test_full_month_for_the_gacha_suffix(self):
+        """"7-yangacha" is wrong Uzbek; with a suffix the month is written in full: "7-yanvargacha"."""
+        self.assertEqual(uzdate(datetime(2027, 1, 7, tzinfo=TZ), "full"), "7-yanvar")
+        self.assertEqual(uzdate(datetime(2026, 12, 31, tzinfo=TZ), "full"), "31-dekabr")
+
+    def test_home_line_uses_full_month(self):
+        from django.template.loader import render_to_string
+        p = Promotion(title_uz="X", starts_at=datetime(2027, 1, 1, tzinfo=TZ), ends_at=datetime(2027, 1, 7, tzinfo=TZ))
+        p.pk = 1
+        html = render_to_string("promos/_mini.html", {"p": p})
+        self.assertIn("7-yanvargacha", html)
+        self.assertNotIn("7-yangacha", html)
+
+    def test_uzdate_uses_tashkent_time(self):
+        """22:00 UTC on 31 Dec is already 1 Jan in Tashkent (UTC+5)."""
+        self.assertEqual(uzdate(datetime(2026, 12, 31, 22, 0, tzinfo=ZoneInfo("UTC"))), "1-yan")
+
+    def test_days_left(self):
+        now = datetime(2026, 12, 20, 10, 0, tzinfo=TZ)
+        self.assertEqual(days_left(datetime(2026, 12, 20, 23, 59, tzinfo=TZ), now), 0)
+        self.assertEqual(days_left(datetime(2026, 12, 23, 0, 1, tzinfo=TZ), now), 3)
