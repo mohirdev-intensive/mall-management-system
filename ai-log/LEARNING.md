@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — Muddati o'tgan aksiyani yashirish: cron emas, so'rovda filtr
+- **Faza / stage:** Faza 4, Stage 2-1 (`promos/models.py`)
+- **Qaror / vaziyat:** Aksiyada "faol" degan bayroq yo'q. Har bir so'rov `Promotion.objects.current()` orqali o'tadi: `starts_at <= hozir <= ends_at`, va do'kon yashirilgan bo'lsa uning aksiyasi ham chiqmaydi. `store` bo'sh bo'lsa — butun savdo markazi aksiyasi (alohida `is_mall_wide` maydoni yo'q).
+- **Nega:** Bayroq bilan ishlasak, kimdir yoki nimadir uni o'z vaqtida o'chirishi kerak (har kecha ishlaydigan "cron" vazifa). Render free da bunday doimiy ishchi yo'q, u kechiksa muddati o'tgan aksiya ko'rinib qoladi. Vaqt bo'yicha filtr esa har doim to'g'ri: aksiya 23:59:59 da o'zi yo'qoladi. Ikki maydon bitta haqiqatni saqlasa (`store` va `is_mall_wide`), ular bir kun bir-biriga zid bo'lib qoladi.
+- **Muqobil:** `is_active` bayroq + kunlik cron (Celery beat yoki Render Cron Job) — admin aksiyani muddatidan oldin to'xtatishi kerak bo'lsa, bayroq qo'shamiz (lekin baribir sana filtri bilan birga).
+- **Tekshiruv savoli:** Aksiya 31-dekabr 23:59:59 da tugaydi. 1-yanvar 00:00:01 da sayt uni ko'rsatmasligi uchun qaysi kod ishlaydi va nega hech qanday "o'chirish" vazifasi kerak emas?
+- **Holat:** needs review
+
 ## 2026-12-16 — Reliz tegi (git tag) va rollback
 - **Faza / stage:** Faza 4, Stage 1b-8 (0.1.0 relizi)
 - **Qaror / vaziyat:** Har bir relizga annotatsiyali teg qo'yiladi: `git tag -a v0.1.0 -m "..."` va `git push --tags`. Teg — bitta commitga qo'yilgan doimiy nom.

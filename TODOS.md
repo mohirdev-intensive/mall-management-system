@@ -1,13 +1,19 @@
 ## Now
-Phase 4: 0.1.0 released (2026-12-16) — search, catalog, store card, floor map, home with photos; Lighthouse mobile 93/100/100/100.
-Developer checked pinch-zoom on a real phone. Site opened in 3 s (bot and Chrome) — a warm value; cold rounds 2–3 (≥1 h idle) still needed.
-v0.1.0 tagged and live. Next: GitHub Release page for v0.1.0; Stage 2 (0.2.0) waits for the developer's approval of the task list.
+Phase 4, Stage 2 (0.2.0) started 2026-12-16 after the developer approved the task list. 0.1.0 is live and tagged.
+2-1 done locally: promos app, Promotion model, admin with status filter, 6 invented demo promotions loaded by seed_demo.
+Next: 2-2 promotions page, home block and card block (F7); developer: GitHub Release check, cold-start rounds after >=1 h idle.
 
 ## Open
+- [ ] Stage 2-2: /promos/ page, home "Aksiyalar" block, store card promotion (F7)
+- [ ] Stage 2-3: full bot menu (F8)
+- [ ] Stage 2-4: Mini App initData check on the server; test rejects a forged or outdated hash
+- [ ] Stage 2-5: languages uz Latin / uz Cyrillic / ru (F9)
+- [ ] Stage 2-6: SEO: sitemap.xml, robots.txt, per-page title and description (F10)
+- [ ] Stage 2-7/2-8: live check, Lighthouse, release 0.2.0
+- [ ] Check the v0.1.0 GitHub Release (repo is private, the developer was signed in with another account)
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
 - [ ] Stage 1a: developer uploads the bot avatar in BotFather
 - [ ] Cold start rounds 2-3 after ≥1 h idle (site + bot /start), then choose hosting (OPEN_QUESTIONS #24)
-- [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
 - [ ] Stage 3: F13a minimal tenant flow (bot promotion -> admin approval), last task, first to cut
 - [ ] Make the repo public before submission
 
@@ -17,6 +23,7 @@ v0.1.0 tagged and live. Next: GitHub Release page for v0.1.0; Stage 2 (0.2.0) wa
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2-1: promos app: Promotion model (store empty = mall-wide), current() date filter, admin with status filter, 6 demo promotions via seed_demo (0.2.0)
 - [x] Stage 1b-8: release 0.1.0 — VERSION, CHANGELOG, README with 4 screenshots, STAGES and PLAN.md updated (0.1.0)
 - [x] Stage 1b: developer checked pinch-zoom on a real phone (0.1.0)
 - [x] Stage 1b-7: checked inside Telegram by the developer (0.1.0)

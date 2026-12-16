@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Promotions: own app, store empty = mall-wide, visibility by date filter, demo created in code
+Why: ARCHITECTURE.md §3 puts Promotion in `promos/`. One nullable `store` field replaces the planned `is_mall_wide` flag, so the two can never disagree. Visibility is `starts_at <= now <= ends_at` in every query (PRD F7: "hidden automatically") — no cron job on Render free. Demo promotions are invented (developer, 2026-12-16: no client text yet) and are created by `seed_demo` from `promos/demo.py`, looking stores up by slug, only when the promotions table is empty — the live database already has stores, and a fixture would depend on store ids.
+Rejected: `is_mall_wide` boolean (duplicate of `store` being empty); a daily job that switches promotions off (needs a worker, can be late); a JSON fixture (ties promotions to database ids).
+Revisit when: the admin needs to hide a running promotion early (add `is_active`), or tenants submit promotions (F13a, 0.3.0).
+
 ## 2026-12-16 — Demo photos: free Unsplash photos, brand logos allowed (developer override)
 Why: The stakeholder asked for modern photos (voice message 2) and has given none (OPEN_QUESTIONS #3). Unsplash License allows free commercial use; each page was checked as "Free Photo", not Unsplash+ (static/img/CREDITS.md). WebP from the Unsplash CDN, 39–220 KB each. The AI proposed brand-free photos; the developer chose the visually best ones even with real logos (BOSS, Louis Vuitton, NARS, Mulberry, Nike) and a real restaurant as the night exterior (2026-12-16) — AGENTS.md precedence: developer's instruction wins, recorded here.
 Rejected: category icons only (not "premium"); brand-free alternatives H2/N2 (the developer preferred H1/H5); AI-generated images (unclear licence).
