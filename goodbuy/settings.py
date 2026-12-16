@@ -126,6 +126,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Stage 1a keeps Django's default (DENY) for the admin; pages that Telegram shows set their own header.
 X_FRAME_OPTIONS = "DENY"
 
+# Shared by both gunicorn workers (render.yaml): the rate limit counts once, not once per process.
+# The table is made by `createcachetable` in build.sh (and by the test runner).
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "django_cache"}}
+
 if not DEBUG:
     # Render ends HTTPS at its proxy and passes the original scheme in X-Forwarded-Proto
     # (assumed; checked after the first deploy: /health/ over https must not redirect-loop).

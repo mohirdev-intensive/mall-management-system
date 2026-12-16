@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.urls import path
 
-from bot.views import webhook
+from bot.views import webapp_auth, webhook
 from promos.views import promo_list
 from stores.views import catalog, floor_map, health, home, store_detail
 
@@ -13,5 +13,6 @@ urlpatterns = [
     path("promos/", promo_list, name="promos"),
     path("health/", health, name="health"),
     path("bot/webhook/", webhook, name="bot-webhook"),
+    path("tg/auth/", webapp_auth, name="webapp-auth"),
     path("admin/", admin.site.urls),
 ]

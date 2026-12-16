@@ -6,6 +6,7 @@
   <title>{% block title %}GoodBuy — Find It. Love It. Buy It.{% endblock %}</title>
   <meta name="description" content="{% block description %}GoodBuy savdo markazi: do'konlar, qavat xaritasi va aksiyalar.{% endblock %}">
   <meta name="theme-color" content="#1D3B63">
+  <meta name="csrf-token" content="{{ csrf_token }}">
   <link rel="icon" href="{% static 'img/icon.svg' %}" type="image/svg+xml">
   <link rel="preload" href="{% static 'fonts/Manrope-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/goodbuy.css' %}">
