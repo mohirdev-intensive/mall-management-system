@@ -107,3 +107,30 @@ class HomePhotoTests(TestCase):
         store = Store.objects.select_related("category").get(slug="nova-shoes")
         html = self.client.get(f"/stores/{store.slug}/").content.decode()
         self.assertIn(f"img/cat/{store.category.slug}.webp", html)
+
+
+class StorePhotoTests(TestCase):
+    """Two stores of one category must not show the same picture (developer, 2026-12-16)."""
+    fixtures = ["demo"]
+
+    def test_stores_of_one_category_have_different_covers(self):
+        by_category = {}
+        for s in Store.objects.select_related("category"):
+            by_category.setdefault(s.category.slug, []).append(s.cover)
+        for slug, covers in by_category.items():
+            self.assertEqual(len(covers), len(set(covers)), f"{slug}: {covers}")
+
+    def test_every_store_cover_file_exists(self):
+        for s in Store.objects.select_related("category"):
+            self.assertIsNotNone(s.cover, s.slug)
+            self.assertTrue(finders.find(s.cover), s.cover)
+
+    def test_card_uses_the_store_photo(self):
+        self.assertContains(self.client.get("/stores/sport-step/"), "img/store/sport-step")
+        self.assertContains(self.client.get("/stores/nova-shoes/"), "img/cat/oyoq-kiyim")
+
+    def test_own_photo_wins_over_category_photo(self):
+        s = Store.objects.get(slug="nova-shoes")
+        self.assertEqual(s.cover, "img/cat/oyoq-kiyim.webp")
+        s.photo = "img/store/sport-step.webp"
+        self.assertEqual(s.cover, "img/store/sport-step.webp")

@@ -98,3 +98,8 @@ class Store(models.Model):
 
     def is_open(self, now=None):
         return is_open(self.opens_at, self.closes_at, now)
+
+    @property
+    def cover(self):
+        """Static path of the store's picture: its own photo, else its category's photo, else None (icon)."""
+        return self.photo or self.category.photo

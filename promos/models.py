@@ -55,7 +55,7 @@ class Promotion(models.Model):
 
     @property
     def photo(self):
-        """Static path of the banner: own image, else the store's category photo, else None (icon)."""
+        """Static path of the banner: own image, else the store's picture, else None (icon)."""
         if self.image:
             return self.image
-        return self.store.category.photo if self.store_id else None
+        return self.store.cover if self.store_id else None

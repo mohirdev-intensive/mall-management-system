@@ -9,9 +9,9 @@
   <h1>{{ store.name }}</h1>
 </header>
 
-{# the store's own photos come with the admin in 0.3.0; until then the category's demo photo, else its icon #}
-{% if store.category.photo %}
-<div class="cover cover-photo"><img src="{% static store.category.photo %}" width="720" height="450" fetchpriority="high"
+{# own demo photo, else the category's photo, else the icon; uploads come with the admin in 0.3.0 #}
+{% if store.cover %}
+<div class="cover cover-photo"><img src="{% static store.cover %}" width="720" height="450" fetchpriority="high"
   alt="{{ store.category.name_uz }}"></div>
 {% else %}
 <div class="cover" role="img" aria-label="{{ store.category.name_uz }}">{% icon store.category.icon 64 %}</div>

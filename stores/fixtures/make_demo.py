@@ -58,6 +58,11 @@ STORES = [  # floor, zone, slug, name, category, sells, opens, closes, descripti
 ]
 
 
+# Own demo photo for the second store of a category (and for Gulzor, a flower shop in "gifts"), so two stores of
+# one category never show the same picture. The others use their category's photo. Credits: static/img/CREDITS.md
+STORE_PHOTOS = {"classic-men", "sport-step", "gadget-uy", "milliy-taom", "atir-dunyosi", "kichkintoy", "gulzor"}
+
+
 def build():
     out = [{"model": "stores.floor", "pk": n, "fields": {"number": n, "name": f"{n}-qavat", "svg": f"floors/floor-{n}.svg"}}
            for n in (1, 2)]
@@ -70,7 +75,7 @@ def build():
         out.append({"model": "stores.store", "pk": i, "fields": {
             "slug": slug, "name": name, "floor": floor, "category": cat_pk[cat], "description_uz": desc,
             "description_ru": "", "sells": sells, "zone_id": zone, "phone": f"+998 71 000 {floor:02d} {i:02d}",
-            "telegram": "GoodBuyMallBot", "opens_at": op + ":00", "closes_at": cl + ":00", "photo": "",
+            "telegram": "GoodBuyMallBot", "opens_at": op + ":00", "closes_at": cl + ":00", "photo": f"img/store/{slug}.webp" if slug in STORE_PHOTOS else "",
             "is_active": True, "updated_at": "2026-12-16T00:00:00Z"}})
     return out
 

@@ -213,7 +213,7 @@
    "telegram": "GoodBuyMallBot",
    "opens_at": "09:00:00",
    "closes_at": "22:00:00",
-   "photo": "",
+   "photo": "img/store/gulzor.webp",
    "is_active": true,
    "updated_at": "2026-12-16T00:00:00Z"
   }
@@ -297,7 +297,7 @@
    "telegram": "GoodBuyMallBot",
    "opens_at": "10:00:00",
    "closes_at": "22:00:00",
-   "photo": "",
+   "photo": "img/store/classic-men.webp",
    "is_active": true,
    "updated_at": "2026-12-16T00:00:00Z"
   }
@@ -318,7 +318,7 @@
    "telegram": "GoodBuyMallBot",
    "opens_at": "10:00:00",
    "closes_at": "22:00:00",
-   "photo": "",
+   "photo": "img/store/sport-step.webp",
    "is_active": true,
    "updated_at": "2026-12-16T00:00:00Z"
   }
@@ -339,7 +339,7 @@
    "telegram": "GoodBuyMallBot",
    "opens_at": "10:00:00",
    "closes_at": "22:00:00",
-   "photo": "",
+   "photo": "img/store/gadget-uy.webp",
    "is_active": true,
    "updated_at": "2026-12-16T00:00:00Z"
   }
@@ -360,7 +360,7 @@
    "telegram": "GoodBuyMallBot",
    "opens_at": "10:00:00",
    "closes_at": "23:00:00",
-   "photo": "",
+   "photo": "img/store/milliy-taom.webp",
    "is_active": true,
    "updated_at": "2026-12-16T00:00:00Z"
   }
@@ -381,7 +381,7 @@
    "telegram": "GoodBuyMallBot",
    "opens_at": "10:00:00",
    "closes_at": "22:00:00",
-   "photo": "",
+   "photo": "img/store/atir-dunyosi.webp",
    "is_active": true,
    "updated_at": "2026-12-16T00:00:00Z"
   }
@@ -402,7 +402,7 @@
    "telegram": "GoodBuyMallBot",
    "opens_at": "10:00:00",
    "closes_at": "21:00:00",
-   "photo": "",
+   "photo": "img/store/kichkintoy.webp",
    "is_active": true,
    "updated_at": "2026-12-16T00:00:00Z"
   }
