@@ -20,7 +20,7 @@
 - **Nega:** Bizning webhook har bir xabarga bitta javobni HTTP javobning o'zida qaytaradi (tez va oddiy). Callback tugma bosilganda Telegram `answerCallbackQuery` ni kutadi — bu ikkinchi so'rov bo'lardi. Reply keyboard va web_app tugmalar bunga muhtoj emas. Foydalanuvchi matni HTML ga qo'yilishidan oldin escape qilinadi (`<b>` yozsa, qalin bo'lib qolmasin).
 - **Muqobil:** callback tugmalar + `editMessageText` — bir xabar ichida "sahifalar" almashadi, chiroyliroq, lekin har bosishda 2 so'rov va holatni saqlash kerak. Ijarachi aksiya yuborganda (F13a) ko'p bosqichli dialog kerak bo'ladi — o'shanda qo'shamiz.
 - **Tekshiruv savoli:** Foydalanuvchi botga "🏷 Aksiyalar" tugmasini bosdi. Bot buni qanday biladi va nega bu tugma callback emas?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-16: dasturchi to'g'ri va to'liq javob berdi (reply tugma oddiy matn yuboradi, callback faqat inline tugmada, menyu doim ko'rinishi uchun reply keyboard). Qo'shimcha: matn emoji bilan keladi ("🏷 Aksiyalar"), bot uni `MENU` lug'atida aynan solishtiradi.
 
 ## 2026-12-16 — Muddati o'tgan aksiyani yashirish: cron emas, so'rovda filtr
 - **Faza / stage:** Faza 4, Stage 2-1 (`promos/models.py`)
