@@ -22,6 +22,7 @@ Next: run the full test suite, push (deploy adds the promos table and demo promo
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Fix: each store of a category has its own card picture (7 new photos, Store.cover, data migration), developer report 2026-12-16 (0.2.0)
 - [x] Stage 2-2: /promos/ page (mall / store filter, "N kun qoldi"), home block (3 soonest), store card block; Uzbek short dates; 360 px checked (0.2.0)
 - [x] Stage 2-1: promos app: Promotion model (store empty = mall-wide), current() date filter, admin with status filter, 6 demo promotions via seed_demo (0.2.0)
 - [x] Stage 1b-8: release 0.1.0 — VERSION, CHANGELOG, README with 4 screenshots, STAGES and PLAN.md updated (0.1.0)

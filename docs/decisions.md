@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Own demo photo for the second store of each category (Store.photo as a static path)
+Why: the developer saw that two stores of one category showed the same card picture. 7 more free Unsplash photos (static/img/store/) go into the existing `Store.photo` field; `Store.cover` = own photo, else category photo, else icon. The live database already had its stores, so a data migration (stores 0002) fills only empty photos; demo.json has the same paths for a fresh database.
+Rejected: 14 new photos (7 stores already match their category photo well, +7 × ~80 KB is enough); uploading through the admin now (file storage on Render free is wiped on every deploy — comes with 0.3.0 and a storage decision).
+Revisit when: the mall sends real store photos, or admin uploads arrive in 0.3.0.
+
 ## 2026-12-16 — Promotions: own app, store empty = mall-wide, visibility by date filter, demo created in code
 Why: ARCHITECTURE.md §3 puts Promotion in `promos/`. One nullable `store` field replaces the planned `is_mall_wide` flag, so the two can never disagree. Visibility is `starts_at <= now <= ends_at` in every query (PRD F7: "hidden automatically") — no cron job on Render free. Demo promotions are invented (developer, 2026-12-16: no client text yet) and are created by `seed_demo` from `promos/demo.py`, looking stores up by slug, only when the promotions table is empty — the live database already has stores, and a fixture would depend on store ids.
 Rejected: `is_mall_wide` boolean (duplicate of `store` being empty); a daily job that switches promotions off (needs a worker, can be late); a JSON fixture (ties promotions to database ids).
