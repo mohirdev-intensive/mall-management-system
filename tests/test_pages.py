@@ -2,9 +2,12 @@ from datetime import datetime, time
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
+
+from django.contrib.staticfiles import finders
 
 from stores.hours import is_open
+from stores.models import CATEGORY_PHOTOS, Category, Store
 
 TASHKENT = ZoneInfo("Asia/Tashkent")
 
@@ -25,7 +28,9 @@ class HealthTests(SimpleTestCase):
         self.assertEqual(self.client.post("/health/").status_code, 405)
 
 
-class HomeTests(SimpleTestCase):
+class HomeTests(TestCase):  # the home page reads categories from the database
+    fixtures = ["demo"]
+
     def test_home_shows_brand_and_hours(self):
         response = self.client.get("/")
         self.assertContains(response, "GoodBuy")
@@ -62,3 +67,43 @@ class OpeningHoursTests(SimpleTestCase):
         self.assertTrue(is_open(opens, closes, at(23, 30)))
         self.assertTrue(is_open(opens, closes, at(1, 59)))
         self.assertFalse(is_open(opens, closes, at(2, 0)))
+
+
+class HomePhotoTests(TestCase):
+    """Stage 1b-7: categories on the home page (TZ: 2–3 taps to a store) and demo photos."""
+    fixtures = ["demo"]
+
+    def test_every_category_links_to_its_filtered_catalog(self):
+        html = self.client.get("/").content.decode()
+        for slug in Category.objects.values_list("slug", flat=True):
+            self.assertIn(f'href="/stores/?category={slug}"', html)
+
+    def test_hero_photo_loads_first_and_other_photos_lazily(self):
+        """The hero is the first-screen image (LCP): never lazy; the photos below the fold are."""
+        html = self.client.get("/").content.decode()
+        hero = html[html.index('<section class="hero hero-photo"'):html.index("</section>")]
+        self.assertIn('fetchpriority="high"', hero)
+        self.assertNotIn('loading="lazy"', hero)
+        self.assertIn('rel="preload" as="image"', html)
+        self.assertIn('mall-night-720.webp" width="720" height="450" loading="lazy"', html)
+
+    def test_every_photo_file_exists(self):
+        """A category in CATEGORY_PHOTOS without a file would show a broken image."""
+        for slug in CATEGORY_PHOTOS:
+            self.assertIsNotNone(finders.find(f"img/cat/{slug}.webp"), slug)
+        for name in ("hero-inside-720", "hero-inside-1280", "mall-night-720"):
+            self.assertIsNotNone(finders.find(f"img/photos/{name}.webp"), name)
+
+    def test_new_category_without_photo_falls_back_to_icon(self):
+        Category.objects.create(slug="yangi", name_uz="Yangi bo'lim", icon=Category.objects.first().icon, order=99)
+        self.assertIsNone(Category.objects.get(slug="yangi").photo)
+        html = self.client.get("/").content.decode()
+        tile = html[html.index('href="/stores/?category=yangi"'):]
+        tile = tile[:tile.index("</a>")]
+        self.assertIn('class="cat-ic"', tile)
+        self.assertNotIn("<img", tile)
+
+    def test_store_card_uses_category_photo(self):
+        store = Store.objects.select_related("category").get(slug="nova-shoes")
+        html = self.client.get(f"/stores/{store.slug}/").content.decode()
+        self.assertIn(f"img/cat/{store.category.slug}.webp", html)

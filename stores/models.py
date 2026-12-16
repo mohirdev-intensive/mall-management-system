@@ -48,6 +48,19 @@ class Category(models.Model):
     def synonym_list(self):
         return [s.strip() for s in self.synonyms.split(",") if s.strip()]
 
+    @property
+    def photo(self):
+        """Static path of the category's demo photo, or None (then templates show the icon).
+
+        Only slugs listed in CATEGORY_PHOTOS have a file, so a category added in the admin
+        never points at a missing image. Admin uploads come in 0.3.0 (STAGES.md).
+        """
+        return f"img/cat/{self.slug}.webp" if self.slug in CATEGORY_PHOTOS else None
+
+
+# demo photos in static/img/cat/ (credits: static/img/CREDITS.md)
+CATEGORY_PHOTOS = {"kiyim", "oyoq-kiyim", "texnika", "kafe", "sovga", "gozallik", "bolalar", "sumka"}
+
 
 class StoreQuerySet(models.QuerySet):
     def active(self):

@@ -58,6 +58,37 @@ a { color: var(--accent); }
 .hero .cap b { display: block; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .hero .cap span { font-size: 13px; opacity: .9; }
 
+/* photo hero (home): the image fills the box; the old gradient stays behind it while it loads */
+.hero-photo { aspect-ratio: 16 / 9; max-height: 315px; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* home: category tiles (photo + name) */
+.cat-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cat-grid a { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+  color: #fff; text-decoration: none; background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
+.cat-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.cat-grid a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(5, 10, 20, .75)); }
+.cat-grid a:hover img { transform: scale(1.04); }
+.cat-grid a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cat-name { position: absolute; z-index: 1; left: 10px; right: 10px; bottom: 8px; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.cat-ic { position: absolute; inset: 0; display: grid; place-items: center; color: #F6D27E; }
+@media (prefers-reduced-motion: reduce) { .cat-grid img { transition: none; } }
+
+/* home: floor map card (the animated banner art, now a link to /map/) */
+.map-card { position: relative; display: block; margin-top: 18px; aspect-ratio: 36 / 19; max-height: 240px; border-radius: 16px;
+  overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
+.map-card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(5, 10, 20, .7)); }
+.map-cap { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px; text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
+.map-cap b { display: block; font-size: 18px; font-weight: 800; }
+.map-cap span { font-size: 13px; opacity: .9; }
+.map-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* home: mall info with the building photo on top */
+.info-photo { overflow: hidden; }
+.info-photo img { display: block; width: calc(100% + 28px); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+  margin: -4px -14px 4px; }
+
 /* brand */
 .logo { display: block; width: 240px; max-width: 80%; height: auto; margin: 4px 0 2px; }
 
@@ -128,6 +159,8 @@ a { color: var(--accent); }
 .cover { height: 150px; display: grid; place-items: center; color: #F6D27E;
   background: radial-gradient(circle at 70% 30%, rgba(246, 210, 126, .25), transparent 55%), linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
 .cover .ic { width: 72px; height: 72px; }
+.cover-photo { height: auto; aspect-ratio: 16 / 9; max-height: 260px; overflow: hidden; }
+.cover-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .kicker { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
 .title { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 8px; }
 .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin: 6px 0 14px; }

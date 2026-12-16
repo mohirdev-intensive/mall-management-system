@@ -25,7 +25,10 @@ def health(request):
 @require_GET
 @telegram_frame
 def home(request):
-    return render(request, "stores/home.html", {"mall": MALL, "open_now": is_open(MALL["opens_at"], MALL["closes_at"])})
+    return render(request, "stores/home.html", {
+        "mall": MALL, "open_now": is_open(MALL["opens_at"], MALL["closes_at"]),
+        "categories": Category.objects.all(),
+    })
 
 
 @require_GET

@@ -9,8 +9,13 @@
   <h1>{{ store.name }}</h1>
 </header>
 
-{# no photos yet (OPEN_QUESTIONS #3): the cover is the category icon on the brand gradient #}
+{# the store's own photos come with the admin in 0.3.0; until then the category's demo photo, else its icon #}
+{% if store.category.photo %}
+<div class="cover cover-photo"><img src="{% static store.category.photo %}" width="720" height="450" fetchpriority="high"
+  alt="{{ store.category.name_uz }}"></div>
+{% else %}
 <div class="cover" role="img" aria-label="{{ store.category.name_uz }}">{% icon store.category.icon 64 %}</div>
+{% endif %}
 
 <div class="pad">
   <p class="kicker">{{ store.category.name_uz }} · {{ store.floor.name }}</p>

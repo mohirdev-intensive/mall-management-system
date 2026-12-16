@@ -1,7 +1,18 @@
 {% extends "base.html" %}
+{% load static stores_tags %}
+{% block head %}
+  {# the hero photo is the largest thing on the first screen (LCP): start loading it with the HTML #}
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="{% static 'img/photos/hero-inside-720.webp' %} 720w, {% static 'img/photos/hero-inside-1280.webp' %} 1280w"
+        imagesizes="(max-width: 560px) 100vw, 560px">
+{% endblock %}
 {% block content %}
-<section class="hero" aria-label="GoodBuy savdo markazi">
-  {% include "partials/hero_banner.html" %}
+<section class="hero hero-photo" aria-label="GoodBuy savdo markazi">
+  {# not lazy: it is on the first screen #}
+  <img src="{% static 'img/photos/hero-inside-720.webp' %}"
+       srcset="{% static 'img/photos/hero-inside-720.webp' %} 720w, {% static 'img/photos/hero-inside-1280.webp' %} 1280w"
+       sizes="(max-width: 560px) 100vw, 560px" width="720" height="405" fetchpriority="high"
+       alt="Savdo markazi ichi: eskalatorlar va do'konlar">
   <div class="cap">
     <b>Bir joyda — hammasi</b>
     <span>{{ mall.floors }} qavat · {{ mall.stores }} do'kon · har kuni {{ mall.opens_at|time:"H:i" }}–{{ mall.closes_at|time:"H:i" }}</span>
@@ -15,18 +26,34 @@
     <label class="sr" for="q">Do'kon yoki mahsulot</label>
     <input id="q" class="search" type="search" name="q" maxlength="60" placeholder="Masalan: obuv, telefon, kofe" enterkeyhint="search">
   </form>
+
+  <h2 class="h2">Kategoriyalar</h2>
+  <ul class="cat-grid">
+    {% for c in categories %}
+    <li><a href="{% url 'catalog' %}?category={{ c.slug }}">
+      {% if c.photo %}<img src="{% static c.photo %}" width="720" height="450" loading="lazy" decoding="async" alt="">
+      {% else %}<span class="cat-ic">{% icon c.icon 28 %}</span>{% endif %}
+      <span class="cat-name">{{ c.name_uz }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
   <p class="all"><a href="{% url 'catalog' %}">Barcha do'konlar →</a></p>
 
-  <p class="all"><a href="{% url 'map' %}">Qavat xaritasi →</a></p>
+  <a class="map-card" href="{% url 'map' %}">
+    {% include "partials/hero_banner.html" %}
+    <span class="map-cap"><b>Qavat xaritasi</b><span>Do'konni qizil belgida ko'ring →</span></span>
+  </a>
 
   <h2 class="h2">Savdo markazi</h2>
-  <div class="info">
+  <div class="info info-photo">
+    <img src="{% static 'img/photos/mall-night-720.webp' %}" width="720" height="450" loading="lazy" decoding="async"
+         alt="Savdo markazi binosi kechasi">
     <div><span>Holat</span>{% if open_now %}<b class="open">● Hozir ochiq</b>{% else %}<b class="closed">● Hozir yopiq</b>{% endif %}</div>
     <div><span>Ish vaqti</span><b>{{ mall.opens_at|time:"H:i" }}–{{ mall.closes_at|time:"H:i" }}</b></div>
     <div><span>Manzil</span><b>{{ mall.address }}</b></div>
     <div><span>Aloqa</span><a href="tel:{{ mall.phone|cut:' ' }}"><b>{{ mall.phone }}</b></a></div>
   </div>
 
-  <p class="demo">Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan · v{{ APP_VERSION }}</p>
+  <p class="demo">Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — Unsplash · v{{ APP_VERSION }}</p>
 </div>
 {% endblock %}
