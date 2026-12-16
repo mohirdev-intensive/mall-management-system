@@ -1,7 +1,7 @@
 ## Now
 Phase 4: 0.1.0 released (2026-12-16) — search, catalog, store card, floor map, home with photos; Lighthouse mobile 93/100/100/100.
 Developer checked pinch-zoom on a real phone. Site opened in 3 s (bot and Chrome) — a warm value; cold rounds 2–3 (≥1 h idle) still needed.
-Next: tag v0.1.0, then Stage 2 (0.2.0): promotions, full bot menu, languages, SEO.
+v0.1.0 tagged and live. Next: GitHub Release page for v0.1.0; Stage 2 (0.2.0) waits for the developer's approval of the task list.
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
