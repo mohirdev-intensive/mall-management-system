@@ -11,6 +11,16 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-16 — Demo photos: free Unsplash photos, brand logos allowed (developer override)
+Why: The stakeholder asked for modern photos (voice message 2) and has given none (OPEN_QUESTIONS #3). Unsplash License allows free commercial use; each page was checked as "Free Photo", not Unsplash+ (static/img/CREDITS.md). WebP from the Unsplash CDN, 39–220 KB each. The AI proposed brand-free photos; the developer chose the visually best ones even with real logos (BOSS, Louis Vuitton, NARS, Mulberry, Nike) and a real restaurant as the night exterior (2026-12-16) — AGENTS.md precedence: developer's instruction wins, recorded here.
+Rejected: category icons only (not "premium"); brand-free alternatives H2/N2 (the developer preferred H1/H5); AI-generated images (unclear licence).
+Revisit when: the mall sends its own photos (replace all), or the demo is shown publicly as if it were a real mall — then real brands could read as endorsement; swap to brand-free photos.
+
+## 2026-12-16 — Minimal tenant flow (F13a) in 0.3.0: tenant sends a promotion through the bot, admin approves
+Why: The stakeholder asked for tenant self-service in their own words (voice message 2, TZ §4–5); PRD 0.3 moved all of F13 out of the MVP. The developer chose to bring back the smallest slice (2026-12-16): admin links a tenant's Telegram id to one store; the tenant sends a promotion in the bot; it is saved as "pending" and goes public only after admin approval in Django admin (TZ §4: "publication after admin approval"). It reuses the Promotion model (0.2.0) and Django admin (0.3.0), so the estimate is ~0.5–1 day. Supersedes the F13 line in PRD §7 only for this slice.
+Rejected: full tenant cabinet with its own login, products and prices (~3 days, risky permission code); dropping the idea completely (the stakeholder's own request would have no answer in the demo).
+Revisit when: 0.3.0 runs late — F13a is the last task of Stage 3 and the first to cut; or a real tenant list arrives (then a proper tenant role).
+
 ## 2026-12-16 — Floor plan = SVG file with zone ids; store names drawn from the database
 Why: The mall gives no plan yet (OPEN_QUESTIONS), so the demo plans are generated (stores/fixtures/make_floors.py). The contract is `<rect class="zone" id="f1-a1">` = Store.zone_id; a test checks every store's zone exists. Names, icons and links are laid over the plan by the view, so renaming or moving a store is an admin edit, not a new SVG. svg-pan-zoom 3.6.2 (RESEARCH §2, BSD-2-Clause, sha512 matched the npm registry 2026-12-16) self-hosted; it has no pinch, so map.js adds one with Pointer Events. Every zone is an `<a>`, so the map works without JavaScript.
 Rejected: a raster image with an image map (blurry when zoomed, no red highlight); Leaflet (built for geographic maps, ~40 KB more); names inside the SVG (every rename would need a new file).

@@ -14,6 +14,22 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — Bosh sahifada kategoriyalar: kim uchun va nega
+- **Faza / stage:** Faza 4, Stage 1b-7 (tekshiruv savoli)
+- **Qaror / vaziyat:** Bosh sahifaga kategoriyalar bloki qo'shiladi. TZ: "asosiy ma'lumot 2–3 bosishda".
+- **Nega:** Kategoriya — yozish o'rniga bosish. Do'kon nomini bilmaydigan odam uchun qidiruvga nima yozishni o'ylash shart emas. Yo'l: kategoriya → do'kon → kartochka → "Xaritada ko'rish" (2–3 bosish). Ikkala xaridorga foydali: A (uyda, rejalashtiradi) nima borligini ko'radi; B (markaz ichida, shoshib) telefonda yozmasdan bitta bosish bilan topadi.
+- **Muqobil:** faqat qidiruv qutisi — nomni biladiganlar uchun tez, lekin "nima yozay?" muammosini hal qilmaydi.
+- **Tekshiruv savoli:** Nega kategoriyalar markaz ichidagi B xaridor uchun ham muhim? (Javob: 2026-12-16 — 2–3 bosish yo'li to'g'ri tushuntirildi, A uchun foydasi aytildi; B unutildi va MVP da "buyurtma berish" yo'q — A faqat tashrifni rejalashtiradi.)
+- **Holat:** understood (qisman: B xaridorni ham hisobga olish kerak)
+
+## 2026-12-16 — Rasm: stok foto, WebP va lazy loading
+- **Faza / stage:** Faza 4, Stage 1b-7 (taklif)
+- **Qaror / vaziyat:** Buyurtmachi "zamonaviy rasmlar"ni so'ragan, haqiqiy foto esa yo'q (OPEN_QUESTIONS #3). Bajarildi (1b-7): Unsplash rasmlari CDN dan to'g'ridan-to'g'ri WebP (`fm=webp&q=72&w=…`) — Pillow kerak bo'lmadi. Hero: `srcset` (720/1280), `fetchpriority="high"` va `<link rel="preload">`; pastdagi rasmlar `loading="lazy"`; hamma `<img>` da `width`/`height` — rasm yuklanguncha joy band bo'ladi, sahifa "sakramaydi" (CLS).
+- **Nega:** Rasm "premium" taassurot beradi, lekin og'ir rasm Lighthouse ni tushiradi. WebP JPEG dan ~25–35% yengil; lazy loading ko'rinmayotgan rasmni keyin yuklaydi; birinchi ekrandagi asosiy rasm esa lazy bo'lmasligi kerak (LCP).
+- **Muqobil:** ikonkalar (eng tez, lekin "premium" emas); AI bilan yaratilgan rasm (litsenziya noaniq, haqiqiy markazga o'xshamaydi).
+- **Tekshiruv savoli:** Nega bosh sahifaning eng tepasidagi katta rasmga `loading="lazy"` qo'ymaslik kerak?
+- **Holat:** needs review
+
 ## 2026-12-16 — Lokalizatsiya: sonlar kod uchun emas, odam uchun formatlanadi
 - **Faza / stage:** Faza 4, Stage 1b-6 (`/map/`)
 - **Qaror / vaziyat:** Sayt tili `uz`. Django shablonda kasr sonni o'zbekcha yozadi: `20,0`. Odam uchun to'g'ri, lekin SVG `x="20,0"` ni tushunmaydi — brauzer barcha nomlarni tashlab yubordi. Testlar o'tdi, xatoni faqat brauzer konsoli ko'rsatdi. Tuzatish: koordinatalar Python'da `f"{v:g}"` bilan (doim nuqta) tayyorlanadi; regressiya testi qo'shildi.
