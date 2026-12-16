@@ -3,11 +3,13 @@
 > Faza 1: **nima** va **nega**. Texnik stack Faza 3 da tanlanadi.
 > Buyurtmachi hal qiladigan savollar → `OPEN_QUESTIONS.md`. Taxminlar **ASSUMPTION** deb belgilangan.
 
-- **Versiya:** 0.3 · **Sana:** 2026-12-15 · **Holat:** approved (dasturchi, 2026-12-15)
+- **Versiya:** 0.4 · **Sana:** 2026-12-16 · **Holat:** approved (dasturchi, 2026-12-15; F9 aniqlandi 2026-12-16)
 - **Muddat:** 2026-12-15 — 2026-12-26 (12 kun, kuniga 7–8 soat)
 - **Manbalar:** `projects/mall-portal/inputs/` (3 ta ovozli xabar, TZ), `docs/brainstorm/01`–`03`
 - **O'zgarish (0.1 → 0.2):** TZ dagi barcha MVP talablari doiraga kirdi (TZ §9 dan tashqari), 3 ta versiya, 12 kun,
   bir jumlalik g'oya, xaridorning ikki holati, qabul mezonlari, sahifalar sxemasi.
+- **O'zgarish (0.3 → 0.4):** F9 TZ matniga moslandi: interfeys **2 tilda** (o'zbek lotin, rus), kirill — faqat
+  qidiruvda (TZ §6: "ўзбек (лотин ва кирилл вариантлари учун қидирув), рус"; §8 va II.10: "икки тил"). Kirill interfeysi — OPEN_QUESTIONS #28.
 - **O'zgarish (0.2 → 0.3):** 12 kunga sig'ishi uchun 4 ta qisqartirish (brainstorm/03): ijarachi kabineti va moderatsiya,
   4 ta rol va 2FA, CSV/Excel import keyinga; analitika soddalashtirildi. Vaqt yetmasa — yana 2 ta zaxira qisqartirish (§9).
 
@@ -65,7 +67,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 | F6 | **Bot (start):** `/start` → GoodBuy ni Mini App sifatida ochish | 1 | decisions.md |
 | F7 | **Aksiyalar:** do'kon va savdo markazi aksiyalari; shart, muddat, banner; muddati o'tgani avtomatik yashiriladi | 2 | Xabar 2, TZ §3 |
 | F8 | **Bot (to'liq menyu):** Do'kon topish, Qavatlar xaritasi, Aksiyalar, Biz haqimizda, Manzil/ish vaqti, Bog'lanish, Til; natijada kartochka + "Xaritada ko'rish". **Zaxira:** har tugma Mini App ning kerakli sahifasini ochadi | 2 | TZ §4 |
-| F9 | **Tillar:** o'zbek (lotin, kirill) va rus; tilni almashtirish; qidiruv lotin va kirillni tushunadi. **Zaxira:** rus interfeysi keyinga, qidiruv baribir ruscha so'zlarni tushunadi | 2 | TZ §6 |
+| F9 | **Tillar:** interfeys o'zbek (lotin) va rus tilida, sayt va botda; tilni almashtirish; qidiruv o'zbek lotin va kirillni hamda ruscha so'zlarni tushunadi. Kirill interfeysi TZ da so'ralmagan (**ASSUMPTION**, OPEN_QUESTIONS #28) | 2 | TZ §6, §8, II.5 |
 | F10 | **SEO:** sitemap, metateglar, structured data, rasmlarni siqish, lazy loading | 2 | TZ §6 |
 | F11 | **Admin panel:** do'konlar, qavatlar (xarita zonasi ↔ do'kon), aksiyalar, kontent | 3 | TZ §3 |
 | F12 | **Admin kirishi:** bitta admin roli, parol bilan | 3 | TZ §5 (soddalashtirilgan) |
@@ -84,7 +86,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 - **F6:** botda `/start` → tugma → GoodBuy Telegram ichida ochiladi.
 - **F7:** tugash sanasi o'tgan aksiya saytda ham, botda ham ko'rinmaydi.
 - **F8:** har bir menyu bandi javob beradi; do'kon natijasida "Xaritada ko'rish" ishlaydi.
-- **F9:** "кийим" va "kiyim" bir xil natija beradi; tilni almashtirganda sahifa shu tilda qoladi.
+- **F9:** "кийим" va "kiyim" bir xil natija beradi; tilni almashtirganda sahifa shu tilda qoladi; botda tanlangan til eslab qolinadi.
 - **F10:** `sitemap.xml` ochiladi; har bir do'kon sahifasining o'z sarlavhasi va tavsifi bor.
 - **F11:** admin yangi do'kon qo'shib, xaritadagi zonaga bog'laydi → do'kon darhol saytda va botda ko'rinadi.
 - **F12:** parolsiz yoki noto'g'ri parol bilan admin sahifalariga kirib bo'lmaydi.

@@ -56,7 +56,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 **Vazifalar:**
 - [x] Promotion modeli, aksiyalar sahifasi, bosh sahifa bloki, muddati o'tgani ko'rinmaydi (F7) — 2-1 (model, admin, demo) va 2-2 (sahifa, bosh sahifa bloki, kartochka) bajarildi
 - [x] Bot menyusi: Do'kon topish, Qavatlar xaritasi, Aksiyalar, Biz haqimizda, Manzil/ish vaqti, Bog'lanish, Til (F8) — **zaxira:** tugmalar Mini App sahifalarini ochadi
-- [ ] Tillar: o'zbek lotin (asosiy), kirill (transliteratsiya), rus (F9) — **zaxira:** rus interfeysi keyinga
+- [x] Tillar: o'zbek lotin (asosiy, prefikssiz) va rus (`/ru/`), sayt va bot; kirill faqat qidiruvda (TZ §6, PRD 0.4 F9)
 - [ ] SEO: `sitemap.xml`, meta, structured data (F10)
 - [x] Mini App `initData` serverda tekshirish (F16 qismi)
 **Testlar:** muddati o'tgan aksiya chiqmaydi (sayt va bot); `initData` soxta/eski hash bilan rad etiladi; til almashtirish saqlanadi.

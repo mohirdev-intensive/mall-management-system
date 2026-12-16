@@ -84,8 +84,11 @@ erDiagram
     datetime created_at
   }
 ```
-- **Kirill:** o'zbek kirill matni saqlanmaydi — lotin matndan transliteratsiya bilan avtomatik olinadi
-  (`UzTransliterator`, RESEARCH.md §2.2). Rus matni alohida maydonda. Bu ma'lumot kiritishni 3 emas, 2 nusxaga qisqartiradi.
+- **Tillar (F9, 2026-12-16):** interfeys o'zbek lotin (`/stores/`) va rus (`/ru/stores/`); til URL da (`i18n_patterns`,
+  `LocaleMiddleware`), cookie da emas. Interfeys matnlari — gettext (`locale/ru/LC_MESSAGES/django.po`, `scripts/i18n.py`);
+  ma'lumot — `*_uz` / `*_ru` maydonlar, rus bo'sh bo'lsa o'zbekchasi (`goodbuy/i18n.py: pick`). Kirill saqlanmaydi va
+  ko'rsatilmaydi: qidiruv uni lotinga o'giradi (`stores/search.py: normalize`). Bot: chat tili `BotChat` da, yo'q bo'lsa
+  Telegram `language_code`.
 - **Aksiya faolligi:** `starts_at <= hozir <= ends_at` — so'rovda filtr, alohida "o'chirish" ishi kerak emas (PRD F7).
 - **"Hozir ochiq":** `opens_at`/`closes_at` va Toshkent vaqti (`Asia/Tashkent`) bilan hisoblanadi.
 - **Audit (F14):** Django admin har bir o'zgarishni `LogEntry` ga yozadi (kim, qachon, nima) — alohida model yozilmaydi;

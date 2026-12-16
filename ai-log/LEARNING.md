@@ -14,6 +14,15 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-16 — Ko'p tilli sayt: gettext, til URL'da, ma'lumot uchun ikki ustun
+- **Faza / stage:** Faza 4, Stage 2-5 (`goodbuy/urls.py`, `locale/ru/`, `scripts/i18n.py`, `bot/models.py`)
+- **Qaror / vaziyat:** Interfeys matnlari shablonda `{% translate "Kategoriyalar" %}`, Python'da `_("...")` bilan o'raladi. Asl matn o'zbekcha; ruscha tarjima `django.po` faylida, Django esa ishlaganda uning kompilyatsiya qilingan `django.mo` nusxasini o'qiydi. Til URL'da: `/stores/` o'zbekcha, `/ru/stores/` ruscha. Do'kon tavsifi kabi ma'lumot bazada ikki ustunda (`description_uz`, `description_ru`), `store.description` faol tilni qaytaradi, rus ustuni bo'sh bo'lsa o'zbekchasini.
+- **Nega:** Matnni koddan ajratsak, tarjimon kodga tegmaydi, yangi til esa yangi fayl bo'ladi. Til URL'da bo'lsa: (1) Telegram Web iframe'ida cookie bloklanadi, URL esa ishlaydi (#27 dan saboq); (2) ulashilgan havola o'z tilida ochiladi; (3) Google har tilni alohida sahifa sifatida ko'radi (2-6 SEO). Ruscha ko'plik shakllari uchtadan iborat (1 магазин, 3 магазина, 5 магазинов), shuning uchun `ngettext` va `blocktranslate count` ishlatiladi; o'zbekchada esa shakl bitta.
+- **Muqobil:** cookie'da til (iframe'da ishlamaydi); kirill interfeysi transliteratsiya bilan (TZ so'ramagan, OPEN_QUESTIONS #28); `django-modeltranslation` (4 ta modelga ortiqcha kutubxona).
+- **TZ bilan solishtirish saboqi:** PRD "3 til" degan edi, TZ esa "ikki til, kirill — qidiruvda" deydi. Har bosqichdan oldin buyurtmachining aynan so'zlarini qayta o'qish kerak.
+- **Tekshiruv savoli:** Rus tilida "Hozircha aksiya yo'q" degan yangi yozuvni shablonga qo'shdingiz, lekin `.po` ga tarjima yozmadingiz. Rus foydalanuvchisi nimani ko'radi va CI nima qiladi?
+- **Holat:** needs review
+
 ## 2026-12-16 — CI: testlar o'tmasa deploy chiqmasin (GitHub Actions + Render checksPass)
 - **Faza / stage:** Faza 4, Stage 2 (`.github/workflows/ci.yml`, `render.yaml`)
 - **Qaror / vaziyat:** Avval Render har push'da darhol deploy qilardi, testlar esa faqat bizning kompyuterda, "esdan chiqmasa" ishlardi. Endi har push'da GitHub Actions toza Linux mashinada PostgreSQL 17 ni ko'taradi, `requirements.txt` ni o'rnatadi, `makemigrations --check` (model o'zgarib, migratsiya unutilmaganmi) va 156 ta testni ishga tushiradi. Render `autoDeployTrigger: checksPass` bilan faqat check yashil bo'lsa deploy qiladi.
