@@ -1,13 +1,12 @@
 ## Now
 Phase 4, Stage 1b (0.1.0) started: catalog, search, store card, floor map. 0.0.1 released and tagged (v0.0.1 pushed).
 1b-1…6 live on Render (redeploy after a Render internal error, 2026-12-16).
-1b-7 live (2026-12-16): LCP = server wait + ~60 ms, CLS 0; server wait is 1.3–13 s (free tier). Lighthouse mobile: 93/100/100/100. Next: Telegram check, then 1b-8 release; developer tests pinch on a real phone; developer runs cold-start rounds 2-3 (docs/DEPLOY.md).
+1b-7 live (2026-12-16): LCP = server wait + ~60 ms, CLS 0; server wait is 1.3–13 s (free tier). Lighthouse mobile 93/100/100/100, Telegram check passed. Next: Stage 1b-8 release 0.1.0 (VERSION, CHANGELOG, README screenshots, PLAN.md, tag); developer tests pinch on a real phone; developer runs cold-start rounds 2-3 (docs/DEPLOY.md).
 
 ## Open
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
 - [ ] Stage 1a: developer uploads the bot avatar in BotFather
 - [ ] Cold start rounds 2-3 (site + bot /start, ≥1 h idle), then choose hosting (OPEN_QUESTIONS #24)
-- [ ] Stage 1b-7: check the home page and store card inside Telegram
 - [ ] Stage 1b-8: release 0.1.0 (VERSION, CHANGELOG, README screenshots, tag)
 - [ ] Build: test that initData validation rejects a forged or outdated hash (RESEARCH.md §2.3)
 - [ ] Stage 3: F13a minimal tenant flow (bot promotion -> admin approval), last task, first to cut
@@ -19,6 +18,7 @@ Phase 4, Stage 1b (0.1.0) started: catalog, search, store card, floor map. 0.0.1
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 1b-7: checked inside Telegram by the developer (0.1.0)
 - [x] Stage 1b-7: Lighthouse mobile on the live site — Performance 93, Accessibility 100, Best Practices 100, SEO 100 (target ≥80) (0.1.0)
 - [x] Stage 1b-7: home page with hero photo, 8 category tiles, map card, mall info with building photo; category photo on the store card; 360 px checked; 91 tests (0.1.0)
 - [x] Stage 1b-6: floor map /map/ (2 SVG floors, red zone, zoom + pinch, zone -> card, card button), 86 tests (0.1.0)

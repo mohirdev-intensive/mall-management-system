@@ -28,7 +28,7 @@
 - **Nega:** Rasm "premium" taassurot beradi, lekin og'ir rasm Lighthouse ni tushiradi. WebP JPEG dan ~25–35% yengil; lazy loading ko'rinmayotgan rasmni keyin yuklaydi; birinchi ekrandagi asosiy rasm esa lazy bo'lmasligi kerak (LCP).
 - **Muqobil:** ikonkalar (eng tez, lekin "premium" emas); AI bilan yaratilgan rasm (litsenziya noaniq, haqiqiy markazga o'xshamaydi).
 - **Tekshiruv savoli:** Nega bosh sahifaning eng tepasidagi katta rasmga `loading="lazy"` qo'ymaslik kerak?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-16: dasturchi to'g'ri javob berdi (hero birinchi ko'rinadi, lazy bo'lsa kech chiqadi va LCP/Lighthouse tushadi; pastdagilar lazy bo'lib trafik tejaydi). Qo'shimcha: brauzer lazy rasmni sahifa joylashuvi hisoblangandan keyingina so'raydi, preload esa uni HTML bilan birga so'ratadi.
 
 ## 2026-12-16 — Lokalizatsiya: sonlar kod uchun emas, odam uchun formatlanadi
 - **Faza / stage:** Faza 4, Stage 1b-6 (`/map/`)
