@@ -9,6 +9,8 @@
   <h1>{{ store.name }}</h1>
 </header>
 
+{# laptop: photo on the left, the card on the right (CSS .store-cols) #}
+<div class="store-cols">
 {# own demo photo, else the category's photo, else the icon; uploads come with the admin in 0.3.0 #}
 {% if store.cover %}
 <div class="cover cover-photo"><img src="{% static store.cover %}" width="720" height="450" fetchpriority="high"
@@ -46,5 +48,6 @@
     {% if store.phone %}<div><span>{% translate "Telefon" %}</span><b>{{ store.phone }}</b></div>{% endif %}
     {% if store.sells_text %}<div><span>{% translate "Nima sotadi" %}</span><b>{{ store.sells_text }}</b></div>{% endif %}
   </div>
+</div>
 </div>
 {% endblock %}

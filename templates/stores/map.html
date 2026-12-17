@@ -19,6 +19,8 @@
   {% endfor %}
 </nav>
 
+{# laptop: the map on the left, the store and the route on the right (CSS .map-cols) #}
+<div class="map-cols">
 <div class="map-wrap" id="map" {% if target %}data-target="{{ target.zone_id }}"{% endif %}>
   {{ svg_open|safe }}
   {{ svg_body|safe }}
@@ -52,5 +54,6 @@
   {% else %}
   <p class="hint">{% translate "Do'konni bosing — kartochkasi ochiladi. Ikki barmoq bilan kattalashtiring." %}</p>
   {% endif %}
+</div>
 </div>
 {% endblock %}
