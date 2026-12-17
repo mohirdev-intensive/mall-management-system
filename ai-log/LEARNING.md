@@ -278,3 +278,11 @@
 - **Muqobil:** har sahifa uchun alohida desktop shablon (ikki nusxa — bittasi albatta eskiradi); rangni har joyda qo'lda almashtirish.
 - **Tekshiruv savoli:** Nega City Mall'ning mis rangini aynan olmay, to'qroq qildik?
 - **Holat:** understood — 2026-12-17 20:02: "ularning rangi fonda yaxshi o'qilmaydi" — to'g'ri, mohiyati shu. Keyingi safar o'lchovini ham ayting: matn fon bilan kamida 4.5:1 kontrastda bo'lishi kerak (WCAG).
+
+## 2026-12-17 — Jonli tekshiruv: HEAD so'rovi, Lighthouse va ARIA
+- **Faza / stage:** Faza 4, Stage 2-7 (`stores/views.py`, `promos/views.py`, `goodbuy/seo.py`, `static/css/goodbuy.css`, `stores/fixtures/make_floors.py`)
+- **Qaror / vaziyat:** Jonli saytda `curl -I` (HEAD so'rovi) hamma sahifada 405 qaytardi, `/health/` da ham. `require_GET` → `require_safe` (GET + HEAD). Lighthouse (PageSpeed Insights orqali) ikki kamchilik topdi: telefondagi UZ/RU tugmasi och sarlavha ustida kontrasti yetarli emas (fon shaffofligi .55 → .8, kontrast ~3:1 → ~6:1); qavat rejasidagi `<g aria-label>` — `role` yo'q elementga `aria-label` qo'yish mumkin emas, olib tashlandi (ko'rinadigan tarjima nomlari bor).
+- **Nega:** HEAD = "sahifa bormi?" deb so'rash, tanasiz faqat sarlavhalar. Uptime monitorlar (masalan UptimeRobot) va havola tekshiruvchilar shuni ishlatadi; 405 ko'rib "sayt ishlamayapti" deyishadi. Lighthouse — Google'ning avtomatik tekshiruvi (tezlik, accessibility, best practices, SEO); mahalliy emas, jonli saytda o'lchash kerak, chunki tezlik server va tarmoqqa bog'liq.
+- **Muqobil:** HEAD'ni e'tiborsiz qoldirish (monitor qo'yganda yolg'on "down" signallar); `npx lighthouse` mahalliy (o'rnatish kerak, natija kompyuter tezligiga bog'liq).
+- **Tekshiruv savoli:** Nega `/health/` sahifasi HEAD so'roviga ham 200 javob berishi kerak?
+- **Holat:** needs review

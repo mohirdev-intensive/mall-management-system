@@ -1,10 +1,10 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-6 done; laptop design C, warm palette, store photo strips and warm map card done locally (not pushed).
-Next: developer looks at it, push; then 2-7 live check (/sitemap.xml, /robots.txt, /ru/, bot in Russian, Telegram link preview) and Lighthouse mobile; then 2-8 release 0.2.0.
+Phase 4, Stage 2 (0.2.0): 2-1…2-7 done; 2-7 live check passed (Lighthouse mobile 96–99 performance), HEAD 405 and two accessibility issues fixed locally.
+Next: push the fixes, recheck the map page accessibility, then 2-8 release 0.2.0.
 
 ## Open
-- [ ] Link preview in Telegram shows no picture: find out which link was sent; refresh with @WebpageBot after the site is awake
-- [ ] Stage 2-7/2-8: live check, Lighthouse, release 0.2.0
+- [ ] Stage 2-8: release 0.2.0 (VERSION, CHANGELOG, README screenshots incl. Russian page, docs_check, tag)
+- [ ] robots.txt once answered `Disallow: /` on the first request after a pause, then our own file on every retry: check again after >=15 min idle (Render waking page?) before choosing hosting (#24)
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
 - [ ] Cold start rounds 2-3 after ≥1 h idle (site + bot /start), then choose hosting (OPEN_QUESTIONS #24)
 - [ ] Stage 3: F13a minimal tenant flow (bot promotion -> admin approval), last task, first to cut
@@ -16,6 +16,9 @@ Next: developer looks at it, push; then 2-7 live check (/sitemap.xml, /robots.tx
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2-7 live check: robots.txt, sitemap (36 URLs, uz/ru/x-default), all pages 200 in uz and ru, Cyrillic search, 404 for a missing store; Lighthouse mobile (PageSpeed Insights) home 96/100/100/100, store 98/96/100/100, /ru/map/ 99/89/100/100; Telegram link preview shows the picture (developer) (0.2.0)
+- [x] Fix: HEAD requests answered 405 (uptime monitors would see an outage); views use require_safe (0.2.0)
+- [x] Fix: language switch contrast on light headers; floor plan groups without a role no longer carry aria-label (Lighthouse accessibility) (0.2.0)
 - [x] Store pages: photo strip (cover + 2 Unsplash photos per store, swipe on phone, 3 columns on laptop); home map card redrawn in cream/copper instead of navy (0.2.0)
 - [x] Laptop design C (developer's pick of 3 mockups): info strip, menu header, hero search, promotion band with countdown, round categories, promotion cards with sticker and time bar, mall info | map, footer, store cover with floating card and similar stores; warm cream/copper palette instead of navy; phone layout unchanged; checked at 375, 768, 1366 px, uz/ru, Telegram dark (0.2.0)
 - [x] Fix: site fits laptop and tablet screens — 768 px+: 720 px page, 4 category columns, store and promo grids; 1024 px+: 1120 px page, home in two columns, store card photo | details, map | store and route; phone layout unchanged; checked at 375, 768, 1366 px, developer report 2026-12-17 (0.2.0)
