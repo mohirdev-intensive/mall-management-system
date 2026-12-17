@@ -137,7 +137,10 @@ X_FRAME_OPTIONS = "DENY"
 
 # Shared by both gunicorn workers (render.yaml): the rate limit counts once, not once per process.
 # The table is made by `createcachetable` in build.sh (and by the test runner).
-CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "django_cache"}}
+# MAX_ENTRIES: the default 300 makes Django delete a third of the rows once there are more, rate-limit
+# counters included, mid-window (review 2026-12-18). The rows are tiny; 100 000 is a few MB in Neon.
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "django_cache",
+                      "OPTIONS": {"MAX_ENTRIES": 100_000}}}
 
 if not DEBUG:
     # Render ends HTTPS at its proxy and passes the original scheme in X-Forwarded-Proto

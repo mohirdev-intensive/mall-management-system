@@ -158,7 +158,15 @@ class EndpointTests(TestCase):
     def via_render(self, visitor, faked=""):
         return (faked + ", " if faked else "") + f"{visitor}, 10.1.0.1, 10.1.0.2"
 
+    def long_window(self):
+        """61 requests to a remote test database take longer than the real 60 s window, and the cache row expires
+        by the database's clock, so a frozen Python clock is not enough: count these in a 15 min window."""
+        patcher = mock.patch.object(views, "AUTH_WINDOW", 900)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_rate_limited_per_address(self):
+        self.long_window()
         for _ in range(views.AUTH_LIMIT):
             self.assertEqual(self.post("x", HTTP_X_FORWARDED_FOR=self.via_render("5.5.5.5")).status_code, 403)
         self.assertEqual(self.post("x", HTTP_X_FORWARDED_FOR=self.via_render("5.5.5.5")).status_code, 429)
@@ -167,6 +175,7 @@ class EndpointTests(TestCase):
 
     def test_faked_forwarded_entries_do_not_bypass_the_limit(self):
         """A client can put anything in front; only the entry Render adds before its own hops counts."""
+        self.long_window()
         for i in range(views.AUTH_LIMIT + 1):
             response = self.post("x", HTTP_X_FORWARDED_FOR=self.via_render("5.5.5.5", faked=f"1.1.1.{i}"))
         self.assertEqual(response.status_code, 429)
