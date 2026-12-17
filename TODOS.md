@@ -1,12 +1,10 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-6 done (2-6 SEO: sitemap, robots, hreflang, JSON-LD), not yet pushed.
-Next: commit + push 2-6, open /sitemap.xml and /robots.txt live, check /ru/ and the bot in Russian; then 2-7/2-8 Lighthouse and release 0.2.0.
+Phase 4, Stage 2 (0.2.0): 2-1…2-6 done and pushed (2-6 SEO: sitemap, robots, hreflang, JSON-LD); bot avatar set, v0.1.0 Release renamed.
+Next: 2-7 live check (/sitemap.xml, /robots.txt, /ru/, bot in Russian, Telegram link preview) and Lighthouse mobile; then 2-8 release 0.2.0.
 
 ## Open
 - [ ] Stage 2-7/2-8: live check, Lighthouse, release 0.2.0
-- [ ] Rename the v0.1.0 GitHub Release title from "Added" to "v0.1.0 — Find a store and see it on the floor map" (developer)
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
-- [ ] Stage 1a: developer uploads docs/design/bot-avatar-640.png in BotFather (/setuserpic)
 - [ ] Cold start rounds 2-3 after ≥1 h idle (site + bot /start), then choose hosting (OPEN_QUESTIONS #24)
 - [ ] Stage 3: F13a minimal tenant flow (bot promotion -> admin approval), last task, first to cut
 - [ ] Make the repo public before submission
@@ -17,6 +15,8 @@ Next: commit + push 2-6, open /sitemap.xml and /robots.txt live, check /ru/ and 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Developer uploaded the bot avatar in BotFather (0.2.0)
+- [x] Developer renamed the v0.1.0 GitHub Release (was "Added") (0.2.0)
 - [x] Bot avatar: docs/design/bot-avatar-640.png (640x640, square, fixed light palette) from icon.svg via bot-avatar.svg (0.2.0)
 - [x] Checked the v0.1.0 GitHub Release: it exists, marked Latest; its title is "Added" (0.2.0)
 - [x] Stage 2-6: SEO — robots.txt, sitemap.xml (both languages, hreflang, store lastmod), canonical without query, hreflang links, og:image JPEG, JSON-LD ShoppingCenter + Store; addresses from SITE_URL, 12 tests (0.2.0)
