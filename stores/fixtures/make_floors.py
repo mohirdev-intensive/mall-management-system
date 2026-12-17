@@ -35,13 +35,12 @@ def service(kind, x, y, w, h):
     if kind == "esc":  # escalator: steps going up
         glyph = (f'<path d="M{cx - 14} {cy + 8}h6l14 -14h8" fill="none" stroke-width="2.2" stroke-linecap="round" '
                  f'stroke-linejoin="round"/><path d="M{cx + 9} {cy - 9}l5 -1 -1 5" fill="none" stroke-width="2"/>')
-        label = "Eskalator"
     else:
         glyph = (f'<circle cx="{cx - 7}" cy="{cy - 9}" r="3"/><circle cx="{cx + 7}" cy="{cy - 9}" r="3"/>'
                  f'<path d="M{cx - 7} {cy - 4}v12M{cx + 7} {cy - 4}l-4 9h8z" stroke-width="2.4" stroke-linecap="round"/>')
-        label = "Hojatxona"
-    # data-kind: the map page puts a translated name on it (stores/floormap.py landmarks)
-    return (f'<g class="svc" data-kind="{kind}" aria-label="{label}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/>'
+    # data-kind: the map page puts a translated, visible name on it (stores/floormap.py landmarks); no aria-label
+    # here: a <g> without a role may not carry one (Lighthouse aria-prohibited-attr), and it would stay Uzbek on /ru/
+    return (f'<g class="svc" data-kind="{kind}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/>'
             f'<g class="svc-ic">{glyph}</g></g>')
 
 
@@ -56,7 +55,7 @@ def floor_svg(n, plan):
         parts.append(service(*s))
     if plan["entrance"]:
         x, y, w = plan["entrance"]
-        parts.append(f'<g class="entrance" data-kind="entrance" aria-label="Kirish"><rect x="{x}" y="{y - 4}" width="{w}" height="12" rx="3"/>'
+        parts.append(f'<g class="entrance" data-kind="entrance"><rect x="{x}" y="{y - 4}" width="{w}" height="12" rx="3"/>'
                      f'<path d="M{x + w / 2} {y - 22}v14m-6 -6l6 6 6 -6" fill="none" stroke-width="2.2" '
                      f'stroke-linecap="round" stroke-linejoin="round"/></g>')
     parts.append("</svg>")

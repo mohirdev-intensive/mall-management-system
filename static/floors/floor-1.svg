@@ -9,7 +9,7 @@
 <rect class="zone" id="f1-a5" x="20" y="180" width="88" height="100" rx="8"/>
 <rect class="zone" id="f1-a6" x="113" y="180" width="70" height="100" rx="8"/>
 <rect class="zone" id="f1-a7" x="219" y="180" width="69" height="100" rx="8"/>
-<g class="svc" data-kind="esc" aria-label="Eskalator"><rect x="293" y="180" width="87" height="48" rx="8"/><g class="svc-ic"><path d="M322.5 212.0h6l14 -14h8" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M345.5 195.0l5 -1 -1 5" fill="none" stroke-width="2"/></g></g>
-<g class="svc" data-kind="wc" aria-label="Hojatxona"><rect x="293" y="232" width="87" height="48" rx="8"/><g class="svc-ic"><circle cx="329.5" cy="247.0" r="3"/><circle cx="343.5" cy="247.0" r="3"/><path d="M329.5 252.0v12M343.5 252.0l-4 9h8z" stroke-width="2.4" stroke-linecap="round"/></g></g>
-<g class="entrance" data-kind="entrance" aria-label="Kirish"><rect x="183" y="276" width="36" height="12" rx="3"/><path d="M201.0 258v14m-6 -6l6 6 6 -6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="svc" data-kind="esc"><rect x="293" y="180" width="87" height="48" rx="8"/><g class="svc-ic"><path d="M322.5 212.0h6l14 -14h8" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M345.5 195.0l5 -1 -1 5" fill="none" stroke-width="2"/></g></g>
+<g class="svc" data-kind="wc"><rect x="293" y="232" width="87" height="48" rx="8"/><g class="svc-ic"><circle cx="329.5" cy="247.0" r="3"/><circle cx="343.5" cy="247.0" r="3"/><path d="M329.5 252.0v12M343.5 252.0l-4 9h8z" stroke-width="2.4" stroke-linecap="round"/></g></g>
+<g class="entrance" data-kind="entrance"><rect x="183" y="276" width="36" height="12" rx="3"/><path d="M201.0 258v14m-6 -6l6 6 6 -6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>
