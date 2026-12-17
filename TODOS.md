@@ -1,9 +1,8 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-7 done and live (Lighthouse mobile /ru/map/ 99/100/100/100; HEAD answers 200).
-Next: 2-8 release 0.2.0 (VERSION, CHANGELOG, README screenshots incl. Russian page, docs_check, tag).
+Phase 4: Stage 2 released as 0.2.0 (tag v0.2.0); next is Stage 3 (0.3.0): admin, photo upload, audit, analytics, login rate limit, privacy page.
+Next: developer creates the GitHub Release for v0.2.0; then plan Stage 3 (restate its goal and tasks first).
 
 ## Open
-- [ ] Stage 2-8: release 0.2.0 (VERSION, CHANGELOG, README screenshots incl. Russian page, docs_check, tag)
 - [ ] robots.txt once answered `Disallow: /` on the first request after a pause, then our own file on every retry: check again after >=15 min idle (Render waking page?) before choosing hosting (#24)
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
 - [ ] Cold start rounds 2-3 after ≥1 h idle (site + bot /start), then choose hosting (OPEN_QUESTIONS #24)
@@ -16,6 +15,7 @@ Next: 2-8 release 0.2.0 (VERSION, CHANGELOG, README screenshots incl. Russian pa
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2-8: release 0.2.0 — VERSION, CHANGELOG, README (new sections, 7 screenshots incl. Russian and laptop), full test suite, docs_check, tag v0.2.0 (0.2.0)
 - [x] Stage 2-7 live check: robots.txt, sitemap (36 URLs, uz/ru/x-default), all pages 200 in uz and ru, Cyrillic search, 404 for a missing store; Lighthouse mobile (PageSpeed Insights) home 96/100/100/100, store 98/96/100/100, /ru/map/ 99/89/100/100 → after the fixes 99/100/100/100; Telegram link preview shows the picture (developer) (0.2.0)
 - [x] Fix: HEAD requests answered 405 (uptime monitors would see an outage); views use require_safe (0.2.0)
 - [x] Fix: language switch contrast on light headers; floor plan groups without a role no longer carry aria-label (Lighthouse accessibility) (0.2.0)

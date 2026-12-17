@@ -1,13 +1,14 @@
 <h1 align="center">GoodBuy</h1>
 
 <p align="center">
-  Savdo markazi portali: kerakli do'konni toping va qavat xaritasida ko'ring — saytda va Telegramda.<br>
-  <sub>Versiya 0.1.0 · mobil veb + Telegram Mini App · Django · HTMX · PostgreSQL</sub>
+  Savdo markazi portali: kerakli do'konni toping, aksiyalarni ko'ring va do'konni qavat xaritasida toping — saytda va Telegramda.<br>
+  <sub>Versiya 0.2.0 · mobil veb + noutbuk + Telegram Mini App · o'zbek va rus tilida · Django · HTMX · PostgreSQL</sub>
 </p>
 
 <p align="center"><a href="https://goodbuy-kzdm.onrender.com"><b>Live demo</b></a> (Render free: 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilish sekin) · Telegram: <a href="https://t.me/GoodBuyMallBot">@GoodBuyMallBot</a> · <a href="#part-2-for-engineers">For engineers</a></p>
 
-> **Holat (2026-12-16):** 0.1.0 — qidiruv, katalog, kartochka va qavat xaritasi jonli saytda ishlaydi.
+> **Holat (2026-12-17):** 0.2.0 — qidiruv, katalog, do'kon sahifasi, qavat xaritasi, aksiyalar, botning to'liq menyusi,
+> o'zbek va rus tillari, SEO jonli saytda ishlaydi. Lighthouse mobil: 96–99 / 96–100 / 100 / 100.
 > Demo savdo markazi va do'konlar o'ylab topilgan; rasmlar Unsplash ([mualliflar](static/img/CREDITS.md)).
 
 ---
@@ -21,45 +22,72 @@ Ma'lumot Instagram, Telegram kanallari va eski saytlar orasida tarqoq; Toshkentd
 ([RESEARCH.md](docs/RESEARCH.md) §1).
 
 GoodBuy — bitta ishonchli manba: do'konni nomi yoki "nima sotadi" bo'yicha (ruscha "obuv" ham) topadi, kartochkasini
-ko'rsatadi va qavat xaritasida qizil bilan belgilaydi. Xuddi shu ilova Telegram bot ichida Mini App bo'lib ochiladi.
+ko'rsatadi, kirishdan do'kongacha yo'lni qavat xaritasida chizadi va amaldagi aksiyalarni bir joyda yig'adi.
+Xuddi shu ilova Telegram bot ichida Mini App bo'lib ochiladi.
 
 <table>
 <tr>
 <td width="25%"><img src="docs/readme/home.jpg" alt="Bosh sahifa: savdo markazi rasmi, qidiruv va kategoriya plitkalari"></td>
 <td width="25%"><img src="docs/readme/search.jpg" alt="Qidiruv: 'obuv' so'zi bo'yicha 2 ta oyoq kiyim do'koni"></td>
-<td width="25%"><img src="docs/readme/card.jpg" alt="Nova Shoes kartochkasi: hozir ochiq, qo'ng'iroq, Telegram, xaritada ko'rish"></td>
-<td width="25%"><img src="docs/readme/map.jpg" alt="1-qavat xaritasi: Nova Shoes qizil bilan belgilangan"></td>
+<td width="25%"><img src="docs/readme/card.jpg" alt="Nova Shoes sahifasi: aksiya, hozir ochiq, qo'ng'iroq, Telegram, xaritada ko'rish"></td>
+<td width="25%"><img src="docs/readme/map.jpg" alt="1-qavat xaritasi: Nova Shoes qizil, kirish, eskalator va hojatxona belgilari, yo'l matni"></td>
 </tr>
-<tr><td>Bosh sahifa</td><td>Qidiruv</td><td>Kartochka</td><td>Xarita</td></tr>
+<tr><td>Bosh sahifa</td><td>Qidiruv</td><td>Do'kon sahifasi</td><td>Xarita</td></tr>
+<tr>
+<td><img src="docs/readme/promos.jpg" alt="Aksiyalar: savdo markazi yarmarkasi va do'kon aksiyalari, muddati bilan"></td>
+<td><img src="docs/readme/card-ru.jpg" alt="Do'kon sahifasi rus tilida: Показать на карте, Позвонить, Акция"></td>
+<td colspan="2"><img src="docs/readme/laptop.jpg" alt="Noutbukda bosh sahifa: menyu, qidiruvli katta rasm, hisoblagichli yarmarka lentasi, dumaloq kategoriyalar, aksiya kartalari"></td>
+</tr>
+<tr><td>Aksiyalar</td><td>Rus tilida</td><td colspan="2">Noutbukda</td></tr>
 </table>
 
 ## Kategoriya yoki qidiruv bilan toping
 
 Bosh sahifada 8 ta kategoriya rasm bilan turadi: do'kon nomini bilmagan xaridor bitta bosishda kerakli turdagi do'konlarga
 o'tadi. Qidiruv yozish paytida natija beradi va ruscha so'zlarni ("obuv", "kosmetika", "detskiy"), kirill yozuvini
-va kichik xatolarni tushunadi. Hech narsa topilmasa, kategoriyalar taklif qilinadi.
+("кийим" = "kiyim") va kichik xatolarni tushunadi. Hech narsa topilmasa, kategoriyalar taklif qilinadi.
 
-## Kartochka: hozir ochiqmi, qanday bog'lanish
+## Do'kon sahifasi: hozir ochiqmi, qanday bog'lanish
 
-Kartochka do'kon qavatini, ish vaqtini va **hozir ochiq yoki yopiqligini** ko'rsatadi. Bir bosishda qo'ng'iroq qilish,
-Telegram'da yozish, havolani ulashish yoki xaritada ko'rish mumkin.
+Sahifa do'kon qavatini, ish vaqtini va **hozir ochiq yoki yopiqligini** ko'rsatadi. Bir bosishda qo'ng'iroq qilish,
+Telegram'da yozish, havolani ulashish yoki xaritada ko'rish mumkin. Do'konning amaldagi aksiyasi, foto tasmasi
+(telefonda suriladi) va noutbukda "O'xshash va yaqin do'konlar" bor.
 
-## Qavat xaritasida qizil belgi
+## Qavat xaritasi: kirishdan do'kongacha
 
-Xarita do'konni qizil bilan belgilaydi va unga yaqinlashtiradi. Telefonda ikki barmoq bilan kattalashtiriladi,
-boshqa do'konni bosish uning kartochkasini ochadi. 2 ta qavat, 14 ta do'kon.
+Xarita butun qavatni ko'rsatadi, kerakli do'kon qizil bilan miltillaydi. Kirish, eskalator va hojatxona nomi bilan
+belgilangan, ostida yo'l: "Kirish · 1-qavat → Eskalator → 2-qavat → do'kon". Telefonda ikki barmoq bilan
+kattalashtiriladi, boshqa do'konni bosish uning sahifasini ochadi. 2 ta qavat, 14 ta do'kon.
+
+## Aksiyalar
+
+Savdo markazi va do'konlar aksiyalari sharti va muddati bilan; tugash sanasi o'tgani saytda ham, botda ham
+avtomatik yashiriladi. Noutbukda butun bino aksiyasi tugashigacha qolgan vaqt bilan katta lentada chiqadi.
+
+## Telegram bot va ikki til
+
+[@GoodBuyMallBot](https://t.me/GoodBuyMallBot) menyusi: do'kon topish, qavatlar xaritasi, aksiyalar, biz haqimizda,
+manzil va ish vaqti, bog'lanish, til. Tugmalar sayt sahifalarini Telegram ichida ochadi; Mini App foydalanuvchisi
+serverda Telegram imzosi bilan tekshiriladi. Sayt va bot o'zbek (lotin) va rus tilida; ruscha sahifalar `/ru/` ostida,
+botda tanlangan til eslab qolinadi.
+
+## Qidiruv tizimlari va havola ko'rinishi
+
+`sitemap.xml` (ikki tilda), `robots.txt`, har sahifada canonical va hreflang, do'kon va savdo markazi uchun JSON-LD.
+Telegram'da ulashilgan havola rasm bilan chiqadi.
 
 ## Keyingi versiyalar
 
-0.2.0 — aksiyalar, botning to'liq menyusi, o'zbek (lotin/kirill) va rus tillari, SEO.
-0.3.0 — admin panel, o'zgarishlar jurnali, analitika, xavfsizlik. Reja: [docs/STAGES.md](docs/STAGES.md).
+0.3.0 — admin panel (do'kon, qavat, aksiya, rasm yuklash), o'zgarishlar jurnali, analitika, login himoyasi,
+maxfiylik siyosati. Reja: [docs/STAGES.md](docs/STAGES.md).
 
 ## Dizayn
 
-Mockup: [docs/design/mockup.html](docs/design/mockup.html) — 6 ta ekran (bosh sahifa, qidiruv, kartochka, xarita,
-aksiyalar, bot), to'q ko'k palitra, Telegram yorug' va qorong'i rejimi, 3 ta logo varianti.
+Ranglar: krem, mis va siyoh (palitra C, 2026-12-17); noutbuk dizayni 3 ta maketdan tanlangan —
+[docs/design/desktop-variants/](docs/design/desktop-variants/). Birinchi mockup (telefon ekranlari, logo variantlari):
+[docs/design/mockup.html](docs/design/mockup.html).
 Logo: [docs/design/logo.svg](docs/design/logo.svg) (`python docs/design/make_logos.py` bilan qayta yasaladi).
-Bosh sahifa banneri: 3 variant [docs/design/banners.html](docs/design/banners.html) da, tanlangani — 1 «Xarita» (`python docs/design/make_banners.py`).
+Bosh sahifadagi xarita banneri: `python docs/design/make_banners.py`.
 Shrift Manrope bilan ko'rish uchun lokal serverda oching: `python -m http.server 8765 --directory docs/design`.
 
 ---
@@ -68,11 +96,12 @@ Shrift Manrope bilan ko'rish uchun lokal serverda oching: `python -m http.server
 
 ## How it fits together
 
-- **Django ilova** (`goodbuy/` sozlamalar, `stores/` sahifalar, `bot/` Telegram webhook va `setup_bot` buyrug'i; `promos/`, `analytics/` keyingi bosqichlarda)
+- **Django ilova** (`goodbuy/` sozlamalar, SEO, til; `stores/` sahifalar va xarita; `promos/` aksiyalar; `bot/` Telegram webhook, `setup_bot` buyrug'i va Mini App imzosini tekshirish; `analytics/` keyingi bosqichda)
 - **PostgreSQL** (Neon): do'konlar, qavatlar, aksiyalar; qidiruv uchun `pg_trgm`
 - **Qidiruv** (`stores/search.py`): kirill→lotin, ruscha sinonimlar, `pg_trgm` bilan xatoga chidamli
 - **Xarita**: inline SVG + `svg-pan-zoom` + telefon uchun pinch
-- **Hosting**: Render free + Neon (`render.yaml`, `build.sh`); birinchi ochilish kechikishi o'lchanadi
+- **Tillar**: `i18n_patterns` (o'zbekcha prefikssiz, ruscha `/ru/`), tarjimalar `locale/ru/`, `scripts/i18n.py extract|compile|check`
+- **Hosting**: Render free + Neon (`render.yaml`, `build.sh`); deploy faqat GitHub Actions testlari o'tgandan keyin; birinchi ochilish kechikishi o'lchanadi
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -94,7 +123,7 @@ On macOS/Linux use `.venv/bin/python` and `cp`.
 
 ## Deploy
 
-Render free + Neon, `main` ga push → avtomatik deploy. Qadamlar va rollback: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+Render free + Neon, `main` ga push → GitHub Actions testlari → o'tsa avtomatik deploy. Qadamlar va rollback: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## Docs
 

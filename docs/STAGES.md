@@ -60,7 +60,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 - [x] SEO: `sitemap.xml`, meta, structured data (F10) — 2-6: robots.txt, sitemap (uz+ru, hreflang, x-default), canonical, og:image, JSON-LD ShoppingCenter + Store
 - [x] Mini App `initData` serverda tekshirish (F16 qismi)
 **Testlar:** muddati o'tgan aksiya chiqmaydi (sayt va bot); `initData` soxta/eski hash bilan rad etiladi; til almashtirish saqlanadi.
-**Tayyor:** PRD F7–F10 mezonlari; VERSION = 0.2.0, CHANGELOG, `git tag -a v0.2.0`.
+**Tayyor:** PRD F7–F10 mezonlari; VERSION = 0.2.0, CHANGELOG, `git tag -a v0.2.0`. — **bajarildi 2026-12-17** (jonli tekshiruv va Lighthouse: TODOS.md 2-7).
 
 ## Stage 3 — Boshqaruv · 0.3.0
 **Maqsad:** admin ma'lumotni o'zi yangilaydi; minimal analitika va xavfsizlik.

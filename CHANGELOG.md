@@ -17,6 +17,32 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-17 — Promotions, Uzbek and Russian, full bot menu, new design (0.2.0)
+Source: developer, 2026-12-17 (Stage 2 of docs/STAGES.md)
+
+### Added
+- Promotions page with mall-wide and store filters; promotions also on the home page and the store page; expired ones disappear on their own.
+- Full Telegram bot menu: find a store, floor map, promotions, about, address and hours, contact, language.
+- Mini App sign-in checked on the server with Telegram's signature; it also works in Telegram Web and Desktop.
+- Uzbek (Latin) and Russian on the site (Russian under /ru/) and in the bot; the bot remembers the chosen language.
+- SEO: robots.txt, sitemap in both languages with hreflang, canonical links, link preview picture, structured data for the mall and each store.
+- Laptop design: info strip, menu, search in the big photo, mall promotion band with a countdown, round categories, promotion cards with a discount sticker and a time bar, column footer.
+- Store page photo strip (two more photos per store) and "similar and nearby stores" on laptops.
+- Floor map names the entrance, escalator and toilet and shows the way: "Entrance · 1st floor → Escalator → 2nd floor → store".
+- Bot avatar from the logo icon.
+
+### Changed
+- Warm cream, copper and ink colours instead of dark navy; the website stays light, dark only inside a dark Telegram.
+- The site fills laptop and tablet screens; the phone layout is unchanged.
+- A deploy goes out only after the tests pass in GitHub Actions.
+
+### Fixed
+- The map opened zoomed in on the store, hiding the entrance and the other stores; it now shows the whole floor.
+- HEAD requests got "405", so uptime monitors would report the site as down.
+- Language switch contrast and floor plan labels flagged by Lighthouse accessibility.
+- Rate limiting used the wrong visitor IP behind Render's proxies.
+- Two stores of one category showed the same card photo.
+
 ## 2026-12-16 — Find a store and see it on the floor map (0.1.0)
 Source: developer, 2026-12-16 (Stage 1b of docs/STAGES.md)
 
