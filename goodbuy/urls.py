@@ -4,6 +4,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.urls import path
 
 from bot.views import webapp_auth, webhook
+from goodbuy import adminlogin
 from goodbuy.seo import SITEMAPS, robots_txt
 from promos.views import promo_list
 from stores.views import catalog, floor_map, health, home, store_detail
@@ -27,5 +28,6 @@ urlpatterns += [
     path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS}, name="sitemap"),
     path("bot/webhook/", webhook, name="bot-webhook"),
     path("tg/auth/", webapp_auth, name="webapp-auth"),
+    path("admin/login/", adminlogin.login, name="admin-login"),  # before admin/: rate limited login (F16)
     path("admin/", admin.site.urls),
 ]

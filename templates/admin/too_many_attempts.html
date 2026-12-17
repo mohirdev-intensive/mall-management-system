@@ -1,0 +1,11 @@
+{% extends "admin/base_site.html" %}
+{# F16: shown with HTTP 429 while the admin login is blocked (goodbuy/adminlogin.py). Admin is Uzbek only. #}
+{% block title %}Juda ko'p urinish | {{ site_title|default:"GoodBuy admin" }}{% endblock %}
+{% block content %}
+<div id="content-main">
+  <h1>Juda ko'p urinish</h1>
+  <p>Login yoki parol bir necha marta noto'g'ri kiritildi. Xavfsizlik uchun kirish vaqtincha yopildi.</p>
+  <p>{{ minutes }} daqiqadan keyin qayta urinib ko'ring.</p>
+  <p><a href="{% url 'admin:login' %}">Kirish sahifasiga qaytish</a></p>
+</div>
+{% endblock %}
