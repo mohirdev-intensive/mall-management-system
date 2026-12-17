@@ -3,12 +3,16 @@
 Texts have an Uzbek column and a Russian one (F9); Russian falls back to Uzbek. Uzbek Cyrillic is never
 stored: search turns it into Latin (stores/search.py, ARCHITECTURE.md §3).
 """
+from xml.etree.ElementTree import ParseError
+
+from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.db import models
 from django.urls import reverse
 
 from goodbuy.i18n import pick
 
+from .floormap import load as load_plan
 from .hours import is_open
 
 ICON_CHOICES = [  # keys of the stroke icons in templates/partials/icon.html (same shapes as the banner)
@@ -115,6 +119,17 @@ class Store(models.Model):
     @property
     def sells_text(self):
         return pick(self.sells, self.sells_ru)
+
+    def clean(self):
+        """F11: the zone must be a shop on this store's floor plan, or the map would show nothing or the wrong floor."""
+        if not self.zone_id or not self.floor_id:
+            return
+        try:
+            zones = load_plan(self.floor.svg).zones
+        except (OSError, ParseError):
+            raise ValidationError({"floor": f"Qavat rejasi topilmadi yoki buzilgan: {self.floor.svg}"})
+        if self.zone_id not in zones:
+            raise ValidationError({"zone_id": f"{self.floor} rejasida {self.zone_id} zonasi yo'q."})
 
     def get_absolute_url(self):
         return reverse("store_detail", args=[self.slug])
