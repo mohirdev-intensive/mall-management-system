@@ -1,4 +1,7 @@
+from functools import lru_cache
+
 from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils.cache import patch_vary_headers
@@ -77,11 +80,27 @@ def store_detail(request, slug):
                                                   "photos": _photos(store), "similar": _similar(store)})
 
 
-def _photos(store):
-    """Pictures for the store page strip: its own photo and its category's, without repeats.
-    DEMO: real stores get 3–5 photos each when the admin can upload them (0.3.0)."""
+GALLERY = "img/store/gallery/{slug}-{n}.webp"
+
+
+@lru_cache(maxsize=256)
+def _gallery(slug):
+    """DEMO gallery: static files img/store/gallery/<slug>-1.webp, -2.webp... (Unsplash, static/img/CREDITS.md).
+    Replaced by photos the admin uploads in 0.3.0. finders.find looks in the source static folders, which exist
+    both locally and on the server; cached because the files only change with a deploy."""
     out = []
-    for path in (store.photo, store.category.photo):
+    for n in range(1, 6):
+        path = GALLERY.format(slug=slug, n=n)
+        if not finders.find(path):
+            break
+        out.append(path)
+    return tuple(out)
+
+
+def _photos(store):
+    """Pictures for the store page strip: the cover first, then the gallery, without repeats."""
+    out = []
+    for path in (store.cover, *_gallery(store.slug)):
         if path and path not in out:
             out.append(path)
     return out

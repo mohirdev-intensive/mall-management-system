@@ -52,7 +52,7 @@
 </div>
 
 {% if photos|length > 1 %}
-<section class="wide spad">
+<section class="spad photos">
   <h2 class="h2">{% translate "Foto" %}</h2>
   <div class="strip">{% for ph in photos %}<span><img src="{% static ph %}" width="720" height="450" loading="lazy" decoding="async" alt="{{ store.name }}"></span>{% endfor %}</div>
 </section>

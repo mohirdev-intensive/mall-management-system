@@ -80,9 +80,9 @@ a { color: var(--accent); }
 
 /* home: floor map card (the animated banner art, now a link to /map/) */
 .map-card { position: relative; display: block; margin-top: 18px; aspect-ratio: 36 / 19; max-height: 240px; border-radius: 16px;
-  overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
+  overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(160deg, #1C2331, #3A2E33 55%, #6E4436); }
 .map-card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(5, 10, 20, .7)); }
+.map-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(20, 16, 18, .7)); }
 .map-cap { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px; text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
 .map-cap b { display: block; font-size: 18px; font-weight: 800; }
 .map-cap span { font-size: 13px; opacity: .9; }
@@ -247,6 +247,12 @@ a { color: var(--accent); }
 .promo-foot a { font-weight: 700; text-decoration: none; }
 .soon { color: var(--red); }
 
+/* Store photo strip (phone: swipe sideways; laptop: a 4-column row, below) */
+.spad { padding: 0 16px; }
+.strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none; }
+.strip span { flex: 0 0 78%; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; scroll-snap-align: start; background: var(--surface-2); }
+.strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
 /* Wider screens: tablet (768 px+) and laptop (1024 px+). Phones and the Telegram Mini App (narrower than 768 px)
    keep the layout above unchanged; the wrappers .home-duo, .store-cols and .map-cols are plain blocks there, and .wide parts are hidden. */
 .wide { display: none; }
@@ -370,9 +376,8 @@ a { color: var(--accent); }
   .store-cols .btn-map { display: inline-flex; padding: 14px 24px; }
   .store-cols .actions { grid-template-columns: repeat(3, 160px); }
   .store-cols .info { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 28px; }
-  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .strip span { height: 180px; border-radius: 18px; overflow: hidden; }
-  .strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; overflow: visible; }
+  .strip span { aspect-ratio: auto; height: 220px; border-radius: 18px; }
   .near { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .near li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
   .near-card { display: block; color: var(--text); text-decoration: none; }

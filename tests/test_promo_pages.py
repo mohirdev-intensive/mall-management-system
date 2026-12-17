@@ -153,3 +153,16 @@ class DesignCTests(TestCase):
         self.assertTrue(all(s.is_active for s in similar))
         self.assertLessEqual(len(similar), 4)
         self.assertEqual(similar[0].category_id, nova.category_id)
+
+    def test_store_page_photo_strip_cover_then_gallery(self):
+        # every demo store has 2 gallery photos in static/img/store/gallery/ (CREDITS.md)
+        nova = Store.objects.get(slug="nova-shoes")
+        r = self.client.get(nova.get_absolute_url())
+        self.assertEqual(r.context["photos"], [nova.cover, "img/store/gallery/nova-shoes-1.webp",
+                                               "img/store/gallery/nova-shoes-2.webp"])
+        self.assertContains(r, 'class="strip"')
+
+    def test_every_demo_store_has_its_gallery(self):
+        from stores.views import _gallery
+        for slug in Store.objects.values_list("slug", flat=True):
+            self.assertEqual(len(_gallery(slug)), 2, slug)
