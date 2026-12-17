@@ -16,6 +16,7 @@ Next: 2-7 live check (/sitemap.xml, /robots.txt, /ru/, bot in Russian, Telegram 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Fix: site fits laptop and tablet screens — 768 px+: 720 px page, 4 category columns, store and promo grids; 1024 px+: 1120 px page, home in two columns, store card photo | details, map | store and route; phone layout unchanged; checked at 375, 768, 1366 px, developer report 2026-12-17 (0.2.0)
 - [x] Fix: map from a store card opens on the whole floor (no 2x zoom), store pulses red; entrance, escalator and toilet named (uz/ru); route line "Kirish · 1-qavat → Eskalator → 2-qavat → store", developer report 2026-12-17 (0.2.0)
 - [x] Bot in Russian checked by the developer: after choosing Russian, replies come in Russian (0.2.0)
 - [x] Developer uploaded the bot avatar in BotFather (0.2.0)

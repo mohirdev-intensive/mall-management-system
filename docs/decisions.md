@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Responsive layout: phone layout stays the base, two CSS breakpoints (768 px, 1024 px) for tablet and laptop
+Why: the developer saw the site as a 560 px column on a laptop (1366 px). The TZ asks "mobile-first, works on a laptop too" (PRD non-functional). Mobile-first CSS keeps the phone and the Telegram Mini App (Telegram Desktop opens it in a narrow window) exactly as tested; wider screens only add `@media (min-width: …)` rules. Three wrapper divs (`.home-cols`, `.store-cols`, `.map-cols`) are plain blocks on phones and become CSS grids at 1024 px. The hero `sizes` now asks for the 1280 px photo on wide screens.
+Rejected: a separate desktop template (two copies of every page to keep in sync); a CSS framework such as Bootstrap/Tailwind (a rewrite of 250 lines of working CSS for two breakpoints); a top navigation bar for desktop (more work, the pages already link to each other; revisit after the client sees it).
+Revisit when: the client asks for a desktop navigation menu, or screens wider than 1440 px look empty.
+
 ## 2026-12-17 — Map from a store card opens on the whole floor with landmarks and a text route; no drawn path, no "you are here"
 Why: the developer found (2026-12-17, phone) that the 2x zoom on the store hid the entrance and the other shops, so the map did not answer "how do I get there". The red zone already pulses, so the whole floor still shows the store at once. Landmarks (entrance, escalator, toilet) get names drawn by the page (`data-kind` in the plan, gettext), so they follow the language; the route is a short text from the entrance floor ("Kirish · 1-qavat → Eskalator → 2-qavat → store"). Developer chose option A (half a day, inside the TZ).
 Rejected: B — a drawn dashed path along corridors (needs a corridor graph and path finding, 1–2 days, not in the TZ; OPEN_QUESTIONS #29 for the client); "you are here" (a phone does not know its position indoors; QR navigation is TZ §9 phase 2); keeping the zoom with a smaller factor (still hides the entrance on a 360 px phone).

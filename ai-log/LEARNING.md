@@ -261,4 +261,12 @@
 - **Muqobil:** B — yo'laklar bo'yicha chizilgan yo'l (graf + eng qisqa yo'l algoritmi, masalan BFS/Dijkstra; 1–2 kun, buyurtmachiga savol #29).
 - **Saboq:** test "qizil belgi bor"ni tekshirgan, lekin foydalanuvchi uni *qanday ko'rishini* emas. Telefonda o'zingiz foydalanuvchi bo'lib sinash testni almashtirmaydi, to'ldiradi.
 - **Tekshiruv savoli:** Nega biz "Kirish", "Eskalator" so'zlarini qavat SVG fayliga yozmay, sahifa shablonida chizdik?
+- **Holat:** understood — 2026-12-17 18:14: o'z so'zlari bilan to'g'ri: SVG — bitta rasm fayli, unga yozilgan so'z rus sahifasida ham o'zbekcha qoladi; har til uchun alohida xarita chizishga to'g'ri kelardi.
+
+## 2026-12-17 — Responsive dizayn: mobile-first va media query
+- **Faza / stage:** Faza 4, Stage 2 (tuzatish: `static/css/goodbuy.css` oxiri, `home.html`, `detail.html`, `map.html`)
+- **Qaror / vaziyat:** Noutbukda sayt 560 px tor ustun edi (`.page { max-width: 560px }`). Endi asosiy CSS telefon uchun qoladi, katta ekranlar uchun ikki "breakpoint": `@media (min-width: 768px)` (planshet: 720 px sahifa, kategoriyalar 4 ustun) va `@media (min-width: 1024px)` (noutbuk: 1120 px, ikki ustunli sahifalar CSS Grid bilan).
+- **Nega:** *Mobile-first* — avval eng kichik ekran uchun yoziladi, keyin `min-width` bilan katta ekranga qo'shimcha qilinadi. Shunda telefon (asosiy foydalanuvchi, Telegram Mini App) hech qachon buzilmaydi: telefon katta ekran qoidalarini umuman o'qimaydi. `grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr)` — ustunlar nisbati 1.7:1, `minmax(0, …)` uzun so'z ustunni kengaytirib yubormasligi uchun. Rasm uchun `sizes` atributi brauzerga qaysi o'lchamdagi faylni yuklashni aytadi (telefonga 720 px, noutbukka 1280 px).
+- **Muqobil:** desktop-first (`max-width` bilan kichraytirish — telefon ortiqcha CSS yuklaydi va xatoga moyil); alohida desktop shablonlari; Bootstrap/Tailwind.
+- **Tekshiruv savoli:** Nega katta ekran qoidalarini `max-width` emas, `min-width` bilan yozdik, va bu Telegram Mini App'ga qanday ta'sir qiladi?
 - **Holat:** needs review
