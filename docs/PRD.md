@@ -9,7 +9,7 @@
 - **O'zgarish (0.1 → 0.2):** TZ dagi barcha MVP talablari doiraga kirdi (TZ §9 dan tashqari), 3 ta versiya, 12 kun,
   bir jumlalik g'oya, xaridorning ikki holati, qabul mezonlari, sahifalar sxemasi.
 - **O'zgarish (0.3 → 0.4):** F9 TZ matniga moslandi: interfeys **2 tilda** (o'zbek lotin, rus), kirill — faqat
-  qidiruvda (TZ §6: "ўзбек (лотин ва кирилл вариантлари учун қидирув), рус"; §8 va II.10: "икки тил"). Kirill interfeysi — OPEN_QUESTIONS #28.
+  qidiruvda (TZ §6: "ўзбек (лотин ва кирилл вариантлари учун қидирув), рус"; §8 va II.10: "икки тил"). Kirill interfeysi qilinmaydi (dasturchi qarori, 2026-12-17).
 - **O'zgarish (0.2 → 0.3):** 12 kunga sig'ishi uchun 4 ta qisqartirish (brainstorm/03): ijarachi kabineti va moderatsiya,
   4 ta rol va 2FA, CSV/Excel import keyinga; analitika soddalashtirildi. Vaqt yetmasa — yana 2 ta zaxira qisqartirish (§9).
 
@@ -67,7 +67,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 | F6 | **Bot (start):** `/start` → GoodBuy ni Mini App sifatida ochish | 1 | decisions.md |
 | F7 | **Aksiyalar:** do'kon va savdo markazi aksiyalari; shart, muddat, banner; muddati o'tgani avtomatik yashiriladi | 2 | Xabar 2, TZ §3 |
 | F8 | **Bot (to'liq menyu):** Do'kon topish, Qavatlar xaritasi, Aksiyalar, Biz haqimizda, Manzil/ish vaqti, Bog'lanish, Til; natijada kartochka + "Xaritada ko'rish". **Zaxira:** har tugma Mini App ning kerakli sahifasini ochadi | 2 | TZ §4 |
-| F9 | **Tillar:** interfeys o'zbek (lotin) va rus tilida, sayt va botda; tilni almashtirish; qidiruv o'zbek lotin va kirillni hamda ruscha so'zlarni tushunadi. Kirill interfeysi TZ da so'ralmagan (**ASSUMPTION**, OPEN_QUESTIONS #28) | 2 | TZ §6, §8, II.5 |
+| F9 | **Tillar:** interfeys o'zbek (lotin) va rus tilida, sayt va botda; tilni almashtirish; qidiruv o'zbek lotin va kirillni hamda ruscha so'zlarni tushunadi. Kirill interfeysi yo'q — TZ so'ramagan (dasturchi qarori, 2026-12-17) | 2 | TZ §6, §8, II.5 |
 | F10 | **SEO:** sitemap, metateglar, structured data, rasmlarni siqish, lazy loading | 2 | TZ §6 |
 | F11 | **Admin panel:** do'konlar, qavatlar (xarita zonasi ↔ do'kon), aksiyalar, kontent | 3 | TZ §3 |
 | F12 | **Admin kirishi:** bitta admin roli, parol bilan | 3 | TZ §5 (soddalashtirilgan) |

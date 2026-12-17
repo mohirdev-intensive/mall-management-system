@@ -1,5 +1,5 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-5 done; CI gates Render deploys. 2-5: Uzbek + Russian on site and bot (TZ asks two languages; Cyrillic interface = OPEN_QUESTIONS #28).
+Phase 4, Stage 2 (0.2.0): 2-1…2-5 done; CI gates Render deploys. 2-5: Uzbek + Russian on site and bot (TZ asks two languages; no Cyrillic interface, developer 2026-12-17).
 Next: push 2-5 and check /ru/ live and the bot in Russian; then 2-6 SEO (sitemap, hreflang for the two languages).
 
 ## Open

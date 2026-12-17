@@ -75,7 +75,7 @@ Taqqoslash uchun "issiq" qiymat: raunddan keyin 10 s ichida curl buyrug'ini yana
 | # | Sana va vaqt | Necha soat tanaffus | Sayt (s) | Bot /start (s) | Issiq sayt (s) | Izoh |
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-15 23:34:25 | ≥15 daqiqa (servis uxlagan edi: Render "waking up" sahifasi) | **> 26** (23:34:51 da hali "almost live") | o'lchanmadi | — | Mini App orqali ochildi, curl emas; faqat pastki chegara — haqiqiy kutish 26 s dan ko'p. Chegara (5 s) dan 5 baravardan ko'p oshdi |
-| 2 | | | | | | |
+| 2 | 2026-12-17 (vaqt yozilmagan) | ~1 kun | **~40** | **~12** | — | Dasturchi aytgan qiymatlar (2026-12-17); sayt va bot bir vaqtda ochilganmi — yozilmagan. Ikkalasi ham 5 s chegarasidan oshdi |
 | 3 | | | | | | |
 | **Median** | | | | | | |
 
