@@ -13,7 +13,7 @@ from django.templatetags.static import static
 from django.urls import reverse, translate_url
 from django.utils.html import _json_script_escapes
 from django.utils.safestring import mark_safe
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_safe
 
 from stores.mall import MALL, mall_info
 from stores.models import Store
@@ -28,7 +28,7 @@ def absolute(path):
 
 # --- robots.txt ---------------------------------------------------------------------------------------------
 
-@require_GET
+@require_safe
 def robots_txt(request):
     """Pages for people are open; the admin and the machine endpoints are not worth crawling."""
     lines = [

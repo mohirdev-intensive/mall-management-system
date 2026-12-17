@@ -134,3 +134,17 @@ class StorePhotoTests(TestCase):
         self.assertEqual(s.cover, "img/cat/oyoq-kiyim.webp")
         s.photo = "img/store/sport-step.webp"
         self.assertEqual(s.cover, "img/store/sport-step.webp")
+
+
+class HeadRequestTests(TestCase):
+    """Uptime monitors and link checkers often send HEAD instead of GET; it must not look like an outage (405).
+    Found in the 2-7 live check (2026-12-17): HEAD /health/ answered 405."""
+    fixtures = ["demo"]
+
+    def test_head_is_allowed_on_public_pages(self):
+        for path in ["/health/", "/", "/ru/", "/stores/", "/stores/nova-shoes/", "/map/", "/promos/", "/robots.txt"]:
+            with self.subTest(path=path):
+                self.assertEqual(self.client.head(path).status_code, 200)
+
+    def test_post_is_still_rejected(self):
+        self.assertEqual(self.client.post("/").status_code, 405)

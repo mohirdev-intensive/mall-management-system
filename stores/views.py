@@ -6,7 +6,7 @@ from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils.cache import patch_vary_headers
 from django.utils.translation import gettext
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_safe
 
 from goodbuy.seo import mall_jsonld, store_jsonld
 
@@ -20,7 +20,7 @@ from .search import search
 from .telegram_frame import telegram_frame
 
 
-@require_GET
+@require_safe
 def health(request):
     """Liveness check for the hosting platform and for humans after a deploy.
 
@@ -30,7 +30,7 @@ def health(request):
     return JsonResponse({"status": "ok", "version": settings.APP_VERSION})
 
 
-@require_GET
+@require_safe
 @telegram_frame
 def home(request):
     running = list(Promotion.objects.current().select_related("store__category", "store__floor"))
@@ -46,7 +46,7 @@ def home(request):
     })
 
 
-@require_GET
+@require_safe
 @telegram_frame
 def catalog(request):
     """PRD F2 + F3: all stores, a search box and category / floor filters.
@@ -67,7 +67,7 @@ def catalog(request):
     return response
 
 
-@require_GET
+@require_safe
 @telegram_frame
 def store_detail(request, slug):
     """PRD F4: store card with "show on map", call, Telegram and share."""
@@ -155,7 +155,7 @@ def _route(floors, floor, target):
     return steps + [target.name]
 
 
-@require_GET
+@require_safe
 @telegram_frame
 def floor_map(request):
     """PRD F5: /map/?store=<slug> opens that store's floor with its zone in red; /map/?floor=2 a floor.

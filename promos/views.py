@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.utils.translation import gettext_lazy as _
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_safe
 
 from stores.telegram_frame import telegram_frame
 
@@ -9,7 +9,7 @@ from .models import Promotion
 KINDS = {"mall": _("Savdo markazi"), "store": _("Do'konlar")}
 
 
-@require_GET
+@require_safe
 @telegram_frame
 def promo_list(request):
     """PRD F7: running promotions only, the one ending soonest first; filter mall-wide / store."""
