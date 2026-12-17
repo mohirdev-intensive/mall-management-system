@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Map from a store card opens on the whole floor with landmarks and a text route; no drawn path, no "you are here"
+Why: the developer found (2026-12-17, phone) that the 2x zoom on the store hid the entrance and the other shops, so the map did not answer "how do I get there". The red zone already pulses, so the whole floor still shows the store at once. Landmarks (entrance, escalator, toilet) get names drawn by the page (`data-kind` in the plan, gettext), so they follow the language; the route is a short text from the entrance floor ("Kirish · 1-qavat → Eskalator → 2-qavat → store"). Developer chose option A (half a day, inside the TZ).
+Rejected: B — a drawn dashed path along corridors (needs a corridor graph and path finding, 1–2 days, not in the TZ; OPEN_QUESTIONS #29 for the client); "you are here" (a phone does not know its position indoors; QR navigation is TZ §9 phase 2); keeping the zoom with a smaller factor (still hides the entrance on a 360 px phone).
+Revisit when: the client answers #29, or real plans with several entrances arrive (the route then needs the nearest entrance).
+
 ## 2026-12-17 — SEO (F10): Django sitemaps with hreflang, absolute addresses from SITE_URL, JSON-LD built in Python, one JPEG preview image
 Why: `django.contrib.sitemaps` with `i18n`, `alternates` and `x_default` writes both language versions and their hreflang twins itself (tested), so the 2-5 choice of language-in-URL pays off here. Every absolute address (sitemap, canonical, og:image, JSON-LD) comes from `SITE_URL`, not the Host header, same rule as the store share link. JSON-LD is built as a dict and escaped like `json_script`, so a "</script>" typed in the admin stays data (test). Preview image: one 1200x630 JPEG (156 KB) cut from the hero photo, because link previews read JPEG everywhere and WebP is not certain. Canonical drops the query: `/stores/?q=obuv` and `/map/?store=x` are views of one page.
 Rejected: a hand-written sitemap template (easy to break the hreflang XML); `django.contrib.sites` (one more table for one domain we already have in SITE_URL); og:title/og:description (Django cannot render the title block twice; previews fall back to `<title>` and the description); a per-store preview image (store photos are WebP).

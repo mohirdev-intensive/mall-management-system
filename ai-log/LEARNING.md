@@ -253,3 +253,12 @@
 - **Tekshiruv savoli:** `/stores/?q=obuv` sahifasining `canonical` manzili qanday va nega Google uchun bu muhim?
 - **Holat:** needs review — 2026-12-17: JSON-LD escape savoliga to'g'ri javob, lekin tushuntirish matni deyarli so'zma-so'z takrorlandi; o'z so'zlari bilan qayta so'rash kerak (masalan: escape bo'lmasa brauzer `</script>` ni ko'rib nima qiladi?). Canonical savoli hali so'ralmagan.
   **understood** (JSON-LD escape qismi) — 2026-12-17 17:13: o'z so'zlari bilan to'g'ri tushuntirdi: HTML parser `<script>` ichida JSON/JS ni tushunmaydi, qo'shtirnoqqa qaramay faqat `</script>` harflarini qidiradi; `\u003C` bo'lsa u harflar yo'q, skript tugamaydi. Canonical savoli hali so'ralmagan.
+
+## 2026-12-17 — Bino ichida navigatsiya: nega "Siz shu yerdasiz" yo'q va xarita qanday yordam beradi
+- **Faza / stage:** Faza 4, Stage 2 (tuzatish: `static/js/map.js`, `stores/views.py`, `stores/floormap.py`)
+- **Qaror / vaziyat:** Dasturchi telefonda topdi: kartochkadan xaritaga o'tganda do'kon 2x kattalashib ochiladi, kirish va boshqa do'konlar ko'rinmaydi. Tuzatish (A variant): xarita butun qavatni ko'rsatadi, do'kon qizil miltillaydi; kirish, eskalator va hojatxona yozuv bilan; ostida yo'l matni "Kirish · 1-qavat → Eskalator → 2-qavat → do'kon".
+- **Nega:** GPS bino ichida ishlamaydi (tom va devorlar signalni to'sadi, aniqlik 10–50 m), shuning uchun telefon odam qaysi do'kon oldida turganini bilmaydi. Haqiqiy "Siz shu yerdasiz" uchun joylarga QR kod (yoki Bluetooth beacon) qo'yiladi — TZ buni 2-bosqichga qo'ygan. Shuning uchun yo'lni hamma biladigan joydan — kirishdan boshlaymiz. Nomlar SVG faylga emas, sahifaga yoziladi: shunda rus tilida "Вход" chiqadi.
+- **Muqobil:** B — yo'laklar bo'yicha chizilgan yo'l (graf + eng qisqa yo'l algoritmi, masalan BFS/Dijkstra; 1–2 kun, buyurtmachiga savol #29).
+- **Saboq:** test "qizil belgi bor"ni tekshirgan, lekin foydalanuvchi uni *qanday ko'rishini* emas. Telefonda o'zingiz foydalanuvchi bo'lib sinash testni almashtirmaydi, to'ldiradi.
+- **Tekshiruv savoli:** Nega biz "Kirish", "Eskalator" so'zlarini qavat SVG fayliga yozmay, sahifa shablonida chizdik?
+- **Holat:** needs review

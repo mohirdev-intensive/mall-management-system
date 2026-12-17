@@ -3,6 +3,7 @@ Phase 4, Stage 2 (0.2.0): 2-1…2-6 done and pushed (2-6 SEO: sitemap, robots, h
 Next: 2-7 live check (/sitemap.xml, /robots.txt, /ru/, bot in Russian, Telegram link preview) and Lighthouse mobile; then 2-8 release 0.2.0.
 
 ## Open
+- [ ] Link preview in Telegram shows no picture: find out which link was sent; refresh with @WebpageBot after the site is awake
 - [ ] Stage 2-7/2-8: live check, Lighthouse, release 0.2.0
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
 - [ ] Cold start rounds 2-3 after ≥1 h idle (site + bot /start), then choose hosting (OPEN_QUESTIONS #24)
@@ -15,6 +16,8 @@ Next: 2-7 live check (/sitemap.xml, /robots.txt, /ru/, bot in Russian, Telegram 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Fix: map from a store card opens on the whole floor (no 2x zoom), store pulses red; entrance, escalator and toilet named (uz/ru); route line "Kirish · 1-qavat → Eskalator → 2-qavat → store", developer report 2026-12-17 (0.2.0)
+- [x] Bot in Russian checked by the developer: after choosing Russian, replies come in Russian (0.2.0)
 - [x] Developer uploaded the bot avatar in BotFather (0.2.0)
 - [x] Developer renamed the v0.1.0 GitHub Release (was "Added") (0.2.0)
 - [x] Bot avatar: docs/design/bot-avatar-640.png (640x640, square, fixed light palette) from icon.svg via bot-avatar.svg (0.2.0)
