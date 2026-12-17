@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Demo floor plans get one free unit per floor (f1-a8, f2-b8), shown as "Ijaraga" / "Сдаётся"
+Why: all 14 zones were taken by the 14 demo stores, so the admin's zone list was empty and PRD F11 ("the admin adds a new store and binds it to a zone") could not be shown. The SVG keeps its 400x300 size (the map CSS fixes a 4:3 ratio): floor 1's top row went from 4 units of ~86 px to 5 of 68 px, floor 2's 130 px unit f2-b5 was split in two. Every store name still fits at 360 px (checked in the browser). Developer approved, 2026-12-17.
+Rejected: a wider plan (aspect ratio, map CSS and zoom change); freeing a zone by deleting a demo store (the demo loses a store); a unit of a hidden store shown as for rent (hidden = closed for a while, the unit is still taken).
+Revisit when: the stakeholder sends the real floor plans (OPEN_QUESTIONS #2).
+
 ## 2026-12-17 — Demo store galleries as static files found by name, no database field
 Why: The developer wanted 1–2 more photos on store pages and approved downloading them. 28 Unsplash photos (2 per store, 2.1 MB) live in static/img/store/gallery/<slug>-1.webp, -2.webp; the view finds them with staticfiles finders (cached). Real photo upload is planned for 0.3.0 and will need its own model (several photos per store, order, alt text); adding a JSON field now would be a migration we would replace soon.
 Rejected: a JSONField/CharField on Store (a migration to throw away in 0.3.0); a StorePhoto model now (that is the 0.3.0 upload work); showing the strip only on laptops (the developer asked for more photos, and phones are the main users).

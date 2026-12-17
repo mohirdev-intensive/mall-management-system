@@ -65,8 +65,8 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 ## Stage 3 — Boshqaruv · 0.3.0
 **Maqsad:** admin ma'lumotni o'zi yangilaydi; minimal analitika va xavfsizlik.
 **Vazifalar:**
-- [ ] Django admin: do'konlar, qavatlar (zona ↔ do'kon), kategoriyalar, aksiyalar (F11); faqat staff (F12)
-- [ ] Admin rasmlari Cloudinary ga
+- [x] Django admin: do'konlar, qavatlar (zona ↔ do'kon), kategoriyalar, aksiyalar (F11); faqat staff (F12) — 3-1: zona bo'sh zonalar ro'yxatidan, `Store.clean()` zonani qavat rejasida tekshiradi. har qavatda bitta bo'sh joy (f1-a8, f2-b8), xaritada "Ijaraga"
+- [ ] Admin rasmlari Cloudinary ga — **Cloudinary O'zbekistonda ishlamaydi** (OPEN_QUESTIONS #30), muqobil 3-6 da tadqiq qilinadi
 - [ ] Audit: `LogEntry` admin da ko'rinadi (F14)
 - [ ] Event yozish (qidiruv, kartochka, aksiya, aloqa) + kunlik hisobot sahifasi (F15)
 - [ ] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17)

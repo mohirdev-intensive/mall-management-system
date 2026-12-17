@@ -63,6 +63,7 @@
 - **Muqobil:** GitHub Releases (teg + izoh + fayllar) — portfolio uchun chiroyliroq, lekin asosi baribir teg; branch (`release/0.1`) — reliz keyin tuzatilib turadigan bo'lsa kerak, bizda emas.
 - **Tekshiruv savoli:** Nega har bir relizga `git tag` qo'yamiz va 0.2.0 buzilsa u qanday yordam beradi?
 - **Holat:** understood — 2026-12-16: dasturchi o'z so'zlari bilan to'g'ri javob berdi (oxirgi ishlagan kodga qaytish va `git diff v0.1.0 v0.2.0` bilan farqni ko'rish).
+- **Qayta tekshiruv (2026-12-17, 0.2.0 relizidan keyin):** "`git tag -a` oddiy tegdan nimasi bilan farq qiladi?" — to'g'ri: annotatsiyali teg o'zi alohida obyekt, unda muallif, sana va xabar (`-m`) saqlanadi; oddiy teg esa commitga ko'rsatkich xolos. Holat: understood.
 
 ## 2026-12-16 — Bosh sahifada kategoriyalar: kim uchun va nega
 - **Faza / stage:** Faza 4, Stage 1b-7 (tekshiruv savoli)
@@ -285,4 +286,13 @@
 - **Nega:** HEAD = "sahifa bormi?" deb so'rash, tanasiz faqat sarlavhalar. Uptime monitorlar (masalan UptimeRobot) va havola tekshiruvchilar shuni ishlatadi; 405 ko'rib "sayt ishlamayapti" deyishadi. Lighthouse — Google'ning avtomatik tekshiruvi (tezlik, accessibility, best practices, SEO); mahalliy emas, jonli saytda o'lchash kerak, chunki tezlik server va tarmoqqa bog'liq.
 - **Muqobil:** HEAD'ni e'tiborsiz qoldirish (monitor qo'yganda yolg'on "down" signallar); `npx lighthouse` mahalliy (o'rnatish kerak, natija kompyuter tezligiga bog'liq).
 - **Tekshiruv savoli:** Nega `/health/` sahifasi HEAD so'roviga ham 200 javob berishi kerak?
-- **Holat:** needs review
+- **Holat:** understood (qisman) — 2026-12-17 22:20: "nega `/health/` versiyani qaytaradi?" savoliga to'g'ri: tashqaridan qaysi reliz ishlayotganini bilish va yangi kod yetib kelganini isbotlash. Aniqlik: 200 faqat ilova ishga tushib javob berayotganini ko'rsatadi, har bir sahifa xatosiz ekanini emas. HEAD savoli (uptime monitor) hali so'ralmagan.
+
+## 2026-12-17 — Tekshiruv qayerda yashaydi: model `clean()` va admin formasi
+- **Faza / stage:** Faza 4, Stage 3-1 (`stores/models.py` `Store.clean`, `stores/admin.py` `StoreAdminForm`, `tests/test_admin.py`)
+- **Qaror / vaziyat:** Admin oldin zonani qo'lda yozardi (`f1-a12`). Format to'g'ri bo'lsa, rejada yo'q zona yoki boshqa qavatdagi zona ham saqlanib ketardi, xaritada esa do'kon ko'rinmay qolardi. Endi ikki qavat himoya bor: (1) `Store.clean()` zona tanlangan qavatning SVG rejasida borligini tekshiradi; (2) admin formasida zona ro'yxatdan tanlanadi, ro'yxatda esa faqat bo'sh zonalar qavatlar bo'yicha guruhlangan holda chiqadi.
+- **Nega:** Qoida modelda bo'lsa, uni har qanday forma chaqiradi: admin, kelajakdagi F13a, import. Forma esa xatoga *yo'l qo'ymaydi* (tanlash ro'yxati), model esa xatoni *ushlaydi* (oxirgi chegara). Eslatma: `save()` o'zi `clean()` ni chaqirmaydi, `full_clean()` ni forma chaqiradi. Shuning uchun kod orqali saqlashda `full_clean()` ni o'zimiz chaqirishimiz kerak.
+- **Muqobil:** faqat forma (boshqa yo'l bilan saqlangan ma'lumot tekshirilmaydi); bazada CHECK constraint (SVG fayl bazaga ko'rinmaydi, imkonsiz).
+- **Topilma:** demo rejadagi 14 ta zonaning hammasi band edi, ya'ni F11 dagi "yangi do'kon qo'shish"ni ko'rsatib bo'lmasdi. Dasturchi rozi bo'ldi: har qavatga bitta bo'sh joy qo'shildi, xaritada "Ijaraga" deb ko'rinadi (decisions.md).
+- **Tekshiruv savoli:** Agar kod ichida `Store.objects.create(zone_id="f9-x1", ...)` yozsak, `clean()` bizni himoya qiladimi? Nega?
+- **Holat:** understood — 2026-12-18: to'g'ri: `create()` / `save()` `clean()` ni chaqirmaydi, ma'lumot to'g'ridan-to'g'ri bazaga yoziladi. Aniqlik: `clean()` faqat admin'da emas, har qanday `ModelForm` da (u `full_clean()` ni chaqiradi) va biz `full_clean()` ni o'zimiz chaqirganda ishlaydi. Bazaning o'z cheklovlari (`unique`, NOT NULL) esa `create()` da ham ishlaydi.
