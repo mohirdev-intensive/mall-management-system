@@ -19,6 +19,7 @@ W, H = 360, 190
 
 GOLD, GOLD2, GOLD3 = "#F6D27E", "#E2B04E", "#A8711A"
 SKY, NAVY_ON_GOLD = "#8DB3E8", "#0B1A30"
+COPPER = "#E9B8A4"  # palette C (2026-12-17): the map banner uses cream/copper tiles instead of navy
 
 # Logo mark (variant 2): gold map pin with "G", drawn on a 64x64 grid, tip at (32, 56).
 PIN = "M32 8c-10.5 0-18 7.6-18 17.6C14 38 32 56 32 56s18-18 18-30.4C50 15.6 42.5 8 32 8z"
@@ -79,8 +80,8 @@ def banner_map():
     def poly(pts, fill, extra=""):
         return f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="{fill}"{extra}/>'
 
-    out = [poly([P(0, 0), P(200, 0), P(200, 140), P(0, 140)], "rgba(141,179,232,.10)",
-                ' stroke="rgba(141,179,232,.35)" stroke-width="1"')]
+    out = [poly([P(0, 0), P(200, 0), P(200, 140), P(0, 140)], "rgba(217,150,127,.10)",
+                ' stroke="rgba(217,150,127,.38)" stroke-width="1"')]
     stores = [  # x0, y0, x1, y1, height, icon
         (0, 0, 45, 50, 7, "kiyim"), (50, 0, 92, 50, 9, "texnika"), (108, 0, 150, 50, 6, "kafe"), (155, 0, 200, 50, 8, "go'zallik"),
         (0, 90, 45, 140, 6, "bolalar"), (50, 90, 92, 140, 5, "sovg'a"), (108, 90, 150, 140, 7, "sumka"), (155, 90, 200, 140, 13, None),
@@ -89,7 +90,7 @@ def banner_map():
     for x0, y0, x1, y1, h, ic in sorted(stores, key=lambda s: s[0] + s[1]):
         hot = (x0, y0) == target[:2]
         top, side_r, side_l = (("url(#gbb1-gold)", GOLD3, "#C8902E") if hot else
-                               ("rgba(141,179,232,.42)", "rgba(20,41,74,.95)", "rgba(36,66,108,.95)"))
+                               ("rgba(241,231,225,.30)", "rgba(48,34,32,.95)", "rgba(78,52,44,.95)"))
         out.append(poly([P(x1, y0), P(x1, y1), P(x1, y1, h), P(x1, y0, h)], side_r))
         out.append(poly([P(x0, y1), P(x1, y1), P(x1, y1, h), P(x0, y1, h)], side_l))
         out.append(poly([P(x0, y0, h), P(x1, y0, h), P(x1, y1, h), P(x0, y1, h)], top,
@@ -99,14 +100,14 @@ def banner_map():
             out.append(icon(ic, cx, cy, .62, "rgba(255,255,255,.85)", 1.3))
     # atrium + escalator hint
     ax, ay = P(100, 70)
-    out.append(f'<ellipse cx="{ax:.1f}" cy="{ay:.1f}" rx="13" ry="6.5" fill="none" stroke="rgba(141,179,232,.5)" stroke-dasharray="2 3"/>')
+    out.append(f'<ellipse cx="{ax:.1f}" cy="{ay:.1f}" rx="13" ry="6.5" fill="none" stroke="rgba(217,150,127,.55)" stroke-dasharray="2 3"/>')
     # route: you-are-here -> corridor -> target door
     route = [P(14, 70), P(178, 70), P(178, 90)]
     d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in route)
     out.append(f'<path d="{d}" fill="none" stroke="{GOLD}" stroke-width="2.2" stroke-linecap="round" class="gbb1-route"/>')
     sx, sy = route[0]
-    out.append(f'<ellipse class="gbb1-pulse" cx="{sx:.1f}" cy="{sy:.1f}" rx="9" ry="4.5" fill="none" stroke="{SKY}" stroke-width="1.5"/>'
-               f'<ellipse cx="{sx:.1f}" cy="{sy:.1f}" rx="4" ry="2" fill="{SKY}"/>')
+    out.append(f'<ellipse class="gbb1-pulse" cx="{sx:.1f}" cy="{sy:.1f}" rx="9" ry="4.5" fill="none" stroke="{COPPER}" stroke-width="1.5"/>'
+               f'<ellipse cx="{sx:.1f}" cy="{sy:.1f}" rx="4" ry="2" fill="{COPPER}"/>')
     px, py = P(177.5, 115, 13)
     out.append(f'<ellipse cx="{px:.1f}" cy="{py + 2:.1f}" rx="26" ry="11" fill="url(#gbb1-glow)"/>')
     out.append(pin(px, py - 2, 44, gid, "gbb1-bob"))
