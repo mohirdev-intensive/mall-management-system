@@ -2,6 +2,7 @@ from django.conf import settings
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils.cache import patch_vary_headers
+from django.utils.translation import gettext
 from django.views.decorators.http import require_GET
 
 from goodbuy.seo import mall_jsonld, store_jsonld
@@ -83,6 +84,34 @@ def _label_lines(name, width):
     return [first, rest]
 
 
+def _landmark_labels(plan):
+    """Names on the entrance, escalator and toilet, so people see where they come in and go up (developer
+    report 2026-12-17). Drawn by the page, not stored in the plan, so they follow the language."""
+    names = {"entrance": gettext("Kirish"), "esc": gettext("Eskalator"), "wc": gettext("Hojatxona")}
+    out = []
+    for kind, box in plan.landmarks.items():
+        if kind == "entrance":  # small door strip on the outer wall: the name goes above its arrow
+            x, y = box.cx, box.y - 22
+        else:                   # service box: the name goes under its icon
+            x, y = box.cx, box.y + box.h - 5
+        out.append({"kind": kind, "name": names.get(kind, kind), "x": _num(x), "y": _num(y)})
+    return out
+
+
+def _route(floors, floor, target):
+    """Steps from the mall entrance to the store, e.g. Kirish · 1-qavat → Eskalator → 2-qavat → Atir Dunyosi.
+
+    Not "you are here": indoors the phone does not know where the person stands (QR navigation is
+    TZ §9, phase 2), so the route starts at the entrance. Floors without an entrance are reached by escalator."""
+    if target is None:
+        return []
+    entry = next((f for f in floors if "entrance" in floormap.load(f.svg).landmarks), floors[0])
+    steps = [f"{gettext('Kirish')} · {entry.label}"]
+    if floor.pk != entry.pk:
+        steps += [gettext("Eskalator"), floor.label]
+    return steps + [target.name]
+
+
 @require_GET
 @telegram_frame
 def floor_map(request):
@@ -116,5 +145,6 @@ def floor_map(request):
     svg_open, _, svg_rest = plan.markup.partition(">")
     return render(request, "stores/map.html", {
         "floors": floors, "floor": floor, "target": target, "labels": labels,
+        "landmarks": _landmark_labels(plan), "route": _route(floors, floor, target),
         "svg_open": svg_open + ">", "svg_body": svg_rest.rsplit("</svg>", 1)[0],
     })

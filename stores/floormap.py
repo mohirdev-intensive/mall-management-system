@@ -35,6 +35,7 @@ class FloorPlan:
     markup: str            # the whole <svg>…</svg>
     view_box: str
     zones: dict            # zone id -> Zone
+    landmarks: dict        # kind ("entrance", "esc", "wc") -> Zone: what helps people find their way
 
 
 def plan_path(svg_name: str) -> Path:
@@ -51,4 +52,9 @@ def load(svg_name: str) -> FloorPlan:
         if "zone" in rect.get("class", "").split():
             z = Zone(rect.get("id"), *(float(rect.get(k)) for k in ("x", "y", "width", "height")))
             zones[z.id] = z
-    return FloorPlan(markup, root.get("viewBox"), zones)
+    landmarks = {}
+    for group in root.iter(f"{SVG_NS}g"):
+        kind, rect = group.get("data-kind"), group.find(f"{SVG_NS}rect")
+        if kind and rect is not None:
+            landmarks[kind] = Zone(kind, *(float(rect.get(k)) for k in ("x", "y", "width", "height")))
+    return FloorPlan(markup, root.get("viewBox"), zones, landmarks)

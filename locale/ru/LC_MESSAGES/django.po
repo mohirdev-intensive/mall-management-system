@@ -317,3 +317,15 @@ msgstr "Ничего не найдено"
 
 msgid "«%(q)s» bo'yicha do'kon yo'q. Kategoriyani tanlab ko'ring:"
 msgstr "По запросу «%(q)s» магазинов нет. Выберите категорию:"
+
+msgid "Kirish"
+msgstr "Вход"
+
+msgid "Eskalator"
+msgstr "Эскалатор"
+
+msgid "Hojatxona"
+msgstr "Туалет"
+
+msgid "Yo'l"
+msgstr "Маршрут"

@@ -1,4 +1,5 @@
-// Floor map: zoom (buttons, mouse wheel, two-finger pinch), pan, and start zoomed on the red store.
+// Floor map: zoom (buttons, mouse wheel, two-finger pinch) and pan. It always opens on the whole floor, the red
+// store pulsing: zooming in on the store hid the entrance and the other shops (developer report 2026-12-17).
 // Without JavaScript the map still works: every zone is a link to its store card.
 (function () {
   var wrap = document.getElementById("map");
@@ -50,17 +51,6 @@
     controlIconsEnabled: false, dblClickZoomEnabled: false, mouseWheelZoomEnabled: true,
     minZoom: 1, maxZoom: 5, fit: true, center: true, customEventsHandler: pinch
   });
-
-  function focus(cx, cy, scale) {
-    pz.zoom(scale);
-    var s = pz.getSizes();
-    pz.pan({ x: s.width / 2 - cx * s.realZoom, y: s.height / 2 - cy * s.realZoom });
-  }
-  var target = wrap.dataset.target && svg.querySelector("#" + CSS.escape(wrap.dataset.target));
-  if (target) {
-    focus(+target.getAttribute("x") + target.getAttribute("width") / 2,
-          +target.getAttribute("y") + target.getAttribute("height") / 2, 2);
-  }
 
   var btns = wrap.querySelector(".zoom-btns");
   btns.hidden = false;

@@ -31,6 +31,7 @@
       <text x="{{ l.cx }}" y="{{ l.text_y }}" text-anchor="middle">{% for line in l.lines %}<tspan x="{{ l.cx }}" dy="{% if forloop.first %}0{% else %}13{% endif %}">{{ line }}</tspan>{% endfor %}</text>
     </a>
   {% endfor %}
+  {% for m in landmarks %}<text class="lm lm-{{ m.kind }}" x="{{ m.x }}" y="{{ m.y }}" text-anchor="middle">{{ m.name }}</text>{% endfor %}
   </g>
   </svg>
   <div class="zoom-btns" hidden>
@@ -47,6 +48,7 @@
     <span class="txt"><b>{{ target.name }}</b><small>{{ floor.label }} · {% translate "qizil bilan belgilangan" %}</small></span>
     <em>{% translate "Kartochka ›" %}</em>
   </a>
+  <ol class="route" aria-label="{% translate "Yo'l" %}">{% for step in route %}<li>{{ step }}</li>{% endfor %}</ol>
   {% else %}
   <p class="hint">{% translate "Do'konni bosing — kartochkasi ochiladi. Ikki barmoq bilan kattalashtiring." %}</p>
   {% endif %}

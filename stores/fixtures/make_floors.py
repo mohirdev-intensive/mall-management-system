@@ -40,7 +40,8 @@ def service(kind, x, y, w, h):
         glyph = (f'<circle cx="{cx - 7}" cy="{cy - 9}" r="3"/><circle cx="{cx + 7}" cy="{cy - 9}" r="3"/>'
                  f'<path d="M{cx - 7} {cy - 4}v12M{cx + 7} {cy - 4}l-4 9h8z" stroke-width="2.4" stroke-linecap="round"/>')
         label = "Hojatxona"
-    return (f'<g class="svc" aria-label="{label}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/>'
+    # data-kind: the map page puts a translated name on it (stores/floormap.py landmarks)
+    return (f'<g class="svc" data-kind="{kind}" aria-label="{label}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8"/>'
             f'<g class="svc-ic">{glyph}</g></g>')
 
 
@@ -55,7 +56,7 @@ def floor_svg(n, plan):
         parts.append(service(*s))
     if plan["entrance"]:
         x, y, w = plan["entrance"]
-        parts.append(f'<g class="entrance"><rect x="{x}" y="{y - 4}" width="{w}" height="12" rx="3"/>'
+        parts.append(f'<g class="entrance" data-kind="entrance" aria-label="Kirish"><rect x="{x}" y="{y - 4}" width="{w}" height="12" rx="3"/>'
                      f'<path d="M{x + w / 2} {y - 22}v14m-6 -6l6 6 6 -6" fill="none" stroke-width="2.2" '
                      f'stroke-linecap="round" stroke-linejoin="round"/></g>')
     parts.append("</svg>")

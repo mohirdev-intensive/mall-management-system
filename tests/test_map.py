@@ -72,3 +72,34 @@ class MapPageTests(TestCase):
 
     def test_map_can_be_framed_by_telegram(self):
         self.assertIn("frame-ancestors", self.client.get("/map/")["Content-Security-Policy"])
+
+
+class WayfindingTests(TestCase):
+    """Developer report 2026-12-17: from a store card the map must show where to come in and go up, not only
+    the store. No "you are here": indoors the phone does not know the position (QR navigation is TZ phase 2)."""
+    fixtures = ["demo"]
+
+    def test_plans_mark_entrance_and_escalator(self):
+        first = floormap.load("floors/floor-1.svg").landmarks
+        self.assertEqual({"entrance", "esc", "wc"}, set(first))
+        self.assertNotIn("entrance", floormap.load("floors/floor-2.svg").landmarks)  # floor 2 is reached by escalator
+
+    def test_landmarks_are_named_in_the_page_language(self):
+        uz = self.client.get("/map/", {"floor": "1"}).content.decode()
+        self.assertRegex(uz, r'<text class="lm lm-entrance"[^>]*>Kirish</text>')
+        self.assertRegex(uz, r'<text class="lm lm-esc"[^>]*>Eskalator</text>')
+        ru = self.client.get("/ru/map/", {"floor": "1"}).content.decode()
+        self.assertRegex(ru, r'<text class="lm lm-entrance"[^>]*>Вход</text>')
+
+    def test_route_to_a_second_floor_store_goes_by_escalator(self):
+        html = self.client.get("/map/", {"store": "sport-step"}).content.decode()
+        self.assertRegex(html, r'<ol class="route"[^>]*><li>Kirish · 1-qavat</li><li>Eskalator</li>'
+                               r'<li>2-qavat</li><li>Sport Step</li></ol>')
+
+    def test_route_on_the_entrance_floor_has_no_escalator(self):
+        store = Store.objects.filter(floor__number=1).first()
+        html = self.client.get("/map/", {"store": store.slug}).content.decode()
+        self.assertIn(f"<li>Kirish · 1-qavat</li><li>{store.name}</li></ol>", html)
+
+    def test_no_route_without_a_store(self):
+        self.assertNotIn('class="route"', self.client.get("/map/").content.decode())
