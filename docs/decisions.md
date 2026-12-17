@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — SEO (F10): Django sitemaps with hreflang, absolute addresses from SITE_URL, JSON-LD built in Python, one JPEG preview image
+Why: `django.contrib.sitemaps` with `i18n`, `alternates` and `x_default` writes both language versions and their hreflang twins itself (tested), so the 2-5 choice of language-in-URL pays off here. Every absolute address (sitemap, canonical, og:image, JSON-LD) comes from `SITE_URL`, not the Host header, same rule as the store share link. JSON-LD is built as a dict and escaped like `json_script`, so a "</script>" typed in the admin stays data (test). Preview image: one 1200x630 JPEG (156 KB) cut from the hero photo, because link previews read JPEG everywhere and WebP is not certain. Canonical drops the query: `/stores/?q=obuv` and `/map/?store=x` are views of one page.
+Rejected: a hand-written sitemap template (easy to break the hreflang XML); `django.contrib.sites` (one more table for one domain we already have in SITE_URL); og:title/og:description (Django cannot render the title block twice; previews fall back to `<title>` and the description); a per-store preview image (store photos are WebP).
+Revisit when: the mall gets its own photos (per-store JPEG previews) or real address data (JSON-LD then from the database, Stage 3).
+
 ## 2026-12-17 — No Uzbek Cyrillic interface: Uzbek Latin + Russian only, Cyrillic only in search (final); supersedes "the client decides in OPEN_QUESTIONS #28" in the languages entry below
 Why: the developer decided (2026-12-17): the interface stays in Uzbek and Russian, Cyrillic only has to work in search, which tests already cover ("кийим" = "kiyim"). This matches the TZ wording (§6, II.5, "икки тил"), so there is nothing to ask the client; open question #28 was removed before it was sent anywhere.
 Rejected: keeping #28 open for the client (the TZ already answers it).

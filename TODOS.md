@@ -1,9 +1,8 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-5 done; CI gates Render deploys. 2-5: Uzbek + Russian on site and bot (TZ asks two languages; no Cyrillic interface, developer 2026-12-17).
-Next: push 2-5 and check /ru/ live and the bot in Russian; then 2-6 SEO (sitemap, hreflang for the two languages).
+Phase 4, Stage 2 (0.2.0): 2-1…2-6 done (2-6 SEO: sitemap, robots, hreflang, JSON-LD), not yet pushed.
+Next: commit + push 2-6, open /sitemap.xml and /robots.txt live, check /ru/ and the bot in Russian; then 2-7/2-8 Lighthouse and release 0.2.0.
 
 ## Open
-- [ ] Stage 2-6: SEO: sitemap.xml, robots.txt, per-page title and description (F10)
 - [ ] Stage 2-7/2-8: live check, Lighthouse, release 0.2.0
 - [ ] Check the v0.1.0 GitHub Release (repo is private, the developer was signed in with another account)
 - [ ] Stage 1a: favicon from docs/design/icon.svg; bot avatar PNG (640x640) from it for BotFather
@@ -18,6 +17,7 @@ Next: push 2-5 and check /ru/ live and the bot in Russian; then 2-6 SEO (sitemap
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 2-6: SEO — robots.txt, sitemap.xml (both languages, hreflang, store lastmod), canonical without query, hreflang links, og:image JPEG, JSON-LD ShoppingCenter + Store; addresses from SITE_URL, 12 tests (0.2.0)
 - [x] Stage 2-5: languages — Uzbek Latin + Russian interface on site and bot (/ru/ prefix, gettext, BotChat), Cyrillic in search; i18n check in CI (0.2.0)
 - [x] CI: GitHub Actions runs makemigrations --check and tests on PostgreSQL 17, first run green; Render Auto-Deploy "After CI Checks Pass" (developer set it in the Dashboard; render.yaml checksPass) (0.2.0)
 - [x] Stage 2-4: Mini App initData signature check (bot/webapp.py), /tg/auth/ puts the Telegram user id in the session, CSRF on, 1 h window, rate limit 60/min in a DB cache, independent review fixed, 24 tests (0.2.0)

@@ -21,7 +21,7 @@
 - **Muqobil:** cookie'da til (iframe'da ishlamaydi); kirill interfeysi transliteratsiya bilan (TZ so'ramagan, OPEN_QUESTIONS #28); `django-modeltranslation` (4 ta modelga ortiqcha kutubxona).
 - **TZ bilan solishtirish saboqi:** PRD "3 til" degan edi, TZ esa "ikki til, kirill — qidiruvda" deydi. Har bosqichdan oldin buyurtmachining aynan so'zlarini qayta o'qish kerak.
 - **Tekshiruv savoli:** Rus tilida "Hozircha aksiya yo'q" degan yangi yozuvni shablonga qo'shdingiz, lekin `.po` ga tarjima yozmadingiz. Rus foydalanuvchisi nimani ko'radi va CI nima qiladi?
-- **Holat:** needs review
+- **Holat:** understood (qisman) — 2026-12-17: `tushuntir` dan keyingi savolga (bot tilini nima belgilaydi) to'g'ri javob berdi: chatda tanlangan til (`BotChat`) Telegram `language_code` dan ustun. Yozuvdagi asosiy savol (`.po` da tarjima unutilsa) hali so'ralmagan.
 
 ## 2026-12-16 — CI: testlar o'tmasa deploy chiqmasin (GitHub Actions + Render checksPass)
 - **Faza / stage:** Faza 4, Stage 2 (`.github/workflows/ci.yml`, `render.yaml`)
@@ -244,3 +244,11 @@
 - **Tekshiruv savoli:** Agar ertaga sayt Render'dan Cloudflare + boshqa hostingga ko'chsa, `client_ip` dagi raqam nega o'zgarishi mumkin va buni qanday tekshirasiz?
 - **Holat:** needs review
 
+
+## 2026-12-17 — SEO: sitemap, hreflang, canonical va structured data (JSON-LD)
+- **Faza / stage:** Faza 4, Stage 2-6 (`goodbuy/seo.py`, `templates/base.html`, `tests/test_seo.py`)
+- **Qaror / vaziyat:** `/robots.txt` qidiruv robotlariga admin va `/bot/` ni chetlab o'tishni aytadi va sitemap manzilini beradi. `/sitemap.xml` har sahifani ikki tilda ro'yxatlaydi, har birida "ruscha nusxasi mana bu" (`hreflang`). Har sahifa `<head>` ida: `canonical` (so'rov parametrisiz asosiy manzil), `hreflang` havolalari, `og:image`. Bosh sahifada savdo markazi, do'kon sahifasida do'kon haqida JSON-LD (schema.org): nom, telefon, ish vaqti, qaysi markaz ichida.
+- **Nega:** Google sahifani o'qiydi, lekin "bu do'kon, soat 10 dan ochiq" ekanini matndan taxmin qiladi; JSON-LD buni aniq ma'lumot sifatida beradi (qidiruvda ish vaqti chiqishi mumkin). `canonical` bo'lmasa `/stores/?q=obuv` va `/stores/?q=kiyim` alohida "dublikat" sahifa bo'lib qoladi. `hreflang` bo'lmasa Google ruscha va o'zbekcha sahifani bir-birining nusxasi deb o'ylaydi. Manzillar `SITE_URL` dan, chunki Host sarlavhasini har kim soxtalashtira oladi.
+- **Muqobil:** sitemap'ni qo'lda XML shablonda yozish (hreflang formatida xato qilish oson); JSON-LD ni shablonda `{{ }}` bilan yozish (do'kon tavsifidagi `"` yoki `</script>` JSON'ni buzadi — shuning uchun Python'da `json.dumps` + escape).
+- **Tekshiruv savoli:** `/stores/?q=obuv` sahifasining `canonical` manzili qanday va nega Google uchun bu muhim?
+- **Holat:** needs review — 2026-12-17: JSON-LD escape savoliga to'g'ri javob, lekin tushuntirish matni deyarli so'zma-so'z takrorlandi; o'z so'zlari bilan qayta so'rash kerak (masalan: escape bo'lmasa brauzer `</script>` ni ko'rib nima qiladi?). Canonical savoli hali so'ralmagan.

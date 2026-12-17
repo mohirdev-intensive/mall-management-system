@@ -87,7 +87,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 - **F7:** tugash sanasi o'tgan aksiya saytda ham, botda ham ko'rinmaydi.
 - **F8:** har bir menyu bandi javob beradi; do'kon natijasida "Xaritada ko'rish" ishlaydi.
 - **F9:** "кийим" va "kiyim" bir xil natija beradi; tilni almashtirganda sahifa shu tilda qoladi; botda tanlangan til eslab qolinadi.
-- **F10:** `sitemap.xml` ochiladi; har bir do'kon sahifasining o'z sarlavhasi va tavsifi bor.
+- **F10:** `sitemap.xml` ochiladi; har bir do'kon sahifasining o'z sarlavhasi va tavsifi bor. **ASSUMPTION** (dasturchi taklifi, TZ so'ramagan): Telegram'da ulashilgan havola rasm bilan chiqishi uchun `og:image` (1200x630 JPEG) qo'shildi; structured data (JSON-LD) dagi manzil va telefon demo (`stores/mall.py`).
 - **F11:** admin yangi do'kon qo'shib, xaritadagi zonaga bog'laydi → do'kon darhol saytda va botda ko'rinadi.
 - **F12:** parolsiz yoki noto'g'ri parol bilan admin sahifalariga kirib bo'lmaydi.
 - **F14:** har bir o'zgarish jurnalda: kim, qachon, nima.
