@@ -1,6 +1,6 @@
 ## Now
-Phase 4, Stage 3 (0.3.0): 3-1 admin done, plus one free unit per floor ("Ijaraga" on the map) so a new store can be added; committed, not pushed.
-Next: push (developer), then 3-2 login rate limit. Cloudinary is unavailable in Uzbekistan (OPEN_QUESTIONS #30), research before 3-6.
+Phase 4, Stage 3 (0.3.0): 3-2 admin login rate limit written, independently reviewed, review fixes applied; pushed.
+Next: 3-3 audit log. Cloudinary is unavailable in Uzbekistan (OPEN_QUESTIONS #30), research before 3-6.
 
 ## Open
 - [ ] 3-6: research image storage that works from Uzbekistan instead of Cloudinary (OPEN_QUESTIONS #30)
@@ -16,6 +16,7 @@ Next: push (developer), then 3-2 login rate limit. Cloudinary is unavailable in 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 3-2: admin login rate limit — 5 failures per address+username, 20 per address, 15 min, 429 page, right password still refused while blocked; fixed `hit()` window (cache.incr reset it to 300 s); independent review: NFKC username key, MAX_ENTRIES 100 000, receivers in AppConfig.ready (0.3.0)
 - [x] Free units on the floor plans: f1-a8 (floor 1 top row now 5 units) and f2-b8 (f2-b5 split), shown as "Ijaraga" / "Сдаётся", not a link; hidden stores keep their unit; checked at 360 px and on a laptop (0.3.0)
 - [x] Stage 3-1: admin — zone chosen from a list of free zones grouped by floor, Store.clean() checks the zone is on its floor's plan, Uzbek admin header, F12 tests (anonymous / non-staff / wrong password), F11 add-store test; 219 tests (0.3.0)
 - [x] Developer created the GitHub Release for v0.2.0 (0.2.0)

@@ -69,7 +69,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 - [ ] Admin rasmlari Cloudinary ga — **Cloudinary O'zbekistonda ishlamaydi** (OPEN_QUESTIONS #30), muqobil 3-6 da tadqiq qilinadi
 - [ ] Audit: `LogEntry` admin da ko'rinadi (F14)
 - [ ] Event yozish (qidiruv, kartochka, aksiya, aloqa) + kunlik hisobot sahifasi (F15)
-- [ ] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17)
+- [ ] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17) — 3-2: login rate limit bajarildi (manzil+login 5, manzil 20, 15 daq., 429)
 - [ ] Mustaqil review: auth, webhook, initData (AGENTS.md §7)
 - [ ] F13a (oxirgi, zaxira): ijarachi Telegram ID ↔ do'kon; botda aksiya yuborish → "kutilmoqda" → admin tasdiqlaydi
 **Testlar:** bog'lanmagan foydalanuvchi aksiya yubora olmaydi; tasdiqlanmagan aksiya ko'rinmaydi; staff bo'lmagan foydalanuvchi admin ga kira olmaydi; ko'p urinish bloklanadi; event yoziladi; hisobot to'g'ri sanaydi.
