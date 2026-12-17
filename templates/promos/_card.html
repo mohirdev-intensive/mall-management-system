@@ -1,0 +1,13 @@
+{% load static i18n promos_tags %}{# one promotion as a big card with a sticker and a time bar: laptop home page (design C) #}
+<li><a class="pcard" href="{% url 'promos' %}#p{{ p.pk }}">
+  <span class="pcard-img">{% if p.photo %}<img src="{% static p.photo %}" width="720" height="450" loading="lazy" decoding="async" alt="">{% endif %}</span>
+  <span class="sticker" aria-hidden="true">{% if p.badge %}{{ p.badge }}{% else %}{% include "promos/_tag.svg" %}{% endif %}</span>
+  <span class="pcard-tx">
+    <small>{% if p.store %}{{ p.store.name }} · {{ p.store.floor.label }}{% else %}{% translate "Savdo markazi" %}{% endif %}</small>
+    <b>{{ p.title }}</b>
+    {% if p.conditions %}<span class="cond">{{ p.conditions|truncatechars:90 }}</span>{% endif %}
+    <span class="tbar" aria-hidden="true"><i style="width: {{ p.progress }}%"></i></span>
+    <span class="tfoot">{% with left=p.ends_at|days_left %}<span>{% if left == 0 %}{% translate "bugun tugaydi" %}{% else %}{% blocktranslate count counter=left %}{{ counter }} kun qoldi{% plural %}{{ counter }} kun qoldi{% endblocktranslate %}{% endif %}</span>{% endwith %}
+      <span>{% with date=p.ends_at|localdate:"full" %}{% blocktranslate %}{{ date }}gacha{% endblocktranslate %}{% endwith %}</span></span>
+  </span>
+</a></li>

@@ -30,11 +30,16 @@ def health(request):
 @require_GET
 @telegram_frame
 def home(request):
+    running = list(Promotion.objects.current().select_related("store__category", "store__floor"))
+    # laptop (design C): a mall-wide promotion goes into the big band with a countdown, store ones into cards
+    featured = next((p for p in running if p.is_mall_wide), None)
     return render(request, "stores/home.html", {
         "mall": mall_info(), "open_now": is_open(MALL["opens_at"], MALL["closes_at"]), "jsonld": mall_jsonld(),
         "categories": Category.objects.all(),
         # F7: three running promotions, the one ending soonest first; the block is hidden when there are none
-        "promos": Promotion.objects.current().select_related("store__category", "store__floor")[:3],
+        "promos": running[:3],
+        "featured": featured, "featured_left": featured.time_left() if featured else None,
+        "promo_cards": [p for p in running if p is not featured][:4],
     })
 
 
@@ -68,7 +73,26 @@ def store_detail(request, slug):
     share_url = settings.SITE_URL + store.get_absolute_url()
     promos = store.promotions.current().select_related("store__category", "store__floor")
     return render(request, "stores/detail.html", {"store": store, "open_now": store.is_open(), "share_url": share_url,
-                                                  "promos": promos, "jsonld": store_jsonld(store)})
+                                                  "promos": promos, "jsonld": store_jsonld(store),
+                                                  "photos": _photos(store), "similar": _similar(store)})
+
+
+def _photos(store):
+    """Pictures for the store page strip: its own photo and its category's, without repeats.
+    DEMO: real stores get 3–5 photos each when the admin can upload them (0.3.0)."""
+    out = []
+    for path in (store.photo, store.category.photo):
+        if path and path not in out:
+            out.append(path)
+    return out
+
+
+def _similar(store, limit=4):
+    """Same category first, then the same floor (like big mall sites' "similar stores")."""
+    others = Store.objects.active().exclude(pk=store.pk).select_related("category", "floor")
+    same_cat = list(others.filter(category=store.category)[:limit])
+    rest = others.filter(floor=store.floor).exclude(pk__in=[s.pk for s in same_cat])
+    return same_cat + list(rest[:limit - len(same_cat)])
 
 
 def _num(value):

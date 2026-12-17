@@ -9,7 +9,7 @@
   <h1>{{ store.name }}</h1>
 </header>
 
-{# laptop: photo on the left, the card on the right (CSS .store-cols) #}
+{# laptop (design C): a wide cover photo, the card floats over its lower edge (CSS .store-cols) #}
 <div class="store-cols">
 {# own demo photo, else the category's photo, else the icon; uploads come with the admin in 0.3.0 #}
 {% if store.cover %}
@@ -50,4 +50,24 @@
   </div>
 </div>
 </div>
+
+{% if photos|length > 1 %}
+<section class="wide spad">
+  <h2 class="h2">{% translate "Foto" %}</h2>
+  <div class="strip">{% for ph in photos %}<span><img src="{% static ph %}" width="720" height="450" loading="lazy" decoding="async" alt="{{ store.name }}"></span>{% endfor %}</div>
+</section>
+{% endif %}
+{% if similar %}
+<section class="wide spad">
+  <h2 class="h2 h2-link">{% translate "O'xshash va yaqin do'konlar" %} <a href="{% url 'catalog' %}?category={{ store.category.slug }}">{% translate "Barchasi →" %}</a></h2>
+  <ul class="near">
+    {% for s in similar %}
+    <li><a class="near-card" href="{{ s.get_absolute_url }}">
+        <span class="ph">{% if s.cover %}<img src="{% static s.cover %}" width="720" height="450" loading="lazy" decoding="async" alt="">{% else %}{% icon s.category.icon 40 %}{% endif %}</span>
+        <span class="t"><b>{{ s.name }}</b><small>{{ s.category.name }}</small></span></a>
+      <span class="cardfoot"><span class="floor">{{ s.floor.label }}</span><a class="onmap" href="{% url 'map' %}?store={{ s.slug }}">{% translate "Xaritada →" %}</a></span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endblock %}

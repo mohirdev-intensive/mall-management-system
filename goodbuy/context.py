@@ -4,8 +4,11 @@ from django.utils.translation import get_language
 
 
 def site(request):
-    """Values every template may use."""
-    return {"APP_VERSION": settings.APP_VERSION}
+    """Values every template may use. MALL / MALL_OPEN feed the laptop info strip and footer (no database)."""
+    from stores.hours import is_open  # late import: stores imports settings-dependent modules
+    from stores.mall import MALL, mall_info
+    return {"APP_VERSION": settings.APP_VERSION, "MALL": mall_info(),
+            "MALL_OPEN": is_open(MALL["opens_at"], MALL["closes_at"])}
 
 
 def languages(request):

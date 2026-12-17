@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}GoodBuy — Find It. Love It. Buy It.{% endblock %}</title>
   <meta name="description" content="{% block description %}{% translate "GoodBuy savdo markazi: do'konlar, qavat xaritasi va aksiyalar." %}{% endblock %}">
-  <meta name="theme-color" content="#1D3B63">
+  <meta name="theme-color" content="#F8F3EF">
   {% comment %}F10: one address per page and language, the other language's twin, previews in Telegram and
   elsewhere (no og:title/og:description: previews fall back to <title> and the description above).{% endcomment %}
   <link rel="canonical" href="{{ canonical_url }}">
@@ -27,6 +27,34 @@
   {% block head %}{% endblock %}
 </head>
 <body>
+  {% url 'home' as home_url %}{% url 'catalog' as catalog_url %}{% url 'promos' as promos_url %}{% url 'map' as map_url %}
+  {% with here=request.resolver_match.url_name %}
+  {% comment %}Laptop only (.wide, 1024 px+): info strip and site menu, like the big malls' sites. Phones and the
+  Telegram Mini App keep the compact layout with the back button.{% endcomment %}
+  <div class="ticker wide"><div class="wrap">
+    {% if MALL_OPEN %}<span class="open">● {% translate "Hozir ochiq" %}</span>{% else %}<span class="closed">● {% translate "Hozir yopiq" %}</span>{% endif %}
+    <span>{% translate "Har kuni" %} <b>{{ MALL.opens_at|time:"H:i" }}–{{ MALL.closes_at|time:"H:i" }}</b></span>
+    <span>{{ MALL.address }}</span>
+    <span class="r">{% translate "Ma'lumot uchun" %}: <a href="tel:{{ MALL.phone|cut:' ' }}"><b>{{ MALL.phone }}</b></a></span>
+  </div></div>
+  <header class="site wide"><div class="wrap">
+    <a class="brand" href="{{ home_url }}"><img src="{% static 'img/icon.svg' %}" width="34" height="34" alt="">GoodBuy</a>
+    <nav class="menu" aria-label="{% translate "Bo'limlar" %}">
+      <a href="{{ home_url }}"{% if here == 'home' %} aria-current="page"{% endif %}>{% translate "Bosh sahifa" %}</a>
+      <a href="{{ catalog_url }}"{% if here == 'catalog' or here == 'store_detail' %} aria-current="page"{% endif %}>{% translate "Do'konlar" %}</a>
+      <a href="{{ promos_url }}"{% if here == 'promos' %} aria-current="page"{% endif %}>{% translate "Aksiyalar" %}</a>
+      <a href="{{ map_url }}"{% if here == 'map' %} aria-current="page"{% endif %}>{% translate "Qavat xaritasi" %}</a>
+    </nav>
+    <form class="hsearch" role="search" action="{{ catalog_url }}" method="get">
+      <label class="sr" for="hq">{% translate "Do'kon yoki mahsulot" %}</label>
+      <input id="hq" type="search" name="q" maxlength="60" placeholder="{% translate "Qidirish…" %}">
+    </form>
+    <nav class="hlang" aria-label="Til / Язык">
+      {% for l in lang_links %}<a href="{{ l.url }}" hreflang="{{ l.code }}" lang="{{ l.code }}" title="{{ l.name }}"
+        {% if l.on %}class="on" aria-current="true"{% endif %}>{{ l.label }}</a>{% endfor %}
+    </nav>
+  </div></header>
+  {% endwith %}
   <main class="page">
     {# F9: the same page in the other language; the language lives in the URL (/ru/...) #}
     <nav class="lang" aria-label="Til / Язык">
@@ -35,5 +63,15 @@
     </nav>
     {% block content %}{% endblock %}
   </main>
+  <footer class="site-foot wide"><div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="{{ home_url }}"><img src="{% static 'img/icon.svg' %}" width="30" height="30" alt="">GoodBuy</a>
+        <p>{% translate "Bir joyda — hammasi" %}. {% blocktranslate with floors=MALL.floors stores=MALL.stores %}{{ floors }} qavat · {{ stores }} do'kon{% endblocktranslate %}</p>
+        <p><a href="https://t.me/{{ MALL.bot }}" target="_blank" rel="noopener">Telegram: @{{ MALL.bot }}</a></p></div>
+      <div><b>{% translate "Tashrif buyuruvchilarga" %}</b><a href="{{ map_url }}">{% translate "Qavat xaritasi" %}</a><a href="{{ promos_url }}">{% translate "Aksiyalar" %}</a><a href="{{ catalog_url }}">{% translate "Barcha do'konlar" %}</a></div>
+      <div><b>{% translate "Aloqa" %}</b><a href="tel:{{ MALL.phone|cut:' ' }}">{{ MALL.phone }}</a><span>{{ MALL.address }}</span><span>{% translate "Har kuni" %} {{ MALL.opens_at|time:"H:i" }}–{{ MALL.closes_at|time:"H:i" }}</span></div>
+    </div>
+    <p class="fnote">{% translate "Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — Unsplash" %} · v{{ APP_VERSION }}</p>
+  </div></footer>
 </body>
 </html>

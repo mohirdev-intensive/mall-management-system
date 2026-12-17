@@ -61,16 +61,18 @@ class StoreDetailTests(TestCase):
 
     def test_call_link(self):
         """PRD F4: tapping the phone starts a call; spaces are removed for the tel: link."""
-        self.assertContains(self.client.get("/stores/nova-shoes/"), 'href="tel:+998710000101"')
+        self.assertContains(self.client.get("/stores/nova-shoes/"), 'class="act" href="tel:+998710000101"')
 
     def test_telegram_link(self):
-        self.assertContains(self.client.get("/stores/nova-shoes/"), 'href="https://t.me/GoodBuyMallBot"')
+        # the store's own button; the footer links to the mall bot too, so match the button class
+        self.assertContains(self.client.get("/stores/nova-shoes/"), 'class="act" href="https://t.me/GoodBuyMallBot"')
 
     def test_buttons_hidden_without_contacts(self):
         Store.objects.filter(slug="nova-shoes").update(phone="", telegram="")
         html = self.client.get("/stores/nova-shoes/").content.decode()
-        self.assertNotIn("tel:", html)
-        self.assertNotIn("t.me/", html)
+        # the store's buttons are gone; the mall's phone and bot stay in the laptop header and footer
+        self.assertNotIn('class="act" href="tel:', html)
+        self.assertNotIn('class="act" href="https://t.me/', html)
         self.assertIn("data-share", html)  # sharing works without contacts
 
     @override_settings(SITE_URL="https://goodbuy.example")

@@ -329,3 +329,54 @@ msgstr "Туалет"
 
 msgid "Yo'l"
 msgstr "Маршрут"
+
+msgid "Har kuni"
+msgstr "Ежедневно"
+
+msgid "Ma'lumot uchun"
+msgstr "Справки"
+
+msgid "Bo'limlar"
+msgstr "Разделы"
+
+msgid "Qidirish…"
+msgstr "Поиск…"
+
+msgid "Tashrif buyuruvchilarga"
+msgstr "Посетителям"
+
+msgid "Barcha do'konlar"
+msgstr "Все магазины"
+
+msgid "Foto"
+msgstr "Фото"
+
+msgid "O'xshash va yaqin do'konlar"
+msgstr "Похожие и соседние магазины"
+
+msgid "Xaritada →"
+msgstr "На карте →"
+
+msgid "Qidirish"
+msgstr "Найти"
+
+msgid "Savdo markazi · butun bino"
+msgstr "Торговый центр · всё здание"
+
+msgid "Tugashiga qoldi"
+msgstr "До конца осталось"
+
+msgid "kun"
+msgstr "дн."
+
+msgid "soat"
+msgstr "ч"
+
+msgid "daqiqa"
+msgstr "мин"
+
+msgid "Batafsil →"
+msgstr "Подробнее →"
+
+msgid "Do'konlardagi aksiyalar"
+msgstr "Акции магазинов"

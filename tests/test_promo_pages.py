@@ -108,3 +108,48 @@ class DateFilterTests(SimpleTestCase):
         now = datetime(2026, 12, 20, 10, 0, tzinfo=TZ)
         self.assertEqual(days_left(datetime(2026, 12, 20, 23, 59, tzinfo=TZ), now), 0)
         self.assertEqual(days_left(datetime(2026, 12, 23, 0, 1, tzinfo=TZ), now), 3)
+
+
+class DesignCTests(TestCase):
+    """Laptop design C (2026-12-17): promotion band with a countdown, promotion cards, store photos, similar stores."""
+    fixtures = ["demo"]
+
+    def test_badge_only_from_a_percent_in_the_title(self):
+        # the round sticker shows a number only when the admin wrote one; never an invented discount
+        self.assertEqual(Promotion(title_uz="Krossovkalarga −20%").badge, "−20%")
+        self.assertEqual(Promotion(title_uz="Hammasiga -15 %").badge, "−15%")
+        self.assertIsNone(Promotion(title_uz="Yangi kolleksiya").badge)
+
+    def test_progress_and_time_left(self):
+        now = timezone.now()
+        p = Promotion(starts_at=now - timedelta(days=1), ends_at=now + timedelta(days=3, hours=2, minutes=5))
+        self.assertEqual(p.progress(now), 24)  # 1 day of 4 days 2 h 5 min
+        self.assertEqual(p.time_left(now), (3, 2, 5))
+        self.assertEqual(Promotion(starts_at=now - timedelta(days=2), ends_at=now - timedelta(days=1)).time_left(now),
+                         (0, 0, 0))
+
+    def test_home_band_is_the_mall_promo_and_cards_are_the_others(self):
+        nova = Store.objects.get(slug="nova-shoes")
+        mall = make("Yarmarka")
+        shop = make("Nova −30%", nova)
+        r = self.client.get("/")
+        self.assertEqual(r.context["featured"], mall)
+        self.assertEqual(r.context["promo_cards"], [shop])
+        self.assertContains(r, 'class="band wide"')
+        self.assertContains(r, "−30%")
+
+    def test_no_band_without_a_mall_promo(self):
+        make("Nova only", Store.objects.get(slug="nova-shoes"))
+        r = self.client.get("/")
+        self.assertIsNone(r.context["featured"])
+        self.assertNotContains(r, 'class="band wide"')
+
+    def test_store_page_similar_stores_exclude_itself_and_hidden_ones(self):
+        nova = Store.objects.get(slug="nova-shoes")
+        r = self.client.get(nova.get_absolute_url())
+        similar = r.context["similar"]
+        self.assertTrue(similar)
+        self.assertNotIn(nova, similar)
+        self.assertTrue(all(s.is_active for s in similar))
+        self.assertLessEqual(len(similar), 4)
+        self.assertEqual(similar[0].category_id, nova.category_id)

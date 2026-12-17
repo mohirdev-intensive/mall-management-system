@@ -3,6 +3,8 @@
 A promotion is visible only while starts_at <= now <= ends_at. There is no job that switches
 expired ones off: every query filters by the current time (PromotionQuerySet.current).
 """
+import re
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
@@ -69,3 +71,26 @@ class Promotion(models.Model):
         if self.image:
             return self.image
         return self.store.cover if self.store_id else None
+
+    @property
+    def badge(self):
+        """The discount written in the title, for the round sticker: "Krossovkalarga −20%" -> "−20%".
+        None when the title has no percent; the sticker then shows the tag icon (no invented number)."""
+        m = DISCOUNT.search(self.title)
+        return f"−{m.group(1)}%" if m else None
+
+    def progress(self, now=None):
+        """Share of the promotion's time already gone, 0–100: the bar under a promotion card."""
+        now = now or timezone.now()
+        total = (self.ends_at - self.starts_at).total_seconds()
+        done = (now - self.starts_at).total_seconds()
+        return max(0, min(100, round(100 * done / total))) if total > 0 else 100
+
+    def time_left(self, now=None):
+        """(days, hours, minutes) until the end, for the countdown of the featured promotion."""
+        seconds = max(0, int((self.ends_at - (now or timezone.now())).total_seconds()))
+        days, rest = divmod(seconds, 86400)
+        return days, rest // 3600, rest % 3600 // 60
+
+
+DISCOUNT = re.compile(r"[−–-]\s?(\d{1,2})\s?%")
