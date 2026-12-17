@@ -252,3 +252,4 @@
 - **Muqobil:** sitemap'ni qo'lda XML shablonda yozish (hreflang formatida xato qilish oson); JSON-LD ni shablonda `{{ }}` bilan yozish (do'kon tavsifidagi `"` yoki `</script>` JSON'ni buzadi — shuning uchun Python'da `json.dumps` + escape).
 - **Tekshiruv savoli:** `/stores/?q=obuv` sahifasining `canonical` manzili qanday va nega Google uchun bu muhim?
 - **Holat:** needs review — 2026-12-17: JSON-LD escape savoliga to'g'ri javob, lekin tushuntirish matni deyarli so'zma-so'z takrorlandi; o'z so'zlari bilan qayta so'rash kerak (masalan: escape bo'lmasa brauzer `</script>` ni ko'rib nima qiladi?). Canonical savoli hali so'ralmagan.
+  **understood** (JSON-LD escape qismi) — 2026-12-17 17:13: o'z so'zlari bilan to'g'ri tushuntirdi: HTML parser `<script>` ichida JSON/JS ni tushunmaydi, qo'shtirnoqqa qaramay faqat `</script>` harflarini qidiradi; `\u003C` bo'lsa u harflar yo'q, skript tugamaydi. Canonical savoli hali so'ralmagan.
