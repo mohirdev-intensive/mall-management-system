@@ -277,4 +277,4 @@
 - **Nega:** Rang o'zgaruvchida bo'lgani uchun 300 qator CSS'ni tegmasdan butun sayt rangi 20 qatorda o'zgardi. Kontrast (WCAG): oddiy matn fon bilan kamida 4.5:1 bo'lishi kerak, aks holda ko'zi zaif odam va quyoshda telefon ekranida o'qib bo'lmaydi; har rang juftligi skript bilan o'lchandi. Aksiya stikerida "−20%" faqat admin sarlavhaga yozgan bo'lsa chiqadi — biz raqam o'ylab topmaymiz.
 - **Muqobil:** har sahifa uchun alohida desktop shablon (ikki nusxa — bittasi albatta eskiradi); rangni har joyda qo'lda almashtirish.
 - **Tekshiruv savoli:** Nega City Mall'ning mis rangini aynan olmay, to'qroq qildik?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-17 20:02: "ularning rangi fonda yaxshi o'qilmaydi" — to'g'ri, mohiyati shu. Keyingi safar o'lchovini ham ayting: matn fon bilan kamida 4.5:1 kontrastda bo'lishi kerak (WCAG).

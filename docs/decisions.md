@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Demo store galleries as static files found by name, no database field
+Why: The developer wanted 1–2 more photos on store pages and approved downloading them. 28 Unsplash photos (2 per store, 2.1 MB) live in static/img/store/gallery/<slug>-1.webp, -2.webp; the view finds them with staticfiles finders (cached). Real photo upload is planned for 0.3.0 and will need its own model (several photos per store, order, alt text); adding a JSON field now would be a migration we would replace soon.
+Rejected: a JSONField/CharField on Store (a migration to throw away in 0.3.0); a StorePhoto model now (that is the 0.3.0 upload work); showing the strip only on laptops (the developer asked for more photos, and phones are the main users).
+Revisit when: 0.3.0 adds admin photo upload; then delete the gallery folder and _gallery().
+
 ## 2026-12-17 — Laptop design C and warm palette C; supersedes "two-column laptop layout" and palette B
 Why: The developer rejected the two-column laptop layout ("betartib") and picked mockup C (docs/design/desktop-variants/c-aksiya.html) from three. On 1024 px+ everything is stacked full width: info strip, menu header, photo hero with search, mall-wide promotion as a band with a countdown, round categories, store promotions as big cards with a sticker and a time bar, mall info | map, column footer; store page: wide cover, floating card, similar stores. The developer asked for City Mall-like colours instead of dark navy: cream #F8F3EF, copper accent #8F523F, slate ink #1C2331 (City Mall's site uses cream + copper #BC7D6B + ink #1A212F; ours are our own shades, accent darkened so text is 5.5:1 on cream). AI decision: on the web the site is always light (malls' sites are light); dark stays only inside Telegram when Telegram is dark. The sticker shows a number only when the title contains one (no invented discounts).
 Rejected: keep two columns (developer disliked it); copy City Mall's exact colours and logo style (another brand's identity); keep dark mode on the web (a dark OS made the site dark navy, which the developer did not want).
