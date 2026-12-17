@@ -19,6 +19,12 @@ class FloorPlanContractTests(TestCase):
         zones = list(Store.objects.values_list("zone_id", flat=True))
         self.assertEqual(len(zones), len(set(zones)))
 
+    def test_every_floor_has_a_free_unit(self):
+        """F11: the admin must be able to add a new store; with every zone taken the zone list would be empty."""
+        taken = set(Store.objects.values_list("zone_id", flat=True))
+        for floor in Floor.objects.all():
+            self.assertTrue(set(floormap.load(floor.svg).zones) - taken, floor.svg)
+
     def test_every_floor_plan_loads(self):
         for floor in Floor.objects.all():
             self.assertTrue(floormap.load(floor.svg).zones, floor.svg)
@@ -54,7 +60,7 @@ class MapPageTests(TestCase):
         html = self.client.get("/map/", {"floor": "1"}).content.decode()
         self.assertNotRegex(html, r'(x|y|width|height)="\d+,\d')
         self.assertNotRegex(html, r'translate\(\d+,\d')
-        self.assertIn('translate(64 48)', html)  # zone f1-a1: centre x 64, centre y 70 minus 22
+        self.assertIn('translate(54 48)', html)  # zone f1-a1 (x 20, width 68): centre x 54, centre y 70 minus 22
 
     def test_switching_floor_drops_the_mark(self):
         html = self.client.get("/map/", {"store": "sport-step", "floor": "1"}).content.decode()
@@ -72,6 +78,30 @@ class MapPageTests(TestCase):
 
     def test_map_can_be_framed_by_telegram(self):
         self.assertIn("frame-ancestors", self.client.get("/map/")["Content-Security-Policy"])
+
+
+class VacantUnitTests(TestCase):
+    """A unit without a store says it is for rent, in the page's language, and is not a link."""
+    fixtures = ["demo"]
+
+    def test_free_unit_is_marked_for_rent(self):
+        html = self.client.get("/map/", {"floor": 2}).content.decode()
+        self.assertEqual(html.count('class="vacant"'), 1)
+        self.assertIn("Ijaraga", html)
+        self.assertIn("Сдаётся", self.client.get("/ru/map/", {"floor": 2}).content.decode())
+
+    def test_unit_of_a_hidden_store_is_not_for_rent(self):
+        """A store hidden by the admin still holds its unit (closed for a while, not gone)."""
+        Store.objects.filter(zone_id="f2-b5").update(is_active=False)
+        html = self.client.get("/map/", {"floor": 2}).content.decode()
+        self.assertEqual(html.count('class="vacant"'), 1)
+
+    def test_unit_is_no_longer_for_rent_once_a_store_takes_it(self):
+        store = Store.objects.get(zone_id="f2-b5")
+        Store.objects.filter(pk=store.pk).update(zone_id="f2-b8")
+        html = self.client.get("/map/", {"floor": 2}).content.decode()
+        self.assertEqual(html.count('class="vacant"'), 1)  # now b5 is the free one
+        self.assertIn('x="20" y="180"', html.split('class="vacant"')[1][:80])
 
 
 class WayfindingTests(TestCase):

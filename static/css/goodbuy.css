@@ -205,6 +205,9 @@ a { color: var(--accent); }
 .zoom-btns button { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
   color: var(--text); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
 .zoom-btns[hidden] { display: none; }
+.vacant { pointer-events: none; } /* a free unit is not a link: no store card behind it */
+.vacant rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.vacant text { fill: var(--muted); font-size: 10px; font-weight: 700; font-family: inherit; }
 .lm { font-size: 9px; font-weight: 700; font-family: inherit; fill: var(--muted); pointer-events: none; }
 .lm-entrance { fill: var(--ok); }
 .route { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 10px 2px 0; padding: 0;

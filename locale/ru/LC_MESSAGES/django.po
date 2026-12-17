@@ -380,3 +380,6 @@ msgstr "Подробнее →"
 
 msgid "Do'konlardagi aksiyalar"
 msgstr "Акции магазинов"
+
+msgid "Ijaraga"
+msgstr "Сдаётся"

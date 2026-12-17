@@ -33,6 +33,7 @@
       <text x="{{ l.cx }}" y="{{ l.text_y }}" text-anchor="middle">{% for line in l.lines %}<tspan x="{{ l.cx }}" dy="{% if forloop.first %}0{% else %}13{% endif %}">{{ line }}</tspan>{% endfor %}</text>
     </a>
   {% endfor %}
+  {% for v in vacant %}<g class="vacant"><rect x="{{ v.x }}" y="{{ v.y }}" width="{{ v.w }}" height="{{ v.h }}" rx="8"/><text x="{{ v.cx }}" y="{{ v.cy }}" text-anchor="middle">{% translate "Ijaraga" %}</text></g>{% endfor %}
   {% for m in landmarks %}<text class="lm lm-{{ m.kind }}" x="{{ m.x }}" y="{{ m.y }}" text-anchor="middle">{{ m.name }}</text>{% endfor %}
   </g>
   </svg>

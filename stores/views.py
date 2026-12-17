@@ -185,9 +185,13 @@ def floor_map(request):
                 "x": _num(zone.x), "y": _num(zone.y), "w": _num(zone.w), "h": _num(zone.h),
                 "cx": _num(zone.cx), "icon_y": _num(zone.cy - 22), "text_y": _num(zone.cy + 12),
             })
+    # a unit no store is bound to (not even a hidden one) is for rent: say so instead of an empty box
+    used = set(floor.stores.values_list("zone_id", flat=True))
+    vacant = [{"x": _num(z.x), "y": _num(z.y), "w": _num(z.w), "h": _num(z.h), "cx": _num(z.cx), "cy": _num(z.cy + 4)}
+              for zid, z in plan.zones.items() if zid not in used]
     svg_open, _, svg_rest = plan.markup.partition(">")
     return render(request, "stores/map.html", {
-        "floors": floors, "floor": floor, "target": target, "labels": labels,
+        "floors": floors, "floor": floor, "target": target, "labels": labels, "vacant": vacant,
         "landmarks": _landmark_labels(plan), "route": _route(floors, floor, target),
         "svg_open": svg_open + ">", "svg_body": svg_rest.rsplit("</svg>", 1)[0],
     })
