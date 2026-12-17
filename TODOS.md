@@ -1,6 +1,6 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-7 done; 2-7 live check passed (Lighthouse mobile 96–99 performance), HEAD 405 and two accessibility issues fixed locally.
-Next: push the fixes, recheck the map page accessibility, then 2-8 release 0.2.0.
+Phase 4, Stage 2 (0.2.0): 2-1…2-7 done and live (Lighthouse mobile /ru/map/ 99/100/100/100; HEAD answers 200).
+Next: 2-8 release 0.2.0 (VERSION, CHANGELOG, README screenshots incl. Russian page, docs_check, tag).
 
 ## Open
 - [ ] Stage 2-8: release 0.2.0 (VERSION, CHANGELOG, README screenshots incl. Russian page, docs_check, tag)
@@ -16,7 +16,7 @@ Next: push the fixes, recheck the map page accessibility, then 2-8 release 0.2.0
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
-- [x] Stage 2-7 live check: robots.txt, sitemap (36 URLs, uz/ru/x-default), all pages 200 in uz and ru, Cyrillic search, 404 for a missing store; Lighthouse mobile (PageSpeed Insights) home 96/100/100/100, store 98/96/100/100, /ru/map/ 99/89/100/100; Telegram link preview shows the picture (developer) (0.2.0)
+- [x] Stage 2-7 live check: robots.txt, sitemap (36 URLs, uz/ru/x-default), all pages 200 in uz and ru, Cyrillic search, 404 for a missing store; Lighthouse mobile (PageSpeed Insights) home 96/100/100/100, store 98/96/100/100, /ru/map/ 99/89/100/100 → after the fixes 99/100/100/100; Telegram link preview shows the picture (developer) (0.2.0)
 - [x] Fix: HEAD requests answered 405 (uptime monitors would see an outage); views use require_safe (0.2.0)
 - [x] Fix: language switch contrast on light headers; floor plan groups without a role no longer carry aria-label (Lighthouse accessibility) (0.2.0)
 - [x] Store pages: photo strip (cover + 2 Unsplash photos per store, swipe on phone, 3 columns on laptop); home map card redrawn in cream/copper instead of navy (0.2.0)
