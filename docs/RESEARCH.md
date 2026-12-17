@@ -28,6 +28,19 @@ Xulosa (fakt asosida, 2026-12-15 da tuzatildi): **Tashkent City Mall da interakt
 Tekshirilgan 6 ta mahalliy markazdan faqat bittasida ishlaydigan xarita bor; Telegram Mini App hech birida topilmadi.
 Xalqaro amaliyotda va TCM da "ro'yxat → do'konni bosish → xaritada ajratish + kartochka" yo'li standart.
 
+### 1.1 Tashkent City Mall sayti: dizayn andozalari (2026-12-17, noutbuk 1366 px, brauzerda ko'rildi)
+
+Manba: [tcmall.uz/ru](https://tcmall.uz/ru), [tcmall.uz/ru/shops/adidas-1](https://tcmall.uz/ru/shops/adidas-1). Dasturchi so'radi: noutbuk dizayni uchun namuna.
+
+**Faktlar (sahifada ko'rilgan):**
+- Header ustida aylanib turadigan **ma'lumot qatori**: ish vaqti (ish kunlari / dam olish), yo'qolgan buyumlar, konsyerj telefoni, tashrif buyuruvchilar soni.
+- Header: menyu, xarita belgisi, o'rtada logo, qidiruv, manzil, til (RU/EN/UZ).
+- Bosh sahifa ketma-ketligi: to'liq kenglikdagi foto → 5 ta bo'lim plitkasi (Shoping, Ovqat, Ko'ngilochar, Xizmatlar, Tashrif soni) → "Yangiliklar" slayderi (bitta katta + kichik kartalar, sana, "Batafsil", strelkalar) → do'konlar to'ri (logo, nom, kategoriya, **qavat belgisi + "Xaritada"**) → kino afishasi → mehmonxona.
+- Do'kon sahifasi: to'liq kenglikdagi foto, katta nom, o'ngda logo plitkasi, **qavat belgisi + "Sxemada ko'rsatish"** muqova ichida; ostida tavsif | aloqa (telefon, sayt, kunlar bo'yicha ish vaqti); "Foto va video"; "O'xshash do'konlar" (bir kategoriya, slayder); "Dolzarb" (yangiliklar).
+- Footer: avtoturargoh, qanday borish, FAQ, ijara, reklama, vakansiyalar.
+
+**Fikr (AI):** GoodBuy uchun foydali: ma'lumot qatori, har kartada qavat + "Xaritada", muqova ichida xarita tugmasi, "O'xshash do'konlar", ustunli footer. Olinmaydi: ularning ranglari, logosi, 3D belgilari (brend va litsenziya), kino/mehmonxona bloklari (bizda yo'q). Avtoturargoh, qanday borish, ijara matnlari — buyurtmachidan (OPEN_QUESTIONS). Maketlar: `docs/design/desktop-variants/`.
+
 ## 2. Qiyin qismlar va ularni hal qilish usullari
 
 ### 2.1 Qavat xaritasi (SVG + zoom)

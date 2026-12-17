@@ -270,3 +270,11 @@
 - **Muqobil:** desktop-first (`max-width` bilan kichraytirish — telefon ortiqcha CSS yuklaydi va xatoga moyil); alohida desktop shablonlari; Bootstrap/Tailwind.
 - **Tekshiruv savoli:** Nega katta ekran qoidalarini `max-width` emas, `min-width` bilan yozdik, va bu Telegram Mini App'ga qanday ta'sir qiladi?
 - **Holat:** needs review
+
+## 2026-12-17 — Dizayn tizimi: rang o'zgaruvchilari, kontrast va "faqat noutbukda" qismlar
+- **Faza / stage:** Faza 4, Stage 2 (`static/css/goodbuy.css`, `templates/base.html`, `templates/stores/home.html`, `templates/promos/_card.html`)
+- **Qaror / vaziyat:** C dizayni qo'llandi va butun sayt rangi bir joyda — `:root` dagi CSS o'zgaruvchilarida (`--accent`, `--bg`...) — almashtirildi. Rangni City Mall'dan "andoza" qilib oldik, lekin aynan nusxa emas: ularning mis rangini (#BC7D6B) to'qroq qildik (#8F523F), chunki och mis kremda matn uchun yetarlicha o'qilmaydi. Noutbukdagi yangi qismlar `.wide` klassi bilan (telefonda `display: none`), telefondagi eski qismlar `.m-only` bilan (noutbukda yashirin).
+- **Nega:** Rang o'zgaruvchida bo'lgani uchun 300 qator CSS'ni tegmasdan butun sayt rangi 20 qatorda o'zgardi. Kontrast (WCAG): oddiy matn fon bilan kamida 4.5:1 bo'lishi kerak, aks holda ko'zi zaif odam va quyoshda telefon ekranida o'qib bo'lmaydi; har rang juftligi skript bilan o'lchandi. Aksiya stikerida "−20%" faqat admin sarlavhaga yozgan bo'lsa chiqadi — biz raqam o'ylab topmaymiz.
+- **Muqobil:** har sahifa uchun alohida desktop shablon (ikki nusxa — bittasi albatta eskiradi); rangni har joyda qo'lda almashtirish.
+- **Tekshiruv savoli:** Nega City Mall'ning mis rangini aynan olmay, to'qroq qildik?
+- **Holat:** needs review

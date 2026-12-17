@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-17 — Laptop design C and warm palette C; supersedes "two-column laptop layout" and palette B
+Why: The developer rejected the two-column laptop layout ("betartib") and picked mockup C (docs/design/desktop-variants/c-aksiya.html) from three. On 1024 px+ everything is stacked full width: info strip, menu header, photo hero with search, mall-wide promotion as a band with a countdown, round categories, store promotions as big cards with a sticker and a time bar, mall info | map, column footer; store page: wide cover, floating card, similar stores. The developer asked for City Mall-like colours instead of dark navy: cream #F8F3EF, copper accent #8F523F, slate ink #1C2331 (City Mall's site uses cream + copper #BC7D6B + ink #1A212F; ours are our own shades, accent darkened so text is 5.5:1 on cream). AI decision: on the web the site is always light (malls' sites are light); dark stays only inside Telegram when Telegram is dark. The sticker shows a number only when the title contains one (no invented discounts).
+Rejected: keep two columns (developer disliked it); copy City Mall's exact colours and logo style (another brand's identity); keep dark mode on the web (a dark OS made the site dark navy, which the developer did not want).
+Revisit when: the client gives brand colours, or users ask for a dark web theme.
+
 ## 2026-12-17 — Responsive layout: phone layout stays the base, two CSS breakpoints (768 px, 1024 px) for tablet and laptop
 Why: the developer saw the site as a 560 px column on a laptop (1366 px). The TZ asks "mobile-first, works on a laptop too" (PRD non-functional). Mobile-first CSS keeps the phone and the Telegram Mini App (Telegram Desktop opens it in a narrow window) exactly as tested; wider screens only add `@media (min-width: …)` rules. Three wrapper divs (`.home-cols`, `.store-cols`, `.map-cols`) are plain blocks on phones and become CSS grids at 1024 px. The hero `sizes` now asks for the 1280 px photo on wide screens.
 Rejected: a separate desktop template (two copies of every page to keep in sync); a CSS framework such as Bootstrap/Tailwind (a rewrite of 250 lines of working CSS for two breakpoints); a top navigation bar for desktop (more work, the pages already link to each other; revisit after the client sees it).

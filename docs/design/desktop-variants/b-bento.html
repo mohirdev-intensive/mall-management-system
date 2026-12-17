@@ -1,0 +1,120 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><title>B — Bento</title>
+<link rel="stylesheet" href="base.css"><style>
+/* B — Bento: a modern grid of tiles of different sizes. Hero split into text + photo collage,
+   categories as a bento grid, promotions as gold "coupons" with a big number and a tear line. */
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 28px; align-items: center; padding: 30px 0 10px; }
+.hero h1 { font-size: 56px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; }
+.hero h1 em { font-style: normal; color: var(--gold1); }
+.hero p { color: var(--muted); font-size: 18px; margin: 16px 0 24px; }
+.hero .big { display: flex; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 6px; }
+.hero .big span { flex: 1; padding: 12px 14px; color: var(--muted); }
+.hero .big b { padding: 12px 22px; border-radius: 12px; background: var(--gold1); color: #0B1A30; }
+.stats { display: flex; gap: 26px; margin-top: 24px; }
+.stats b { display: block; font-size: 28px; }
+.stats small { color: var(--muted); }
+.collage { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 190px 190px; gap: 12px; }
+.collage span { border-radius: 22px; overflow: hidden; }
+.collage span:first-child { grid-row: span 2; }
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 170px; grid-auto-flow: dense; gap: 14px; }
+.bento a { position: relative; border-radius: 22px; overflow: hidden; }
+.bento a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(5,10,20,.85)); }
+.bento a:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.bento a:nth-child(4) { grid-row: span 2; }
+.bento b { position: absolute; z-index: 1; left: 18px; bottom: 16px; font-size: 19px; }
+.bento a:nth-child(1) b { font-size: 30px; }
+.coupons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cp { display: grid; grid-template-columns: 118px 1fr; min-height: 150px; border-radius: 20px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); position: relative; }
+.cp .num { background: linear-gradient(160deg, var(--gold1), var(--gold2)); color: #0B1A30; display: grid; place-items: center; text-align: center; font-weight: 800; font-size: 34px; line-height: 1; border-right: 3px dashed var(--bg); }
+.cp .num small { display: block; font-size: 12px; margin-top: 4px; letter-spacing: .04em; }
+.cp .tx { padding: 18px 18px 16px; display: flex; flex-direction: column; }
+.cp .who { font-size: 13px; color: var(--accent); font-weight: 800; }
+.cp h3 { font-size: 18px; margin: 4px 0 6px; }
+.cp p { font-size: 13px; color: var(--muted); flex: 1; }
+.cp .ft { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 13px; }
+.cp::before, .cp::after { content: ""; position: absolute; left: 106px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); }
+.cp::before { top: -12px; } .cp::after { bottom: -12px; }
+.cp.wide { grid-column: span 2; grid-template-columns: 118px 1fr 260px; }
+.cp.wide .ph { height: 100%; }
+/* store page */
+.sgal { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 200px 200px; gap: 12px; }
+.sgal span { border-radius: 22px; overflow: hidden; position: relative; }
+.sgal span:first-child { grid-row: span 2; }
+.sgal span:last-child::after { content: "+ 3 rasm"; position: absolute; inset: 0; display: grid; place-items: center; background: rgba(6,11,20,.55); font-weight: 800; font-size: 18px; }
+.shead { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin: 26px 0 18px; }
+.shead h1 { font-size: 46px; letter-spacing: -.03em; margin: 4px 0; }
+.shead p { color: var(--muted); font-size: 17px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tiles div { border-radius: 20px; padding: 20px; background: var(--surface); border: 1px solid var(--line); }
+.tiles div:first-child { background: rgba(92,201,138,.1); border-color: rgba(92,201,138,.35); }
+.tiles small { color: var(--muted); font-size: 13px; }
+.tiles b { display: block; font-size: 22px; margin-top: 6px; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+.tags span { padding: 8px 14px; border-radius: 999px; background: var(--surface-2); font-weight: 700; font-size: 14px; }
+.row3 { display: flex; gap: 12px; margin-top: 22px; }
+</style></head><body>
+<div class="label">B — «Bento» <small>zamonaviy to'r: har xil o'lchamdagi plitkalar; aksiyalar — oltin kuponlar</small></div>
+<div class="ticker"><div class="wrap"><span class="ok">● Hozir ochiq</span><span>Har kuni <b>10:00–22:00</b></span><span>Toshkent sh., Demo ko'chasi, 1</span><span class="r">Ma'lumot stoykasi: <b>+998 71 000 00 00</b> · 1-qavat</span></div></div>
+<header class="wrap top"><div class="brand"><i>G</i>GoodBuy</div><nav class="nav"><b>Bosh sahifa</b><span>Do'konlar</span><span>Aksiyalar</span><span>Xarita</span></nav><div class="lang" style="margin-left:auto"><span class="on">UZ</span><span>RU</span></div></header>
+<main class="wrap">
+  <section class="hero"><div><h1>Topasiz. Yoqtirasiz.<br><em>Xarid qilasiz.</em></h1><p>14 do'kon, 2 qavat va hozirgi aksiyalar — bitta sahifada.</p>
+    <div class="big"><span>Do'kon yoki mahsulot: obuv, telefon, kofe…</span><b>Qidirish</b></div>
+    <div class="stats"><div><b>14</b><small>do'kon</small></div><div><b>5</b><small>aksiya</small></div><div><b style="color:var(--ok)">Ochiq</b><small>10:00–22:00</small></div></div></div>
+    <div class="collage"><span><img src="../../../static/img/photos/hero-inside-1280.webp"></span><span><img src="../../../static/img/store/classic-men.webp"></span><span><img src="../../../static/img/cat/kafe.webp"></span></div></section>
+  <h2 class="sec">Kategoriyalar <a>Barcha do'konlar →</a></h2>
+  <div class="bento">
+    <a><img src="../../../static/img/cat/kiyim.webp"><b>Kiyim</b></a>
+    <a><img src="../../../static/img/cat/oyoq-kiyim.webp"><b>Oyoq kiyim</b></a>
+    <a><img src="../../../static/img/cat/texnika.webp"><b>Texnika</b></a>
+    <a><img src="../../../static/img/cat/kafe.webp"><b>Kafe va taomlar</b></a>
+    <a><img src="../../../static/img/cat/sovga.webp"><b>Sovg'alar</b></a>
+    <a><img src="../../../static/img/cat/gozallik.webp"><b>Go'zallik</b></a>
+    <a><img src="../../../static/img/cat/bolalar.webp"><b>Bolalar uchun</b></a>
+    <a><img src="../../../static/img/cat/sumka.webp"><b>Sumka va aksessuar</b></a>
+  </div>
+  <h2 class="sec">Aksiyalar <span class="r"><a>Barchasi →</a><span class="arrows"><i>‹</i><i>›</i></span></span></h2>
+  <div class="coupons">
+    <a class="cp wide"><div class="num">🎄<small>YARMARKA</small></div><div class="tx"><div class="who">Savdo markazi</div><h3 style="font-size:24px">Yangi yil yarmarkasi</h3><p>Barcha qavatlarda bayram chegirmalari va sovg'alar. Har kuni 18:00 da 1-qavatda konsert.</p><div class="ft"><span class="pill red">21 kun qoldi</span><span class="muted">7-yanvargacha</span></div></div><div class="ph"><img src="../../../static/img/photos/hero-inside-720.webp"></div></a>
+    <a class="cp"><div class="num">−20%<small>NOVA SHOES</small></div><div class="tx"><div class="who">1-qavat</div><h3>Krossovkalarga</h3><p>Barcha sport krossovkalariga chegirma.</p><div class="ft"><span class="pill red">45 kun</span><span style="color:var(--accent)">Do'kon ›</span></div></div></a>
+    <a class="cp"><div class="num">−15%<small>TECHPOINT</small></div><div class="tx"><div class="who">1-qavat</div><h3>Naushniklarga</h3><p>Smartfon olganlarga simsiz naushniklar arzon.</p><div class="ft"><span class="pill red">29 kun</span><span style="color:var(--accent)">Do'kon ›</span></div></div></a>
+    <a class="cp"><div class="num">1+1<small>KOFE BURCHAK</small></div><div class="tx"><div class="who">1-qavat</div><h3>Ikkinchi kofe — bepul</h3><p>Har kuni 09:00–12:00.</p><div class="ft"><span class="pill red">73 kun</span><span style="color:var(--accent)">Do'kon ›</span></div></div></a>
+    <a class="cp"><div class="num">3=2<small>MINI OLAM</small></div><div class="tx"><div class="who">2-qavat</div><h3>Uchinchi o'yinchoq — sovg'a</h3><p>Eng arzoni bepul.</p><div class="ft"><span class="pill red">24 kun</span><span style="color:var(--accent)">Do'kon ›</span></div></div></a>
+  </div>
+  <div class="duo">
+    <div class="info"><div class="ph"><img src="../../../static/img/photos/mall-night-720.webp"></div><dl>
+      <div><dt>Holat</dt><dd style="color:var(--ok)">● Hozir ochiq</dd></div><div><dt>Ish vaqti</dt><dd>10:00–22:00</dd></div>
+      <div><dt>Manzil</dt><dd>Toshkent sh., Demo ko'chasi, 1</dd></div><div><dt>Aloqa</dt><dd style="color:var(--accent)">+998 71 000 00 00</dd></div></dl></div>
+    <a class="mapc"><div class="plan"><span></span><span></span><span class="hit"></span><span></span><span class="hall"></span><span></span><span></span><span></span><span></span></div>
+      <b>Qavat xaritasi</b><p>Do'konni toping — u qizil bilan belgilanadi, kirishdan yo'l ko'rsatiladi.</p><span class="go">Xaritani ochish →</span></a>
+  </div>
+  <div class="fcols"><div><div class="brand"><i>G</i>GoodBuy</div><span style="margin-top:10px">Bir joyda — hammasi. 2 qavat, 14 do'kon.</span><span>Telegram: @GoodBuyMallBot</span></div>
+    <div><b>Tashrif buyuruvchilarga</b><span>Qavat xaritasi</span><span>Aksiyalar</span><span class="todo">Qanday borish *</span><span class="todo">Avtoturargoh *</span></div>
+    <div><b>Do'konlar</b><span>Barcha do'konlar</span><span>Kafe va taomlar</span><span>Bolalar uchun</span></div>
+    <div><b>Hamkorlarga</b><span class="todo">Ijara *</span><span class="todo">Reklama *</span><span>Aloqa: +998 71 000 00 00</span></div></div>
+  <p class="fnote">* buyurtmachidan ma'lumot kerak · Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — Unsplash · v0.2.0</p>
+</main>
+
+<div class="sep"></div>
+<div class="label">B — do'kon sahifasi <small>bento galereya (1 katta + 4 kichik rasm), faktlar katta plitkalarda, "nima sotadi" teglari</small></div>
+<div class="ticker"><div class="wrap"><span class="ok">● Hozir ochiq</span><span>Har kuni <b>10:00–22:00</b></span><span>Toshkent sh., Demo ko'chasi, 1</span><span class="r">Ma'lumot stoykasi: <b>+998 71 000 00 00</b> · 1-qavat</span></div></div>
+<header class="wrap top"><div class="brand"><i>G</i>GoodBuy</div><nav class="nav"><span>Bosh sahifa</span><b>Do'konlar</b><span>Aksiyalar</span><span>Xarita</span></nav><span class="search">Qidirish…</span><div class="lang"><span class="on">UZ</span><span>RU</span></div></header>
+<main class="wrap">
+  <div class="crumbs">Do'konlar › Kiyim › <b>Classic Men</b></div>
+  <div class="sgal"><span><img src="../../../static/img/store/classic-men.webp"></span><span><img src="../../../static/img/cat/kiyim.webp"></span><span><img src="../../../static/img/cat/sumka.webp"></span><span><img src="../../../static/img/photos/hero-inside-720.webp"></span><span><img src="../../../static/img/photos/mall-night-720.webp"></span></div>
+  <div class="shead"><div><span class="kicker">Kiyim · 2-qavat</span><h1>Classic Men</h1><p>Erkaklar klassik kiyimi: kostyumlar, ko'ylaklar, paltolar.</p></div><a class="btn-map">📍 Xaritada ko'rish · 2-qavat</a></div>
+  <div class="tiles"><div><small>Holat</small><b style="color:var(--ok)">● Ochiq</b></div><div><small>Ish vaqti</small><b>10:00–22:00</b></div><div><small>Qavat</small><b>2-qavat</b></div><div><small>Telefon</small><b>+998 71 000 02 09</b></div></div>
+  <div class="about"><div><span class="kicker">Do'kon haqida</span><p style="margin-top:10px">Erkaklar uchun klassik kiyim: kostyumlar, ko'ylaklar, galstuklar va paltolar. O'lcham bo'yicha moslab berish xizmati bor. (Demo matn — admin yozadi.)</p></div>
+    <dl><div><dt>Telefon</dt><dd>+998 71 000 02 09</dd></div><div><dt>Telegram</dt><dd>@classicmen_demo</dd></div></dl></div>
+  <div class="tags"><span>kostyum</span><span>ko'ylak</span><span>galstuk</span><span>palto</span></div>
+  <div class="row3"><a class="act">📞 Qo'ng'iroq</a><a class="act">✈ Telegram</a><a class="act">⇪ Ulashish</a></div>
+  <h2 class="sec">O'xshash va yaqin do'konlar <span class="r"><a>Barcha do'konlar →</a><span class="arrows"><i>‹</i><i>›</i></span></span></h2>
+  <div class="near"><a><div class="ph"><img src="../../../static/img/store/sport-step.webp"></div><div class="t"><b>Sport Step</b><small>Oyoq kiyim</small><div class="cardfoot"><span class="floor">2-qavat</span><span class="onmap">Xaritada →</span></div></div></a>
+    <a><div class="ph"><img src="../../../static/img/store/atir-dunyosi.webp"></div><div class="t"><b>Atir Dunyosi</b><small>Go'zallik</small><div class="cardfoot"><span class="floor">2-qavat</span><span class="onmap">Xaritada →</span></div></div></a>
+    <a><div class="ph"><img src="../../../static/img/store/gadget-uy.webp"></div><div class="t"><b>Gadget Uy</b><small>Texnika</small><div class="cardfoot"><span class="floor">2-qavat</span><span class="onmap">Xaritada →</span></div></div></a>
+    <a><div class="ph"><img src="../../../static/img/store/kichkintoy.webp"></div><div class="t"><b>Kichkintoy</b><small>Bolalar uchun</small><div class="cardfoot"><span class="floor">2-qavat</span><span class="onmap">Xaritada →</span></div></div></a></div>
+  <div class="fcols"><div><div class="brand"><i>G</i>GoodBuy</div><span style="margin-top:10px">Bir joyda — hammasi. 2 qavat, 14 do'kon.</span><span>Telegram: @GoodBuyMallBot</span></div>
+    <div><b>Tashrif buyuruvchilarga</b><span>Qavat xaritasi</span><span>Aksiyalar</span><span class="todo">Qanday borish *</span><span class="todo">Avtoturargoh *</span></div>
+    <div><b>Do'konlar</b><span>Barcha do'konlar</span><span>Kafe va taomlar</span><span>Bolalar uchun</span></div>
+    <div><b>Hamkorlarga</b><span class="todo">Ijara *</span><span class="todo">Reklama *</span><span>Aloqa: +998 71 000 00 00</span></div></div>
+  <p class="fnote">* buyurtmachidan ma'lumot kerak · Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — Unsplash · v0.2.0</p>
+</main>
+</body></html>

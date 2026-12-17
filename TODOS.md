@@ -1,8 +1,9 @@
 ## Now
-Phase 4, Stage 2 (0.2.0): 2-1…2-6 done and pushed (2-6 SEO: sitemap, robots, hreflang, JSON-LD); bot avatar set, v0.1.0 Release renamed.
-Next: 2-7 live check (/sitemap.xml, /robots.txt, /ru/, bot in Russian, Telegram link preview) and Lighthouse mobile; then 2-8 release 0.2.0.
+Phase 4, Stage 2 (0.2.0): 2-1…2-6 done; laptop design C and warm palette applied locally (developer's choice), waiting for the developer's look.
+Next: extra store photos (needs download approval); then 2-7 live check (/sitemap.xml, /robots.txt, /ru/, bot in Russian, Telegram link preview) and Lighthouse mobile; then 2-8 release 0.2.0.
 
 ## Open
+- [ ] Store pages: 2–3 extra photos per store for the photo strip (Unsplash download needs the developer's OK; real ones come with admin upload in 0.3.0)
 - [ ] Link preview in Telegram shows no picture: find out which link was sent; refresh with @WebpageBot after the site is awake
 - [ ] Stage 2-7/2-8: live check, Lighthouse, release 0.2.0
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
@@ -16,6 +17,7 @@ Next: 2-7 live check (/sitemap.xml, /robots.txt, /ru/, bot in Russian, Telegram 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Laptop design C (developer's pick of 3 mockups): info strip, menu header, hero search, promotion band with countdown, round categories, promotion cards with sticker and time bar, mall info | map, footer, store cover with floating card and similar stores; warm cream/copper palette instead of navy; phone layout unchanged; checked at 375, 768, 1366 px, uz/ru, Telegram dark (0.2.0)
 - [x] Fix: site fits laptop and tablet screens — 768 px+: 720 px page, 4 category columns, store and promo grids; 1024 px+: 1120 px page, home in two columns, store card photo | details, map | store and route; phone layout unchanged; checked at 375, 768, 1366 px, developer report 2026-12-17 (0.2.0)
 - [x] Fix: map from a store card opens on the whole floor (no 2x zoom), store pulses red; entrance, escalator and toilet named (uz/ru); route line "Kirish · 1-qavat → Eskalator → 2-qavat → store", developer report 2026-12-17 (0.2.0)
 - [x] Bot in Russian checked by the developer: after choosing Russian, replies come in Russian (0.2.0)
