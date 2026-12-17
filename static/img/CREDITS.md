@@ -11,6 +11,7 @@ the developer accepted this for the demo (docs/decisions.md 2026-12-16). Same fo
 | File | Unsplash photo | Author |
 |---|---|---|
 | photos/hero-inside-720.webp, photos/hero-inside-1280.webp | https://unsplash.com/photos/Bn2cAE13daA | @aalolens |
+| og-default.jpg (1200x630 crop of hero-inside, link previews) | https://unsplash.com/photos/Bn2cAE13daA | @aalolens |
 | photos/mall-night-720.webp | https://unsplash.com/photos/tQGi3b7d6rU | @ventiviews |
 | cat/kiyim.webp | https://unsplash.com/photos/qnKhZJPKFD8 | @mercantile |
 | cat/oyoq-kiyim.webp | https://unsplash.com/photos/joHasPcobwg | @rocinante_11 |

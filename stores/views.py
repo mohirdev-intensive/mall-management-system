@@ -4,6 +4,8 @@ from django.shortcuts import get_object_or_404, render
 from django.utils.cache import patch_vary_headers
 from django.views.decorators.http import require_GET
 
+from goodbuy.seo import mall_jsonld, store_jsonld
+
 from promos.models import Promotion
 
 from .hours import is_open
@@ -28,7 +30,7 @@ def health(request):
 @telegram_frame
 def home(request):
     return render(request, "stores/home.html", {
-        "mall": mall_info(), "open_now": is_open(MALL["opens_at"], MALL["closes_at"]),
+        "mall": mall_info(), "open_now": is_open(MALL["opens_at"], MALL["closes_at"]), "jsonld": mall_jsonld(),
         "categories": Category.objects.all(),
         # F7: three running promotions, the one ending soonest first; the block is hidden when there are none
         "promos": Promotion.objects.current().select_related("store__category", "store__floor")[:3],
@@ -65,7 +67,7 @@ def store_detail(request, slug):
     share_url = settings.SITE_URL + store.get_absolute_url()
     promos = store.promotions.current().select_related("store__category", "store__floor")
     return render(request, "stores/detail.html", {"store": store, "open_now": store.is_open(), "share_url": share_url,
-                                                  "promos": promos})
+                                                  "promos": promos, "jsonld": store_jsonld(store)})
 
 
 def _num(value):

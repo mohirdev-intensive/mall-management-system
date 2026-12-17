@@ -15,3 +15,9 @@ def languages(request):
     path = request.get_full_path()
     return {"lang_links": [{"code": code, "label": code.upper(), "name": name, "url": translate_url(path, code),
                             "on": code == current} for code, name in settings.LANGUAGES]}
+
+
+def seo(request):
+    """Canonical, hreflang and preview-image addresses for <head> (F10, goodbuy/seo.py)."""
+    from goodbuy.seo import head_links  # late import: seo.py imports models, settings load this module first
+    return head_links(request)

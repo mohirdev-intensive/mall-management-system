@@ -1,8 +1,10 @@
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib import admin
+from django.contrib.sitemaps.views import sitemap
 from django.urls import path
 
 from bot.views import webapp_auth, webhook
+from goodbuy.seo import SITEMAPS, robots_txt
 from promos.views import promo_list
 from stores.views import catalog, floor_map, health, home, store_detail
 
@@ -21,6 +23,8 @@ urlpatterns = i18n_patterns(
 # Machine endpoints and the admin keep one address.
 urlpatterns += [
     path("health/", health, name="health"),
+    path("robots.txt", robots_txt, name="robots"),
+    path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS}, name="sitemap"),
     path("bot/webhook/", webhook, name="bot-webhook"),
     path("tg/auth/", webapp_auth, name="webapp-auth"),
     path("admin/", admin.site.urls),

@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.postgres",  # pg_trgm lookups (search, Stage 1b)
+    "django.contrib.sitemaps",  # sitemap.xml template (F10)
     "stores",
     "promos",
     "bot",
@@ -81,6 +82,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "goodbuy.context.site",
                 "goodbuy.context.languages",
+                "goodbuy.context.seo",
             ],
         },
     },
