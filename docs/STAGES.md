@@ -67,7 +67,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 **Vazifalar:**
 - [x] Django admin: do'konlar, qavatlar (zona ↔ do'kon), kategoriyalar, aksiyalar (F11); faqat staff (F12) — 3-1: zona bo'sh zonalar ro'yxatidan, `Store.clean()` zonani qavat rejasida tekshiradi. har qavatda bitta bo'sh joy (f1-a8, f2-b8), xaritada "Ijaraga"
 - [ ] Admin rasmlari Cloudinary ga — **Cloudinary O'zbekistonda ishlamaydi** (OPEN_QUESTIONS #30), muqobil 3-6 da tadqiq qilinadi
-- [ ] Audit: `LogEntry` admin da ko'rinadi (F14)
+- [x] Audit: `LogEntry` admin da ko'rinadi (F14) — 3-3: "Jurnal yozuvlari" sahifasi, faqat o'qish, faqat superuser
 - [ ] Event yozish (qidiruv, kartochka, aksiya, aloqa) + kunlik hisobot sahifasi (F15)
 - [ ] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17) — 3-2: login rate limit bajarildi (manzil+login 5, manzil 20, 15 daq., 429)
 - [ ] Mustaqil review: auth, webhook, initData (AGENTS.md §7)

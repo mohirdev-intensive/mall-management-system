@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-18 — Audit log (F14) = Django's own LogEntry, shown read-only in the admin
+Why: Django's admin already writes a LogEntry (user, time, object, which fields) on every add, change and delete, so F14 needs no new model or library, only a page. The page refuses add, change and delete even to a superuser, and only users with the view_logentry permission (the superuser) see it.
+Limits (known, accepted for the demo): it records changes made through the admin only, not `seed_demo`, the Django shell or a future bot flow (F13a must write its own LogEntry); it names changed fields, not old and new values; someone with direct database access can still edit rows (a tamper-proof log would need an append-only table or an external log service).
+Rejected: django-simple-history or django-auditlog (old/new values for every model, extra tables and migrations; more than TZ §3 asks); a custom AuditEvent model (duplicates LogEntry).
+Revisit when: the stakeholder needs old/new values or tenants change data outside the admin (F13).
+
 ## 2026-12-18 — Admin login rate limit: 5 failures per address+username and 20 per address in 15 min, own code
 Why: PRD F16 and AGENTS.md §7. The counter already existed for /tg/auth/ (goodbuy/ratelimit.py, PostgreSQL cache shared by both workers). Failures are counted from Django's user_login_failed signal; a wrapper on /admin/login/ refuses a POST with 429 before the password is checked, so the right password does not reveal itself once blocked. The numbers are an ASSUMPTION (the TZ gives none): 5 tries leaves room for typos, 20 per address stops trying many usernames.
 Rejected: blocking by username alone (anyone could lock the real admin out by typing its name five times); django-axes (own tables, migrations and many settings for one admin); a CAPTCHA (third-party service, worse UX for one admin).

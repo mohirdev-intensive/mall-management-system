@@ -305,3 +305,12 @@
 - **Muqobil:** `django-axes` (tayyor, lekin o'z jadvallari va ko'p sozlamalari bor, bitta admin uchun ortiqcha); CAPTCHA (tashqi xizmat).
 - **Tekshiruv savoli:** Nega bloklangan foydalanuvchi to'g'ri parolni kiritsa ham 429 oladi, kirib keta olmaydi?
 - **Holat:** understood (qisman) — 2026-12-18: *nima* bo'lishini to'g'ri aytdi (blokdan keyin to'g'ri parol ham o'tmaydi), lekin *nega* degan qismi yetishmadi: agar to'g'ri parol o'tib ketsa, hujumchi taxminlarni davom ettirib, javob 429 emas, 302 bo'lganda parolni topganini bilib olardi — blok ma'nosiz bo'lardi. Aniqlik: faqat IP emas, ikki kalit bor — manzil + login (5) va faqat manzil (20).
+
+## 2026-12-18 — Audit jurnali: kim, qachon, nima (Django LogEntry)
+- **Faza / stage:** Faza 4, Stage 3-3 (`stores/admin.py` `AuditLogAdmin`, `tests/test_audit.py`)
+- **Qaror / vaziyat:** Django admin har qo'shish, o'zgartirish va o'chirishda o'zi `LogEntry` yozadi: foydalanuvchi, vaqt, obyekt, qaysi maydonlar o'zgargani. Biz faqat uni admin'da ko'rsatdik: filtrlar (amal, model, foydalanuvchi), qidiruv, sana bo'yicha. Jurnalni hech kim — hatto superuser ham — qo'sha, o'zgartira yoki o'chira olmaydi.
+- **Nega:** Audit jurnalining qiymati — unga ishonish mumkinligida. Agar xato qilgan odam o'z yozuvini o'chira olsa, jurnal hech narsani isbotlamaydi. Tayyor narsa bor ekan, yangi model yozmaymiz (kamroq kod — kamroq xato).
+- **Cheklovlar (halol):** faqat admin orqali qilingan o'zgarishlar yoziladi (`seed_demo`, shell yoki kelajakdagi bot yozilmaydi); eski va yangi qiymat emas, faqat maydon nomi saqlanadi; bazaga to'g'ridan-to'g'ri kira oladigan odam baribir o'zgartira oladi.
+- **Muqobil:** `django-simple-history` / `django-auditlog` — eski va yangi qiymatlarni ham saqlaydi, lekin har model uchun qo'shimcha jadval; TZ buni so'ramagan.
+- **Tekshiruv savoli:** Nega audit jurnalini superuser ham o'chira olmasligi kerak, axir u hamma narsaga ruxsatli-ku?
+- **Holat:** needs review

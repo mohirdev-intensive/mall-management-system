@@ -1,6 +1,6 @@
 ## Now
-Phase 4, Stage 3 (0.3.0): 3-2 admin login rate limit written, independently reviewed, review fixes applied; pushed.
-Next: 3-3 audit log. Cloudinary is unavailable in Uzbekistan (OPEN_QUESTIONS #30), research before 3-6.
+Phase 4, Stage 3 (0.3.0): 3-1, 3-2 pushed; 3-3 audit log pushed (242 tests green).
+Next: 3-4 analytics (events + daily report). Before 3-6: research image storage instead of Cloudinary (OPEN_QUESTIONS #30).
 
 ## Open
 - [ ] 3-6: research image storage that works from Uzbekistan instead of Cloudinary (OPEN_QUESTIONS #30)
@@ -16,6 +16,7 @@ Next: 3-3 audit log. Cloudinary is unavailable in Uzbekistan (OPEN_QUESTIONS #30
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 3-3: audit log (F14) — Django LogEntry in the admin: time, user, action (Qo'shildi / O'zgartirildi / O'chirildi), object link, changed fields; filters and search; nobody can add, change or delete entries; only the superuser sees it; 6 tests (0.3.0)
 - [x] Stage 3-2: admin login rate limit — 5 failures per address+username, 20 per address, 15 min, 429 page, right password still refused while blocked; fixed `hit()` window (cache.incr reset it to 300 s); independent review: NFKC username key, MAX_ENTRIES 100 000, receivers in AppConfig.ready (0.3.0)
 - [x] Free units on the floor plans: f1-a8 (floor 1 top row now 5 units) and f2-b8 (f2-b5 split), shown as "Ijaraga" / "Сдаётся", not a link; hidden stores keep their unit; checked at 360 px and on a laptop (0.3.0)
 - [x] Stage 3-1: admin — zone chosen from a list of free zones grouped by floor, Store.clean() checks the zone is on its floor's plan, Uzbek admin header, F12 tests (anonymous / non-staff / wrong password), F11 add-store test; 219 tests (0.3.0)
