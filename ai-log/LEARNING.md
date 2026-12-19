@@ -313,4 +313,12 @@
 - **Cheklovlar (halol):** faqat admin orqali qilingan o'zgarishlar yoziladi (`seed_demo`, shell yoki kelajakdagi bot yozilmaydi); eski va yangi qiymat emas, faqat maydon nomi saqlanadi; bazaga to'g'ridan-to'g'ri kira oladigan odam baribir o'zgartira oladi.
 - **Muqobil:** `django-simple-history` / `django-auditlog` — eski va yangi qiymatlarni ham saqlaydi, lekin har model uchun qo'shimcha jadval; TZ buni so'ramagan.
 - **Tekshiruv savoli:** Nega audit jurnalini superuser ham o'chira olmasligi kerak, axir u hamma narsaga ruxsatli-ku?
+- **Holat:** understood — 2026-12-19: to'g'ri va mohiyatli: jurnal superuser'ning o'z harakatlarini ham yozadi; u o'chira olsa, o'z izlarini ham o'chiradi va jurnal hech narsani isbotlamaydi.
+
+## 2026-12-19 — Birinchi admin: login ≠ ro'yxatdan o'tish; Shell'siz serverda superuser yaratish
+- **Faza / stage:** Faza 4, Stage 3 (`stores/management/commands/ensure_admin.py`, `build.sh`, `docs/DEPLOY.md`)
+- **Qaror / vaziyat:** Dasturchi jonli admin'ga kira olmadi: production bazada hali birorta foydalanuvchi yo'q edi. Login formasi faqat *mavjud* akkauntni tekshiradi, yangi nom kiritish uni yaratmaydi — shuning uchun "xato". Lokal bazada (Neon `dev`) yaratilgan akkaunt production'ga (Neon `main`) o'tmaydi: ular alohida bazalar. Endi `build.sh` har deployda `ensure_admin` ni ishga tushiradi: Render Environment'da `DJANGO_SUPERUSER_USERNAME` va `DJANGO_SUPERUSER_PASSWORD` bo'lsa va bunday foydalanuvchi yo'q bo'lsa — superuser yaratiladi.
+- **Nega:** Render bepul tarifida Shell yo'q, `createsuperuser` ni serverda yozib bo'lmaydi. Buyruq *idempotent* (necha marta ishlasa ham natija bir xil): foydalanuvchi bor bo'lsa hech narsa qilmaydi va parolni almashtirmaydi. Parol kodda ham, git'da ham yo'q — faqat Render'da, kirgandan keyin u yerdan ham o'chiriladi (bazada parol xesh ko'rinishida saqlanadi, asl parol emas).
+- **Muqobil:** lokal kompyuterdan production `DATABASE_URL` bilan `createsuperuser` (production manzili noutbukda — xavfli); parolli data migration (parol git'da qoladi).
+- **Tekshiruv savoli:** Nega `ensure_admin` mavjud admin parolini Render'dagi qiymatga qaytarib yozmaydi?
 - **Holat:** needs review

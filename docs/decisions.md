@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-19 — First production admin created by `ensure_admin` in build.sh from DJANGO_SUPERUSER_* env vars
+Why: the developer could not log in to the live admin: no user existed in the production database, and the login page cannot register one. Render's free plan has no Shell for `createsuperuser`. The command creates the superuser only if that username does not exist, runs Django's password validators, never changes an existing password and never prints it; with no variables set it does nothing. The password lives only in the Render Environment and should be removed after the first login.
+Rejected: running `createsuperuser` locally with the production DATABASE_URL (puts the production database address on the laptop, against decisions 2026-12-15); a data migration with a fixed password (a password in git); a sign-up page (F12: one admin, no registration).
+Revisit when: there is a paid plan with Shell, or several admins need accounts (then create them inside the admin).
+
 ## 2026-12-18 — Audit log (F14) = Django's own LogEntry, shown read-only in the admin
 Why: Django's admin already writes a LogEntry (user, time, object, which fields) on every add, change and delete, so F14 needs no new model or library, only a page. The page refuses add, change and delete even to a superuser, and only users with the view_logentry permission (the superuser) see it.
 Limits (known, accepted for the demo): it records changes made through the admin only, not `seed_demo`, the Django shell or a future bot flow (F13a must write its own LogEntry); it names changed fields, not old and new values; someone with direct database access can still edit rows (a tamper-proof log would need an append-only table or an external log service).

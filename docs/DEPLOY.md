@@ -32,6 +32,23 @@
    `.venv\Scripts\python manage.py setup_bot --url https://<servis>.onrender.com`
    → `getWebhookInfo` da `url` to'g'ri, `last error` yo'q. Telegramda `/start` → "GoodBuy ni ochish" → Mini App ochiladi.
 
+## Birinchi admin (bir marta, Stage 3)
+Render free da Shell yo'q, shuning uchun `createsuperuser` ni serverda yozib bo'lmaydi. Uning o'rniga `build.sh`
+har deployda `python manage.py ensure_admin` ni ishga tushiradi (`stores/management/commands/ensure_admin.py`):
+1. Render Dashboard → servis → **Environment** → qo'shing: `DJANGO_SUPERUSER_USERNAME` (masalan `mall-admin`) va
+   `DJANGO_SUPERUSER_PASSWORD` (kamida 8 belgi, faqat raqam emas, oddiy so'z emas — Django tekshiradi). Parolni chatga,
+   kodga yoki skrinshotga yozmang. `DJANGO_SUPERUSER_EMAIL` ixtiyoriy.
+2. **Save, rebuild, and deploy** (yoki keyingi push). Build log'da: `ensure_admin: superuser 'mall-admin' created`.
+   Parol zaif bo'lsa build `password rejected` bilan to'xtaydi, eski versiya ishlashda davom etadi — kuchliroq parol qo'yib qayta deploy.
+3. `https://<servis>.onrender.com/admin/` → shu login va parol bilan kiring.
+4. Kirgandan keyin Render'dan `DJANGO_SUPERUSER_PASSWORD` ni **o'chiring** (parol endi bazada xeshlangan holda; Render'da ochiq turishi shart emas).
+   Keyingi deploylarda log: `no DJANGO_SUPERUSER_* set, skipped` yoki `exists, nothing changed`.
+- Buyruq mavjud foydalanuvchining parolini **hech qachon** o'zgartirmaydi. Parolni admin ichida o'zgartiring:
+  o'ng yuqorida **Parolni o'zgartirish**. Parol unutilsa: Render'da boshqa `DJANGO_SUPERUSER_USERNAME` bilan yangi admin yarating,
+  u bilan kirib eski adminning parolini **Users** bo'limida almashtiring.
+- Lokal (Neon `dev`): `.venv\Scripts\python manage.py createsuperuser` — bu boshqa baza, jonli saytga ta'sir qilmaydi.
+- 5 ta xato urinishdan keyin login 15 daqiqaga bloklanadi (3-2) — parolni shoshmasdan kiriting.
+
 ## Keyingi deploylar
 `main` ga push → GitHub Actions **CI** (`.github/workflows/ci.yml`): PostgreSQL 17 bilan `makemigrations --check`
 va barcha testlar. Render `autoDeployTrigger: checksPass` bilan faqat CI yashil bo'lsa deploy qiladi
