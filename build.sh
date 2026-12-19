@@ -10,3 +10,4 @@ python manage.py collectstatic --no-input
 python manage.py migrate --no-input
 python manage.py createcachetable   # rate-limit counters (settings.CACHES); does nothing if it exists
 python manage.py seed_demo   # demo mall, only into an empty database
+python manage.py ensure_admin   # first admin from DJANGO_SUPERUSER_* (no Shell on the free plan); skips if unset or existing
