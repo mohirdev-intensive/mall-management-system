@@ -14,6 +14,8 @@ from django.conf import settings
 from django.utils import translation
 from django.utils.translation import gettext as _, gettext_noop, ngettext
 
+from analytics.models import Event
+from analytics.record import current_lang, record
 from goodbuy.i18n import lang_path
 from promos.models import Promotion
 from promos.templatetags.promos_tags import localdate
@@ -144,6 +146,8 @@ def _search(text):
     result = search(query)
     if not result.query or len(result.query) < 2:
         return _find()
+    record(Event.Type.SEARCH, query=result.query, results=len(result.stores), source=Event.Source.BOT,
+           lang=current_lang())
     if not result.stores:
         return (_("«%(query)s» bo'yicha do'kon topilmadi. Kategoriyani tanlab ko'ring:") % {"query": escape(query)},
                 _categories_keyboard())
@@ -165,6 +169,8 @@ def _search(text):
 # Menu handlers by their Uzbek text. A button arrives as its text in the chat's language, so _handler()
 # also accepts the translation (an old keyboard in the other language keeps working too).
 MENU = {FIND: _find, MAP: _map, PROMOS: _promos, ABOUT: _about, ADDRESS: _address, CONTACT: _contact, LANGUAGE: _language}
+# Menu items that are the bot's version of a page the site counts (F15)
+BOT_EVENTS = {_promos: Event.Type.PROMO_VIEW, _map: Event.Type.MAP_OPEN}
 
 
 def _handler(text):
@@ -209,6 +215,8 @@ def reply_to(update: dict):
             body, markup = _("Menyu pastda 👇"), menu_keyboard()
         elif handler := _handler(text):
             body, markup = handler()
+            if handler in BOT_EVENTS:
+                record(BOT_EVENTS[handler], source=Event.Source.BOT, lang=current_lang())
         else:
             body, markup = _search(text)
 

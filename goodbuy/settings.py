@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     "stores",
     "promos",
     "bot",
+    "analytics",  # F15: events and the daily report (v0.3.0)
 ]
 
 MIDDLEWARE = [

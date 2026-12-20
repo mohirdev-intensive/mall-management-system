@@ -8,6 +8,8 @@ from django.utils.cache import patch_vary_headers
 from django.utils.translation import gettext
 from django.views.decorators.http import require_safe
 
+from analytics.models import Event
+from analytics.record import record_view
 from goodbuy.seo import mall_jsonld, store_jsonld
 
 from promos.models import Promotion
@@ -72,6 +74,7 @@ def catalog(request):
 def store_detail(request, slug):
     """PRD F4: store card with "show on map", call, Telegram and share."""
     store = get_object_or_404(Store.objects.active().select_related("floor", "category"), slug=slug)
+    record_view(request, Event.Type.STORE_VIEW, store)
     # the public address, not request.get_host(): a forged Host header must not end up in shared links
     share_url = settings.SITE_URL + store.get_absolute_url()
     promos = store.promotions.current().select_related("store__category", "store__floor")
@@ -173,6 +176,8 @@ def floor_map(request):
         raise Http404("No floors")
     if target and target.floor_id != floor.id:
         target = None  # the user switched to another floor
+    if "floor" not in request.GET:  # an open, not a switch between floor tabs (independent review 2026-12-19)
+        record_view(request, Event.Type.MAP_OPEN, target)
 
     plan = floormap.load(floor.svg)
     labels = []
