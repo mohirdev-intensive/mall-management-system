@@ -4,10 +4,18 @@ The cache is a table in PostgreSQL (settings.CACHES), so both gunicorn workers s
 Each counter stores (count, window end). The window end is kept in the value because Django's cache.incr()
 rewrites the entry with the default 300 s timeout, which silently turned a 15 min window into
 "5 min after the last request" (found 2026-12-18, docs/lessons.md).
+
+Privacy (F17): keys hold a keyed hash, never the address itself, and finished counters are deleted. Django's
+DatabaseCache alone would keep them until the table has MAX_ENTRIES rows, that is for months on a small site.
 """
 import time
 
 from django.core.cache import cache
+from django.db import connection
+from django.utils import timezone
+from django.utils.crypto import salted_hmac
+
+PURGE_EVERY = 60  # seconds
 
 
 # Render appends the visitor's address and then 2 more of its own proxy hops to X-Forwarded-For.
@@ -29,7 +37,16 @@ def client_ip(request):
 
 
 def _key(scope, key):
-    return f"rl:{scope}:{key}"
+    # HMAC with SECRET_KEY: a plain hash of an IPv4 address can be reversed by trying all 4 billion of them
+    return f"rl:{scope}:{salted_hmac('goodbuy.ratelimit', str(key), algorithm='sha256').hexdigest()}"
+
+
+def purge_expired():
+    """Delete finished counters, at most once per PURGE_EVERY seconds (called when a new window starts)."""
+    table = getattr(cache, "_table", None)  # only the database cache keeps expired rows
+    if table and cache.add("rl-purged", 1, PURGE_EVERY):
+        with connection.cursor() as cursor:
+            cursor.execute(f"DELETE FROM {connection.ops.quote_name(table)} WHERE expires < %s", [timezone.now()])
 
 
 def _current(cache_key, now):
@@ -47,7 +64,10 @@ def hit(scope, key, limit, window):
     tries per minutes that is harmless; it never lets the count run away.
     """
     cache_key, now = _key(scope, key), time.time()
-    count, ends = _current(cache_key, now) or (0, now + window)
+    running = _current(cache_key, now)
+    if running is None:
+        purge_expired()
+    count, ends = running or (0, now + window)
     count += 1
     cache.set(cache_key, (count, ends), timeout=int(ends - now) + 1)
     return count <= limit
