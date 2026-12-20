@@ -11,6 +11,13 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Privacy (F17): chat language kept 12 months, /delete in the bot, no consent banner
+Why: TZ §7 asks for a privacy policy and a retention period. The developer approved all three points. The chat id is the only personal data in our tables; 12 months covers a person who visits a mall once or twice a year. No banner: no advertising or tracking cookies, anonymous statistics, no phone numbers collected. The page reads both periods from the code that deletes the data.
+Also changed: rate-limit counters now store an HMAC of the address instead of the address, and finished counters are deleted at most once a minute. Before this, Django's DatabaseCache kept expired rows until 100,000 entries, so the page's promise about addresses would have been false.
+Rejected: 3 months (the choice is forgotten too often); no limit (against TZ §7); deletion by writing to the admin (slow, manual).
+Limits: prune_chats and prune_events run only on deploy, so rows can outlive the period until the next one. The text was not checked by a lawyer (TZ §7 asks for it) and the page says so.
+Revisit when: a form collects a phone number (consent goes on that form), or there is a real client with a lawyer.
+
 ## 2026-12-20 — Analytics details decided by the developer: 90 days, share apart, result count stored, no "no result" list
 Supersedes the ASSUMPTION part of "2026-12-19 — Analytics (F15)" (OPEN_QUESTIONS #31); the rest of that entry stands.
 Why: (1) the final search word comes from the browser, with the server limiting length and request rate because browser data can be faked; (2) events are kept 90 days instead of 180: enough to compare a month with the previous one, and the free database stays small. The TZ gives no retention period (checked 2026-12-20); §3 asks for day/week/month reports, which 90 days covers; (3) "share" stays its own column: a caller plans to visit, a sharer shows a friend, and adding them up would inflate contacts; (4) the "words with no result" list is removed from the report for now, but each search stores its number of results (`Event.results`, 0 = nothing found). The top-10 counts all searches, with or without results.

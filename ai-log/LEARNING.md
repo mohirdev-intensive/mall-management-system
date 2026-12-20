@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Maxfiylik va'dasi kodda tekshiriladi: expired ≠ deleted
+- **Faza / stage:** Faza 4, Stage 3, F17 (`goodbuy/ratelimit.py`, `templates/stores/privacy.html`)
+- **Qaror / vaziyat:** Sahifaga "IP manzil 1 daqiqa turadi" deb yozilgan edi. Tekshirsak, Django'ning baza cache'i muddati o'tgan qatorni o'qimaydi, lekin o'chirmaydi (faqat 100 000 qatordan oshganda). Endi bazaga manzil emas, uning HMAC kodi yoziladi va tugagan hisoblar o'chiriladi.
+- **Nega:** "Muddati o'tgan" va "o'chirilgan" boshqa-boshqa narsa. Oddiy hash yetmaydi: IPv4 manzillar 4 milliardcha, hammasini sinab, asl manzilni topish mumkin. HMAC esa SECRET_KEY ni ham talab qiladi.
+- **Muqobil:** Redis (muddati o'tganini o'zi o'chiradi, lekin yana bitta xizmat); matnni yumshatish (muammo qolardi).
+- **Tekshiruv savoli:** Nega IP manzilni oddiy SHA-256 bilan hash qilish yetarli emas, HMAC nima qo'shadi?
+- **Holat:** understood (birinchi yarmi) — 2026-12-20: hash'ni ortga qaytarmasdan, hamma variantni sinab topish mumkinligini to'g'ri tushuntirdi. Aytilmagani: HMAC nima qo'shadi (SECRET_KEY bazada yo'q, shuning uchun faqat bazani olgan odam variantlarni sinay olmaydi).
+
 ## 2026-12-16 — Ko'p tilli sayt: gettext, til URL'da, ma'lumot uchun ikki ustun
 - **Faza / stage:** Faza 4, Stage 2-5 (`goodbuy/urls.py`, `locale/ru/`, `scripts/i18n.py`, `bot/models.py`)
 - **Qaror / vaziyat:** Interfeys matnlari shablonda `{% translate "Kategoriyalar" %}`, Python'da `_("...")` bilan o'raladi. Asl matn o'zbekcha; ruscha tarjima `django.po` faylida, Django esa ishlaganda uning kompilyatsiya qilingan `django.mo` nusxasini o'qiydi. Til URL'da: `/stores/` o'zbekcha, `/ru/stores/` ruscha. Do'kon tavsifi kabi ma'lumot bazada ikki ustunda (`description_uz`, `description_ru`), `store.description` faol tilni qaytaradi, rus ustuni bo'sh bo'lsa o'zbekchasini.

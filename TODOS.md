@@ -1,6 +1,6 @@
 ## Now
-Phase 4, Stage 3 (0.3.0): the 3-4 deploy (11bc95e) failed on Render in `ensure_admin`, not in analytics; fixed and tested, not committed. The live site still runs the previous version.
-Next: commit, push, check /e/ and Admin → Statistika live; then F17 privacy page.
+Phase 4, Stage 3 (0.3.0): 3-1…3-4 and F17 (privacy page, /delete, 12-month pruning) pushed 2026-12-20.
+Next: the developer tries /delete in the bot and looks at Admin → Statistika; then the independent review of auth/webhook/initData.
 
 ## Open
 - [ ] Run tests on a local PostgreSQL 17 (installed on the laptop) instead of Neon: 1 min instead of 18 (docs/lessons.md 2026-12-20)
@@ -19,6 +19,7 @@ Next: commit, push, check /e/ and Admin → Statistika live; then F17 privacy pa
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] F17: privacy page (uz, ru), bot /privacy and /delete, chat ids pruned after 12 months, addresses hashed in rate-limit counters (0.3.0)
 - [x] Fix: a deploy no longer fails when only DJANGO_SUPERUSER_PASSWORD is removed from Render and the admin exists (0.3.0)
 - [x] Developer removed DJANGO_SUPERUSER_PASSWORD from Render (0.3.0)
 - [x] Stage 3-4: analytics (F15) — Event table, card/promotions/map counted on the server, final search word and call/Telegram/share by beacon `/e/`, bot searches; admin "Statistika": days, top-10 words; number of results stored per search; robots and floods not counted, no personal data, 90-day prune; independent review fixed 6 points; 25 tests (0.3.0)
