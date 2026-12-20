@@ -3,6 +3,7 @@ from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
 from django.urls import path
 
+from analytics.views import beacon
 from bot.views import webapp_auth, webhook
 from goodbuy import adminlogin
 from goodbuy.seo import SITEMAPS, robots_txt
@@ -28,6 +29,7 @@ urlpatterns += [
     path("sitemap.xml", sitemap, {"sitemaps": SITEMAPS}, name="sitemap"),
     path("bot/webhook/", webhook, name="bot-webhook"),
     path("tg/auth/", webapp_auth, name="webapp-auth"),
+    path("e/", beacon, name="beacon"),  # analytics from static/js/stats.js (F15)
     path("admin/login/", adminlogin.login, name="admin-login"),  # before admin/: rate limited login (F16)
     path("admin/", admin.site.urls),
 ]
