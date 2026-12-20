@@ -17,6 +17,31 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-21 — Admin panel, rent section, statistics, picture upload (0.3.0)
+Source: developer, 2026-12-21 (Stage 3 of docs/STAGES.md; F18 asked by the developer on 2026-12-20)
+
+### Added
+- Admin panel in Uzbek for stores, floors, categories and promotions; a store's place is chosen from the free units of its floor.
+- Picture upload for stores and promotions: re-encoded to a small WebP without the photo's location, cropped to the page frame around its sharpest part, stored in Neon Object Storage.
+- Rent section: /rent/ lists the free units with the administration's contacts, free units are red and clickable on the map, the bot has a "🏢 Ijara" button.
+- Audit log in the admin: who added, changed or deleted what and when; read-only, for the superuser only.
+- "Statistika" in the admin: visits per day, top-10 search words, card, promotion, map, call, Telegram and share counts; no personal data, kept 90 days.
+- Privacy page in Uzbek and Russian; bot commands /privacy and /delete.
+- The first admin is created on deploy from Render settings, with a documented way to recover a forgotten password.
+
+### Changed
+- Admin login is limited: 5 wrong passwords per address and name, 20 per address, then 15 minutes of waiting.
+- Bot chats are forgotten after 12 months; rate-limit counters keep a keyed hash instead of the visitor's address.
+- The bot answers at most a set number of messages per chat, so one user cannot use up the server.
+- The first visit after 15 idle minutes takes about 40 seconds (Render free plan, kept on purpose; docs/DEPLOY.md).
+
+### Fixed
+- The store cover always showed the top of its picture instead of the middle.
+- A wrong demo picture or floor plan name in the admin turned pages into an error 500; it is refused now.
+- Odd filter values and a bad webhook header gave an error 500 instead of a clear answer.
+- A deploy failed when only the admin password was removed from Render.
+- Storage settings pasted in quotes on Render made the picture upload fail with an error 500.
+
 ## 2026-12-17 — Promotions, Uzbek and Russian, full bot menu, new design (0.2.0)
 Source: developer, 2026-12-17 (Stage 2 of docs/STAGES.md)
 

@@ -62,7 +62,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 **Testlar:** muddati o'tgan aksiya chiqmaydi (sayt va bot); `initData` soxta/eski hash bilan rad etiladi; til almashtirish saqlanadi.
 **Tayyor:** PRD F7–F10 mezonlari; VERSION = 0.2.0, CHANGELOG, `git tag -a v0.2.0`. — **bajarildi 2026-12-17** (jonli tekshiruv va Lighthouse: TODOS.md 2-7).
 
-## Stage 3 — Boshqaruv · 0.3.0
+## Stage 3 — Boshqaruv · 0.3.0 ✅ 2026-12-21
 **Maqsad:** admin ma'lumotni o'zi yangilaydi; minimal analitika va xavfsizlik.
 **Vazifalar:**
 - [x] Django admin: do'konlar, qavatlar (zona ↔ do'kon), kategoriyalar, aksiyalar (F11); faqat staff (F12) — 3-1: zona bo'sh zonalar ro'yxatidan, `Store.clean()` zonani qavat rejasida tekshiradi. har qavatda bitta bo'sh joy (f1-a8, f2-b8), xaritada "Ijaraga"
@@ -72,12 +72,12 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 - [x] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17) — 3-2: login rate limit bajarildi (manzil+login 5, manzil 20, 15 daq., 429); F17 bajarildi: /privacy/, bot /delete, chat ID 12 oy
 - [x] Ijara bo'limi (F18, dasturchi so'rovi): /rent/, xaritada bosiladigan bo'sh joylar, botda "🏢 Ijara"
 - [x] Mustaqil review: auth, webhook, initData (AGENTS.md §7) — 2026-12-20: 0 jiddiy, 2 o'rta, 7 past; 7 tasi tuzatildi
-- [ ] F13a (oxirgi, zaxira): ijarachi Telegram ID ↔ do'kon; botda aksiya yuborish → "kutilmoqda" → admin tasdiqlaydi
+- [ ] F13a (oxirgi, zaxira) — 0.3.0 ga kirmadi (2026-12-21), Yakun'dan oldin vaqt qolsa: ijarachi Telegram ID ↔ do'kon; botda aksiya yuborish → "kutilmoqda" → admin tasdiqlaydi
 **Testlar:** bog'lanmagan foydalanuvchi aksiya yubora olmaydi; tasdiqlanmagan aksiya ko'rinmaydi; staff bo'lmagan foydalanuvchi admin ga kira olmaydi; ko'p urinish bloklanadi; event yoziladi; hisobot to'g'ri sanaydi.
 **Tayyor:** PRD F11–F17 (+ F13a, agar vaqt yetsa) mezonlari; VERSION = 0.3.0, CHANGELOG, `git tag -a v0.3.0`.
 
 ## Yakun — 26-dek
-- [x] Cold start natijasi bo'yicha qaror — Render free qoladi (2026-12-20); README da "birinchi ochilish ~40 s" deb yoziladi
+- [x] Cold start natijasi bo'yicha qaror — Render free qoladi (2026-12-20); README da "birinchi ochilish ~40 s" yozildi (0.3.0)
 - [ ] README (jonli havola, skrinshotlar), `docs/DEPLOY.md` (rollback bilan)
 - [ ] `PORTFOLIO.md` (dasturchi o'zi), `ai-log/PROGRESS.md`, demo video
 - [ ] Repo public, SUBMISSION.md tekshiruv ro'yxati

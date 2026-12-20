@@ -1,18 +1,18 @@
 ## Now
-Phase 4, Stage 3 (0.3.0): 3-1…3-4, F17 and F18 (rent section, contact @eshmurod0va) pushed 2026-12-20.
-Independent review done: 7 of 9 findings fixed and pushed, L3 and L7 wait in Open. 3-6 picture upload is built and tested and pushed (323 tests); the developer added the Render settings.
-Next: live upload works; crop to the frame pushed; the developer uploads a large picture again, then release 0.3.0.
+Phase 4, Stage 3 done: release 0.3.0 prepared 2026-12-21 (VERSION, CHANGELOG, README, 327 tests); waits for the developer's push and tag.
+F13a left out of 0.3.0 (decisions.md). Developer: clear the Nova Shoes upload in the live admin (back to the demo picture).
+Next: Yakun stage (26 Dec): DEPLOY.md check, PORTFOLIO.md by the developer, PROGRESS.md, demo video, repo public.
 
 ## Open
 - [ ] Review L3, L7 (no effect today): login limit by IPv6 /64 (the host has no AAAA record, 2026-12-20; needed with a custom domain); Mini App token is not renewed after 12 h (before F13a)
 - [ ] Run tests on a local PostgreSQL 17 (installed on the laptop) instead of Neon: 1 min instead of 18 (docs/lessons.md 2026-12-20)
 - [ ] Analytics: show the share of successful searches (TZ §8) and words with no result; `Event.results` is already stored
 - [ ] Admin labels: model and filter names still English ("Stores | store", "Filter by"); Uzbek verbose_name needs migrations
-- [ ] 3-6: check a picture upload on the live site after the Render settings are added
 - [ ] robots.txt once answered `Disallow: /` on the first request after a pause, then our own file on every retry: check again after >=15 min idle (Render waking page?) before choosing hosting (#24)
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
-- [ ] README: say that the first visit after a pause takes about 40 s (Render free, decided 2026-12-20)
-- [ ] Stage 3: F13a minimal tenant flow (bot promotion -> admin approval), last task, first to cut
+- [ ] F13a minimal tenant flow (bot promotion -> admin approval): left out of 0.3.0, only if time remains before 26 Dec
+- [ ] Developer: in the live admin clear the Nova Shoes upload (back to the demo picture)
+- [ ] Developer: GitHub Release for v0.3.0 after the tag is pushed
 - [ ] Make the repo public before submission
 
 ## Phases
@@ -21,6 +21,9 @@ Next: live upload works; crop to the frame pushed; the developer uploads a large
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 3 release 0.3.0: VERSION, CHANGELOG, README (rent, admin, privacy sections, ~40 s note, new rent and store screenshots), STAGES, 327 tests, docs_check (0.3.0)
+- [x] 3-6 checked live by the developer: an uploaded picture shows on the site and in the Mini App (0.3.0)
+- [x] 3-6: admin picture upload — WebP, no GPS, 600x400 minimum, cropped to 16:10 around the sharpest part, Neon Object Storage, old files removed; store cover centred (0.3.0)
 - [x] F18: rent section — /rent/ with free units and contacts, free units clickable and red on the map, bot button "🏢 Ijara" (0.3.0)
 - [x] F17: privacy page (uz, ru), bot /privacy and /delete, chat ids pruned after 12 months, addresses hashed in rate-limit counters (0.3.0)
 - [x] Fix: a deploy no longer fails when only DJANGO_SUPERUSER_PASSWORD is removed from Render and the admin exists (0.3.0)

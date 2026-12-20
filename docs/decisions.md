@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Release 0.3.0 without F13a (tenant sends a promotion from the bot)
+Why: STAGES.md named F13a "last, first to cut"; Stage 3 took longer (review fixes, picture storage) and five days remain until 26 Dec for the Yakun tasks (README, DEPLOY, portfolio, demo video). The admin already adds promotions for any store.
+Rejected: holding the release until F13a is done (the finished work would wait unreleased and untagged).
+Revisit when: Yakun tasks are done before 26 Dec, or the stakeholder asks for tenants to post themselves.
+
 ## 2026-12-21 — Uploads: at least 600x400, cropped to the 16:10 frame around the sharpest part
 Why: the first live upload was a 194x242 thumbnail: it was stretched and looked blurred, and the cover showed only its top. The developer wants the picture to fill the frame. A picture higher than 16:10 is cropped at upload, and the rows with the most fine detail are kept, because the subject is usually in focus. The cover itself had a CSS fault (a grid row grew with the picture, so nothing was centred), fixed for the demo pictures too.
 Rejected: the whole picture over a blurred copy of itself (built first, the developer saw it and did not want it, never released); a plain centre crop (cuts a subject that is not in the middle); a crop tool in the admin (more work than Stage 3 allows).

@@ -2,13 +2,14 @@
 
 <p align="center">
   Savdo markazi portali: kerakli do'konni toping, aksiyalarni ko'ring va do'konni qavat xaritasida toping — saytda va Telegramda.<br>
-  <sub>Versiya 0.2.0 · mobil veb + noutbuk + Telegram Mini App · o'zbek va rus tilida · Django · HTMX · PostgreSQL</sub>
+  <sub>Versiya 0.3.0 · mobil veb + noutbuk + Telegram Mini App · o'zbek va rus tilida · Django · HTMX · PostgreSQL</sub>
 </p>
 
-<p align="center"><a href="https://goodbuy-kzdm.onrender.com"><b>Live demo</b></a> (Render free: 15 daqiqa ishlatilmasa uxlaydi, birinchi ochilish sekin) · Telegram: <a href="https://t.me/GoodBuyMallBot">@GoodBuyMallBot</a> · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><a href="https://goodbuy-kzdm.onrender.com"><b>Live demo</b></a> (Render free: 15 daqiqa ishlatilmasa uxlaydi, keyingi birinchi ochilish ~40 soniya) · Telegram: <a href="https://t.me/GoodBuyMallBot">@GoodBuyMallBot</a> · <a href="#part-2-for-engineers">For engineers</a></p>
 
-> **Holat (2026-12-17):** 0.2.0 — qidiruv, katalog, do'kon sahifasi, qavat xaritasi, aksiyalar, botning to'liq menyusi,
-> o'zbek va rus tillari, SEO jonli saytda ishlaydi. Lighthouse mobil: 96–99 / 96–100 / 100 / 100.
+> **Holat (2026-12-21):** 0.3.0 — qidiruv, katalog, do'kon sahifasi, qavat xaritasi, aksiyalar, ijara bo'limi, botning
+> to'liq menyusi, o'zbek va rus tillari, SEO va o'zbekcha admin panel (rasm yuklash, jurnal, statistika) jonli saytda ishlaydi.
+> Lighthouse mobil (0.2.0 da o'lchangan): 96–99 / 96–100 / 100 / 100.
 > Demo savdo markazi va do'konlar o'ylab topilgan; rasmlar Unsplash ([mualliflar](static/img/CREDITS.md)).
 
 ---
@@ -36,9 +37,10 @@ Xuddi shu ilova Telegram bot ichida Mini App bo'lib ochiladi.
 <tr>
 <td><img src="docs/readme/promos.jpg" alt="Aksiyalar: savdo markazi yarmarkasi va do'kon aksiyalari, muddati bilan"></td>
 <td><img src="docs/readme/card-ru.jpg" alt="Do'kon sahifasi rus tilida: Показать на карте, Позвонить, Акция"></td>
-<td colspan="2"><img src="docs/readme/laptop.jpg" alt="Noutbukda bosh sahifa: menyu, qidiruvli katta rasm, hisoblagichli yarmarka lentasi, dumaloq kategoriyalar, aksiya kartalari"></td>
+<td><img src="docs/readme/rent.jpg" alt="Ijaraga joylar: 2 ta bo'sh joy, xaritada ko'rish, ma'muriyat telefoni va Telegrami"></td>
+<td><img src="docs/readme/laptop.jpg" alt="Noutbukda bosh sahifa: menyu, qidiruvli katta rasm, hisoblagichli yarmarka lentasi, dumaloq kategoriyalar, aksiya kartalari"></td>
 </tr>
-<tr><td>Aksiyalar</td><td>Rus tilida</td><td colspan="2">Noutbukda</td></tr>
+<tr><td>Aksiyalar</td><td>Rus tilida</td><td>Ijara</td><td>Noutbukda</td></tr>
 </table>
 
 ## Kategoriya yoki qidiruv bilan toping
@@ -71,6 +73,26 @@ manzil va ish vaqti, bog'lanish, til. Tugmalar sayt sahifalarini Telegram ichida
 serverda Telegram imzosi bilan tekshiriladi. Sayt va bot o'zbek (lotin) va rus tilida; ruscha sahifalar `/ru/` ostida,
 botda tanlangan til eslab qolinadi.
 
+## Ijara: bo'sh joylar
+
+Do'kon ochmoqchi bo'lgan odam "Ijara" bo'limida bo'sh joylarni ko'radi, xaritada ularni topadi (bo'sh joy qizil va
+bosiladi) va ma'muriyatga qo'ng'iroq qiladi yoki Telegram'da yozadi. Botda "🏢 Ijara" tugmasi bor.
+
+## Admin panel
+
+Savdo markazi xodimi `/admin/` da do'kon, qavat, kategoriya va aksiyalarni o'zbek tilida o'zi yangilaydi:
+- do'kon joyi qavatdagi bo'sh joylar ro'yxatidan tanlanadi;
+- rasm yuklanadi: kichraytiriladi, joylashuv (GPS) ma'lumoti o'chiriladi, sahifa ramkasiga qirqiladi;
+- "Jurnal": kim, qachon, nimani o'zgartirgani;
+- "Statistika": kunlik tashriflar, eng ko'p qidirilgan 10 so'z, qo'ng'iroq va Telegram bosishlari (shaxsiy ma'lumotsiz).
+
+Kirish himoyalangan: bir necha marta noto'g'ri parol kiritilsa, 15 daqiqa kutiladi.
+
+## Maxfiylik
+
+[Maxfiylik siyosati](https://goodbuy-kzdm.onrender.com/privacy/) o'zbek va rus tilida. Botda `/privacy` va `/delete`
+(chat ma'lumotini o'chirish); bot chatlari 12 oydan keyin o'chiriladi, statistika 90 kun saqlanadi.
+
 ## Qidiruv tizimlari va havola ko'rinishi
 
 `sitemap.xml` (ikki tilda), `robots.txt`, har sahifada canonical va hreflang, do'kon va savdo markazi uchun JSON-LD.
@@ -78,8 +100,8 @@ Telegram'da ulashilgan havola rasm bilan chiqadi.
 
 ## Keyingi versiyalar
 
-0.3.0 — admin panel (do'kon, qavat, aksiya, rasm yuklash), o'zgarishlar jurnali, analitika, login himoyasi,
-maxfiylik siyosati. Reja: [docs/STAGES.md](docs/STAGES.md).
+Ijarachi o'z do'koni aksiyasini botdan yuborishi va admin tasdiqlashi (F13a) keyinga qoldirildi.
+Reja: [docs/STAGES.md](docs/STAGES.md).
 
 ## Dizayn
 
@@ -96,12 +118,14 @@ Shrift Manrope bilan ko'rish uchun lokal serverda oching: `python -m http.server
 
 ## How it fits together
 
-- **Django ilova** (`goodbuy/` sozlamalar, SEO, til; `stores/` sahifalar va xarita; `promos/` aksiyalar; `bot/` Telegram webhook, `setup_bot` buyrug'i va Mini App imzosini tekshirish; `analytics/` keyingi bosqichda)
+- **Django ilova** (`goodbuy/` sozlamalar, SEO, til; `stores/` sahifalar va xarita; `promos/` aksiyalar; `bot/` Telegram webhook, `setup_bot` buyrug'i va Mini App imzosini tekshirish; `analytics/` voqealar va admin "Statistika")
 - **PostgreSQL** (Neon): do'konlar, qavatlar, aksiyalar; qidiruv uchun `pg_trgm`
+- **Rasmlar**: admin yuklagani Neon Object Storage'da (`stores/storage.py`, boto3), yuklashda WebP ga o'giriladi va qirqiladi (`stores/pictures.py`); demo rasmlar `static/`
+- **Xavfsizlik**: admin login limiti, Telegram imzosi, webhook secret, bot xabar limiti; mustaqil review natijalari [decisions.md](docs/decisions.md)
 - **Qidiruv** (`stores/search.py`): kirill→lotin, ruscha sinonimlar, `pg_trgm` bilan xatoga chidamli
 - **Xarita**: inline SVG + `svg-pan-zoom` + telefon uchun pinch
 - **Tillar**: `i18n_patterns` (o'zbekcha prefikssiz, ruscha `/ru/`), tarjimalar `locale/ru/`, `scripts/i18n.py extract|compile|check`
-- **Hosting**: Render free + Neon (`render.yaml`, `build.sh`); deploy faqat GitHub Actions testlari o'tgandan keyin; birinchi ochilish kechikishi o'lchanadi
+- **Hosting**: Render free + Neon (`render.yaml`, `build.sh`); deploy faqat GitHub Actions testlari o'tgandan keyin; uxlagandan keyingi birinchi ochilish ~40 s (bepul tarif, ataylab)
 
 Batafsil: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
