@@ -1,15 +1,17 @@
 ## Now
 Phase 4, Stage 3 (0.3.0): 3-1…3-4, F17 and F18 (rent section, contact @eshmurod0va) pushed 2026-12-20.
-Next: the developer tries /delete and "🏢 Ijara" in the bot (send /menu first for the new keyboard) and looks at Admin → Statistika; then the independent review of auth/webhook/initData.
+Rent and Statistika checked by the developer. Independent review 2026-12-20: 0 high, 2 medium, 7 low. Seven are fixed and pushed (309 tests); L3 and L7 wait in Open.
+Next: the hosting decision (cold start ≥ 40 s, OPEN_QUESTIONS #24), then 3-6 image storage.
 
 ## Open
+- [ ] Review L3, L7 (no effect today): login limit by IPv6 /64 (the host has no AAAA record, 2026-12-20; needed with a custom domain); Mini App token is not renewed after 12 h (before F13a)
 - [ ] Run tests on a local PostgreSQL 17 (installed on the laptop) instead of Neon: 1 min instead of 18 (docs/lessons.md 2026-12-20)
 - [ ] Analytics: show the share of successful searches (TZ §8) and words with no result; `Event.results` is already stored
 - [ ] Admin labels: model and filter names still English ("Stores | store", "Filter by"); Uzbek verbose_name needs migrations
 - [ ] 3-6: research image storage that works from Uzbekistan instead of Cloudinary (OPEN_QUESTIONS #30)
 - [ ] robots.txt once answered `Disallow: /` on the first request after a pause, then our own file on every retry: check again after >=15 min idle (Render waking page?) before choosing hosting (#24)
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
-- [ ] Cold start rounds 2-3 after ≥1 h idle (site + bot /start), then choose hosting (OPEN_QUESTIONS #24)
+- [ ] Choose hosting that does not sleep: 3 rounds measured, site median ≥ 40 s against the 5 s limit (OPEN_QUESTIONS #24)
 - [ ] Stage 3: F13a minimal tenant flow (bot promotion -> admin approval), last task, first to cut
 - [ ] Make the repo public before submission
 

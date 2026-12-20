@@ -11,6 +11,13 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Fixes after the independent review: bot limit 30 messages/min per chat, admin file names checked, RECOVER switch for a second superuser
+Why: a fresh agent read the auth, webhook, initData and rate-limit code without our notes: 0 high, 2 medium, 7 low. The developer approved fixing seven. (1) The site's limits never covered the bot, so one chat could fill the free database; now 30 messages a minute per chat, the rest get no answer, and bot events share the site-wide limits. (2) A wrong photo name made public pages answer 500 in production; the admin refuses it and the pages fall back to the category photo or the icon. (3) Site-wide analytics counters count accepted events only.
+Changed from the reviewer's proposal: it suggested that ensure_admin always skips when a superuser exists. docs/DEPLOY.md uses the same command to get back in after a forgotten password, so that would have locked the developer out. A second superuser now needs DJANGO_SUPERUSER_RECOVER=1.
+Limits: one address can still use up the daily analytics quota in about 2.8 hours (120 a minute against 20,000; it was 67 minutes). Only statistics suffer; a longer counter per address would contradict the 1 minute promised on the privacy page. A floor plan that disappears after it was saved still breaks /map/ and /rent/.
+Rejected: a middleware that refuses odd characters everywhere (hides which input each view accepts).
+Revisit when: real visitors hit the bot limit, or the site gets a custom domain with IPv6 (finding L3).
+
 ## 2026-12-20 — Rent section (F18): free units are computed from the floor plans, contact by phone/Telegram, no form
 Why: the developer asked for it; the TZ does not. A unit is free when no store (hidden ones included) is bound to its zone, the same rule the map already used, so the list can never disagree with the map and the admin has nothing extra to fill in. No application form: it would collect names and phone numbers (consent, retention, spam protection) right after the privacy page promised we do not.
 Rejected: a Unit table with area and price (nobody gave us these numbers; worth it when the stakeholder does); an application form (above); a made-up Telegram username (it could belong to a real person).

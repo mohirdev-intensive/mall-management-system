@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Limit har bir kirish yo'liga kerak (sayt va bot)
+- **Faza / stage:** Faza 4, Stage 3, mustaqil review (`bot/replies.py`, `analytics/record.py`)
+- **Qaror / vaziyat:** Saytda so'rovlar limiti bor edi, botda yo'q. Endi har chat daqiqasiga 30 ta xabar yubora oladi.
+- **Nega:** Sayt limiti brauzer so'rovining IP manziliga qaraydi. Bot xabarlari esa hammasi Telegram serveridan keladi, shuning uchun IP bo'yicha ajratib bo'lmaydi: bu yerda kalit chat ID bo'ladi. Webhook kaliti ham yordam bermaydi: u xabar Telegram'dan kelganini isbotlaydi, yozgan odam yomon niyatli emasligini emas.
+- **Muqobil:** limitni faqat bazaga yozishga qo'yish (bot baribir har xabarda qidiruv qiladi, serverni band qiladi).
+- **Tekshiruv savoli:** Saytda so'rovlar limiti bor edi. Nega u botni himoya qilmadi?
+- **Holat:** needs review — 2026-12-20 so'raldi, javob berilmagan.
+
 ## 2026-12-20 — Hisoblab topiladigan ma'lumot bazada saqlanmaydi (bo'sh joylar)
 - **Faza / stage:** Faza 4, Stage 3, F18 (`stores/rent.py`)
 - **Qaror / vaziyat:** "Bo'sh joylar" uchun jadval yoki "bo'sh" belgisi qo'shilmadi. Ro'yxat har safar hisoblanadi: qavat rejasidagi zonalar minus do'konlarga biriktirilgan zonalar. Xarita, sahifa va bot bitta `free_units()` funksiyasidan oladi.
