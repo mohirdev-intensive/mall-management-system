@@ -1,7 +1,7 @@
 ## Now
 Phase 4, Stage 3 (0.3.0): 3-1…3-4, F17 and F18 (rent section, contact @eshmurod0va) pushed 2026-12-20.
 Independent review done: 7 of 9 findings fixed and pushed, L3 and L7 wait in Open. 3-6 picture upload is built and tested and pushed (323 tests); the developer added the Render settings.
-Next: the developer uploads a picture again on the live site (fix for quoted settings is pushed), then release 0.3.0.
+Next: live upload works; crop to the frame pushed; the developer uploads a large picture again, then release 0.3.0.
 
 ## Open
 - [ ] Review L3, L7 (no effect today): login limit by IPv6 /64 (the host has no AAAA record, 2026-12-20; needed with a custom domain); Mini App token is not renewed after 12 h (before F13a)

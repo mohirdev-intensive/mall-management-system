@@ -11,6 +11,12 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-21 — Uploads: at least 600x400, cropped to the 16:10 frame around the sharpest part
+Why: the first live upload was a 194x242 thumbnail: it was stretched and looked blurred, and the cover showed only its top. The developer wants the picture to fill the frame. A picture higher than 16:10 is cropped at upload, and the rows with the most fine detail are kept, because the subject is usually in focus. The cover itself had a CSS fault (a grid row grew with the picture, so nothing was centred), fixed for the demo pictures too.
+Rejected: the whole picture over a blurred copy of itself (built first, the developer saw it and did not want it, never released); a plain centre crop (cuts a subject that is not in the middle); a crop tool in the admin (more work than Stage 3 allows).
+Limits: the choice is a guess and can be wrong; only the cropped version is kept. The promotion card (16:7) and the laptop cover are wider than 16:10 and cut more. Pictures uploaded before this change must be uploaded again. ASSUMPTION: 600x400 is our choice.
+Revisit when: an admin complains about a wrong crop, then add the choice top / middle / bottom.
+
 ## 2026-12-20 — Uploads: every picture is re-encoded to WebP, own 60-line storage class with boto3
 Why: copying only the pixels into a new file removes the GPS location phones hide in photos, refuses files that only pretend to be pictures, and turns a 0.6-10 MB photo into roughly 40-200 KB, which keeps the free 5 GB of monthly traffic enough. Random names: nothing is overwritten and browsers may cache for a year. A replaced, cleared or deleted picture is removed from the bucket after the database commit. Demo pictures stay in static/ and are used when nothing is uploaded.
 Rejected: django-storages (PyPI lists Django only up to 5.1, we run 6.1; we need save, delete and an address); serving pictures through Django (two free workers would be busy with files); saving to disk when the bucket is not set up (on Render the picture would silently disappear).
