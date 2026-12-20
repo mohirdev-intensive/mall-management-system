@@ -15,7 +15,7 @@ flowchart LR
     App[Django ilova<br/>sahifalar + HTMX + bot webhook + admin]
   end
   App --> DB[(Neon PostgreSQL<br/>pg_trgm)]
-  App -.->|v0.3.0, admin rasmlari| CDN[Cloudinary]
+  App -.->|v0.3.0, admin rasmlari| CDN[Neon Object Storage]
 ```
 
 Bitta Django ilova hammasini qiladi: xaridor sahifalari, Mini App (xuddi shu sahifalar Telegram ichida), bot webhook i va admin panel.
@@ -32,7 +32,7 @@ Sababi: bitta servis — bitta deploy, Render bepul tarifiga sig'adi (decisions.
 | Bot | Django view (webhook) + Bot API ga oddiy HTTPS so'rov (`requests`) | Stack; kutubxona tanlovi pastda §4.3 |
 | Hosting | Render free web service (Frankfurt), `render.yaml` + `build.sh`, `gunicorn` — [Render Django guide](https://render.com/docs/deploy-django); Koyeb yopilgani uchun almashtirildi | Hosting |
 | Statik fayllar | WhiteNoise (Django uchun keng tarqalgan usul; tekshirilmagan) | Stage 1a da |
-| Admin rasmlari (v0.3.0) | Cloudinary bepul — Render diski doimiy emas (uxlaganda fayllar o'chadi) | Stage 3 da |
+| Admin rasmlari (v0.3.0) | Neon Object Storage, alohida loyiha (`stores/storage.py`) — Render diski doimiy emas (uxlaganda fayllar o'chadi) | 2026-12-20 (decisions.md) |
 | Auth | Django `auth` (faqat admin; xaridor ro'yxatdan o'tmaydi) | PRD §6 |
 
 ## 3. Ma'lumotlar modeli

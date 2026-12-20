@@ -197,6 +197,26 @@ Sabab: 1-o'lchov — Render free uyg'onishi **> 26 s** (chegara 5 s; docs/DEPLOY
 
 **Fikr (AI):** A — eng arzon, lekin "cheklovni chetlab o'tish"ga o'xshaydi va portfolio loyihasida buni yozish yaxshi ko'rinmaydi; risk topshirish kuniga to'g'ri kelishi mumkin. B — eng kam ish (bitta qator), lekin eng qimmat. C — dastlabki rejaga mos (decisions.md), arzonroq, lekin ko'chirish ishi bor. Tavsiya: **B yoki C**, faqat topshirishdan oldingi oyga (keyin free ga qaytarish mumkin). D ni C dan oldin ro'yxatdan o'tish sahifasida 5 daqiqa tekshirish arziydi.
 
+### 3.6 Admin yuklagan rasmlar qayerda tursin (2026-12-20, OPEN_QUESTIONS #30)
+**Usul:** qidiruv, keyin faqat rasmiy hujjat sahifalari o'qildi. Qidiruv natijasi Neon uchun 0,5 GB deb so'ralgan edi, rasmiy FAQ esa 1 GB deydi: raqamni har doim rasmiy sahifadan olamiz.
+
+**Faktlar**
+- Render free'da fayl tizimi vaqtinchalik: yuklangan rasm har deploy, restart va uyqudan keyin yo'qoladi; doimiy disk faqat pullik ([Render free](https://render.com/docs/free)).
+- **Neon Object Storage**: S3 ga o'xshash fayl ombori, bepul tarifda loyihaga 5 GB; Frankfurt hududida bor; `public_read` bucket rasmni to'g'ridan-to'g'ri brauzerga beradi; so'rovlar bazani uyg'otmaydi; CDN yo'q ([overview](https://neon.com/docs/storage/overview), 2026-12-08; [buckets](https://neon.com/docs/storage/buckets)). Bizning baza ham Frankfurt'da (`eu-central-1`).
+- Neon free trafigi: loyihaga 5 GB/oy, Postgres va Object Storage uchun **umumiy**; tugasa loyihaning bazasi ham oy oxirigacha to'xtaydi. Limit loyiha bo'yicha, akkauntda 100 tagacha loyiha ([plans](https://neon.com/docs/introduction/plans), [FAQ](https://neon.com/faqs/free-plan-limits-and-quotas)).
+- Cloudflare R2: 10 GB bepul ([pricing](https://developers.cloudflare.com/r2/pricing/)), lekin yoqish uchun obuna "checkout flow" dan o'tish kerak ([get started](https://developers.cloudflare.com/r2/get-started/)); `r2.dev` manzili production uchun emas, o'z domen kerak ([public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/)).
+- Supabase: 1 GB fayl, 5 GB trafik; bepul loyiha 1 hafta ishlatilmasa pauza qilinadi ([pricing](https://supabase.com/pricing)).
+- ImageKit: 20 GB trafik ([plans](https://imagekit.io/plans)). O'zbekistondan ro'yxatdan o'tish mumkinligi **topilmadi**.
+
+| | A. Neon Object Storage, alohida loyiha | B. Rasm Postgres jadvalida | C. Supabase | D. Cloudflare R2 | E. ImageKit |
+|---|---|---|---|---|---|
+| Yangi akkaunt | yo'q | yo'q | kerak | kerak | kerak |
+| Bepul joy | 5 GB | 1 GB (baza bilan birga) | 1 GB | 10 GB | tekshirilmadi |
+| Asosiy xavf | nisbatan yangi xizmat | rasm trafigi bazani to'xtatishi mumkin; har rasm Django orqali | 1 haftada pauza | checkout (karta so'ralishi mumkin), domen | O'zbekiston noma'lum |
+
+**Fikr (AI): A.** Rasmlar uchun **alohida** Neon loyihasi: trafik limiti tugasa faqat yuklangan rasmlar chiqmaydi, sayt bazasi ishlayveradi. S3 standarti bo'lgani uchun keyin R2 yoki boshqasiga o'tish asosan sozlama o'zgarishi. Zaxira: B.
+Tekshirilmagan: haqiqiy yuklash va O'zbekistondan ochilish tezligi (birinchi sinovda o'lchanadi); django-storages 1.14.6 Django 6 ni rasman ko'rsatmagan (PyPI), shuning uchun boto3 bilan sinab ko'riladi.
+
 ## 4. AI modellar / API lar
 Kerak emas: PRD da AI funksiyasi yo'q.
 

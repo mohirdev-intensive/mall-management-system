@@ -14,13 +14,21 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Yuklangan faylga ishonmaymiz: rasm qaytadan yasaladi
+- **Faza / stage:** Faza 4, Stage 3-6 (`stores/pictures.py`, `stores/storage.py`)
+- **Qaror / vaziyat:** Admin yuklagan rasm o'zidek saqlanmaydi: ochiladi, kichraytiriladi va faqat piksellari yangi WebP faylga ko'chiriladi. Fayl Render'da emas, Neon'dagi bucket'da turadi.
+- **Nega:** Telefon surati ichida olingan joy (GPS) yozilgan bo'ladi, sayt uni hammaga tarqatib yuborardi. Fayl nomi `.jpg` bo'lishi uning rasm ekanini isbotlamaydi. Kichik fayl tez ochiladi va bepul trafikni tejaydi.
+- **Muqobil:** `django-storages` (Django 6 ni rasman ko'rsatmagan); faylni o'zgartirmay saqlash (tez, lekin GPS va katta hajm qoladi).
+- **Tekshiruv savoli:** Admin telefonda olingan 5 MB suratni yukladi. Nega uni o'zidek saqlamaymiz? Kamida ikkita sabab ayting.
+- **Holat:** needs review — 2026-12-20 javobi: "HEIC formati bo'lishi mumkin, kalitsiz rasm yuklanmaydi". HEIC sababga yaqin (brauzerlar ko'pi uni ocholmaydi, hozir bunday fayl rad etiladi). Kalit esa boshqa mavzu: u kim yozishini cheklaydi, rasm ichida nima borligini emas. Aytilmagani: GPS, hajm va trafik, soxta fayl.
+
 ## 2026-12-20 — Limit har bir kirish yo'liga kerak (sayt va bot)
 - **Faza / stage:** Faza 4, Stage 3, mustaqil review (`bot/replies.py`, `analytics/record.py`)
 - **Qaror / vaziyat:** Saytda so'rovlar limiti bor edi, botda yo'q. Endi har chat daqiqasiga 30 ta xabar yubora oladi.
 - **Nega:** Sayt limiti brauzer so'rovining IP manziliga qaraydi. Bot xabarlari esa hammasi Telegram serveridan keladi, shuning uchun IP bo'yicha ajratib bo'lmaydi: bu yerda kalit chat ID bo'ladi. Webhook kaliti ham yordam bermaydi: u xabar Telegram'dan kelganini isbotlaydi, yozgan odam yomon niyatli emasligini emas.
 - **Muqobil:** limitni faqat bazaga yozishga qo'yish (bot baribir har xabarda qidiruv qiladi, serverni band qiladi).
 - **Tekshiruv savoli:** Saytda so'rovlar limiti bor edi. Nega u botni himoya qilmadi?
-- **Holat:** needs review — 2026-12-20 so'raldi, javob berilmagan.
+- **Holat:** understood — 2026-12-20 javobi: limit faqat ulangan joyda ishlaydi va IP bo'yicha sanaydi, bot boshqa joydan kiradi, u yerda IP yordam bermaydi. Ikkala sabab ham to'g'ri. Qo'shimcha: botda kalit sifatida IP o'rniga chat ID olinadi.
 
 ## 2026-12-20 — Hisoblab topiladigan ma'lumot bazada saqlanmaydi (bo'sh joylar)
 - **Faza / stage:** Faza 4, Stage 3, F18 (`stores/rent.py`)

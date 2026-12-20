@@ -66,18 +66,18 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 **Maqsad:** admin ma'lumotni o'zi yangilaydi; minimal analitika va xavfsizlik.
 **Vazifalar:**
 - [x] Django admin: do'konlar, qavatlar (zona ↔ do'kon), kategoriyalar, aksiyalar (F11); faqat staff (F12) — 3-1: zona bo'sh zonalar ro'yxatidan, `Store.clean()` zonani qavat rejasida tekshiradi. har qavatda bitta bo'sh joy (f1-a8, f2-b8), xaritada "Ijaraga"
-- [ ] Admin rasmlari Cloudinary ga — **Cloudinary O'zbekistonda ishlamaydi** (OPEN_QUESTIONS #30), muqobil 3-6 da tadqiq qilinadi
+- [x] Admin rasmlari — 3-6: do'kon va aksiyada "Rasm yuklash", WebP ga kichraytiriladi, Neon Object Storage'da (Cloudinary O'zbekistonda ishlamaydi; RESEARCH.md §3.6)
 - [x] Audit: `LogEntry` admin da ko'rinadi (F14) — 3-3: "Jurnal yozuvlari" sahifasi, faqat o'qish, faqat superuser
 - [x] Event yozish (qidiruv, kartochka, aksiya, aloqa) + kunlik hisobot sahifasi (F15) — 3-4: `analytics` ilovasi, beacon `/e/`, admin'da "Statistika" (kunlar, top-10)
 - [x] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17) — 3-2: login rate limit bajarildi (manzil+login 5, manzil 20, 15 daq., 429); F17 bajarildi: /privacy/, bot /delete, chat ID 12 oy
 - [x] Ijara bo'limi (F18, dasturchi so'rovi): /rent/, xaritada bosiladigan bo'sh joylar, botda "🏢 Ijara"
-- [ ] Mustaqil review: auth, webhook, initData (AGENTS.md §7)
+- [x] Mustaqil review: auth, webhook, initData (AGENTS.md §7) — 2026-12-20: 0 jiddiy, 2 o'rta, 7 past; 7 tasi tuzatildi
 - [ ] F13a (oxirgi, zaxira): ijarachi Telegram ID ↔ do'kon; botda aksiya yuborish → "kutilmoqda" → admin tasdiqlaydi
 **Testlar:** bog'lanmagan foydalanuvchi aksiya yubora olmaydi; tasdiqlanmagan aksiya ko'rinmaydi; staff bo'lmagan foydalanuvchi admin ga kira olmaydi; ko'p urinish bloklanadi; event yoziladi; hisobot to'g'ri sanaydi.
 **Tayyor:** PRD F11–F17 (+ F13a, agar vaqt yetsa) mezonlari; VERSION = 0.3.0, CHANGELOG, `git tag -a v0.3.0`.
 
 ## Yakun — 26-dek
-- [ ] Cold start natijasi bo'yicha qaror (Render qoladi yoki Railway)
+- [x] Cold start natijasi bo'yicha qaror — Render free qoladi (2026-12-20); README da "birinchi ochilish ~40 s" deb yoziladi
 - [ ] README (jonli havola, skrinshotlar), `docs/DEPLOY.md` (rollback bilan)
 - [ ] `PORTFOLIO.md` (dasturchi o'zi), `ai-log/PROGRESS.md`, demo video
 - [ ] Repo public, SUBMISSION.md tekshiruv ro'yxati

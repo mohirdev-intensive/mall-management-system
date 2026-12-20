@@ -11,6 +11,24 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Uploads: every picture is re-encoded to WebP, own 60-line storage class with boto3
+Why: copying only the pixels into a new file removes the GPS location phones hide in photos, refuses files that only pretend to be pictures, and turns a 0.6-10 MB photo into roughly 40-200 KB, which keeps the free 5 GB of monthly traffic enough. Random names: nothing is overwritten and browsers may cache for a year. A replaced, cleared or deleted picture is removed from the bucket after the database commit. Demo pictures stay in static/ and are used when nothing is uploaded.
+Rejected: django-storages (PyPI lists Django only up to 5.1, we run 6.1; we need save, delete and an address); serving pictures through Django (two free workers would be busy with files); saving to disk when the bucket is not set up (on Render the picture would silently disappear).
+Limits: JPG, PNG, WebP up to 10 MB; HEIC (iPhone's original format) is refused with a message. One picture per store; the gallery is still demo files.
+Revisit when: the stakeholder wants several pictures or video per store.
+
+## 2026-12-20 — Uploaded pictures live in Neon Object Storage, in a separate Neon project
+Why: Render free loses uploaded files on every restart, and Cloudinary does not accept sign-ups from Uzbekistan. Neon needs no new account, has the Frankfurt region and 5 GB free (RESEARCH.md §3.6). A separate project, because the free 5 GB of monthly traffic is shared by a project's files and database: pictures must not be able to suspend the site's database. Two public_read buckets: goodbuy (Render) and goodbuy-dev (laptop).
+Rejected: pictures in a PostgreSQL table (their traffic counts against the database), Supabase (pauses after a week), Cloudflare R2 (checkout, own domain), ImageKit (availability in Uzbekistan unknown).
+Revisit when: the first real upload fails or is slow from Uzbekistan, or traffic nears 5 GB a month. The S3 protocol keeps a move mostly a change of settings.
+
+## 2026-12-20 — Hosting stays on Render free, although the cold start is over the 5 s limit
+Supersedes the 5-second rule in the hosting entry of 2026-12-15 (move to a paid host when the median is above 5 s).
+Why: the developer's decision after three rounds (site: > 26 s, ~40 s, > 40 s): the project stays at $0.
+Accepted: the first visit after 15 idle minutes waits about 40 s, and the bot is slow at the same moment. README will say so, and the site should be opened a minute before a demo.
+Rejected: Render Starter ($7/month), Railway Hobby ($5/month), keeping the service awake with pings (may count as bypassing the plan's limits, RESEARCH.md §3.5).
+Revisit when: a real client uses it, or the wait costs points at the submission.
+
 ## 2026-12-20 — Fixes after the independent review: bot limit 30 messages/min per chat, admin file names checked, RECOVER switch for a second superuser
 Why: a fresh agent read the auth, webhook, initData and rate-limit code without our notes: 0 high, 2 medium, 7 low. The developer approved fixing seven. (1) The site's limits never covered the bot, so one chat could fill the free database; now 30 messages a minute per chat, the rest get no answer, and bot events share the site-wide limits. (2) A wrong photo name made public pages answer 500 in production; the admin refuses it and the pages fall back to the category photo or the icon. (3) Site-wide analytics counters count accepted events only.
 Changed from the reviewer's proposal: it suggested that ensure_admin always skips when a superuser exists. docs/DEPLOY.md uses the same command to get back in after a forgotten password, so that would have locked the developer out. A second superuser now needs DJANGO_SUPERUSER_RECOVER=1.
