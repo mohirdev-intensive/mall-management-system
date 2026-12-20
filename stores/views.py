@@ -20,6 +20,7 @@ from .hours import is_open
 from . import floormap
 from .mall import MALL, mall_info
 from .models import Category, Floor, Store
+from .rent import free_units
 from .search import search
 from .telegram_frame import telegram_frame
 
@@ -146,18 +147,19 @@ def _landmark_labels(plan):
     return out
 
 
-def _route(floors, floor, target):
-    """Steps from the mall entrance to the store, e.g. Kirish · 1-qavat → Eskalator → 2-qavat → Atir Dunyosi.
+def _route(floors, floor, name):
+    """Steps from the mall entrance to the store or free unit called `name`,
+    e.g. Kirish · 1-qavat → Eskalator → 2-qavat → Atir Dunyosi.
 
     Not "you are here": indoors the phone does not know where the person stands (QR navigation is
     TZ §9, phase 2), so the route starts at the entrance. Floors without an entrance are reached by escalator."""
-    if target is None:
+    if not name:
         return []
     entry = next((f for f in floors if "entrance" in floormap.load(f.svg).landmarks), floors[0])
     steps = [f"{gettext('Kirish')} · {entry.label}"]
     if floor.pk != entry.pk:
         steps += [gettext("Eskalator"), floor.label]
-    return steps + [target.name]
+    return steps + [name]
 
 
 @require_safe
@@ -170,8 +172,17 @@ def privacy(request):
 
 @require_safe
 @telegram_frame
+def rent(request):
+    """F18: free units and how to reach the administration. No form on purpose: a form would collect phone
+    numbers (consent, storage, spam); here the person calls or writes, and we store nothing."""
+    return render(request, "stores/rent.html", {"units": free_units()})
+
+
+@require_safe
+@telegram_frame
 def floor_map(request):
-    """PRD F5: /map/?store=<slug> opens that store's floor with its zone in red; /map/?floor=2 a floor.
+    """PRD F5: /map/?store=<slug> opens that store's floor with its zone in red; /map/?floor=2 a floor;
+    /map/?unit=<zone id> a free unit in red (F18).
 
     Every zone is a link to the store card, so the map also works without JavaScript; map.js adds zoom.
     """
@@ -181,11 +192,17 @@ def floor_map(request):
         target = Store.objects.active().select_related("floor").filter(slug=request.GET["store"]).first()
     number = request.GET.get("floor", "")
     floor = next((f for f in floors if number.isdigit() and f.number == int(number)), None)
-    floor = floor or (target.floor if target else None) or (floors[0] if floors else None)
+    unit = None  # a free unit opened from the rent page; a taken or unknown one is ignored
+    if request.GET.get("unit") and not target:
+        unit = next((u for u in free_units(floors) if u.id == request.GET["unit"]), None)
+    marked = target or unit
+    floor = floor or (marked.floor if marked else None) or (floors[0] if floors else None)
     if floor is None:
         raise Http404("No floors")
     if target and target.floor_id != floor.id:
         target = None  # the user switched to another floor
+    if unit and unit.floor.pk != floor.pk:
+        unit = None
     if "floor" not in request.GET:  # an open, not a switch between floor tabs (independent review 2026-12-19)
         record_view(request, Event.Type.MAP_OPEN, target)
 
@@ -201,12 +218,13 @@ def floor_map(request):
                 "cx": _num(zone.cx), "icon_y": _num(zone.cy - 22), "text_y": _num(zone.cy + 12),
             })
     # a unit no store is bound to (not even a hidden one) is for rent: say so instead of an empty box
-    used = set(floor.stores.values_list("zone_id", flat=True))
-    vacant = [{"x": _num(z.x), "y": _num(z.y), "w": _num(z.w), "h": _num(z.h), "cx": _num(z.cx), "cy": _num(z.cy + 4)}
-              for zid, z in plan.zones.items() if zid not in used]
+    vacant = [{"id": z.id, "hit": unit is not None and z.id == unit.id,
+               "x": _num(z.x), "y": _num(z.y), "w": _num(z.w), "h": _num(z.h), "cx": _num(z.cx), "cy": _num(z.cy + 4)}
+              for z in (u.zone for u in free_units([floor]))]
+    name = target.name if target else unit.label if unit else ""
     svg_open, _, svg_rest = plan.markup.partition(">")
     return render(request, "stores/map.html", {
         "floors": floors, "floor": floor, "target": target, "labels": labels, "vacant": vacant,
-        "landmarks": _landmark_labels(plan), "route": _route(floors, floor, target),
+        "landmarks": _landmark_labels(plan), "route": _route(floors, floor, name), "unit": unit,
         "svg_open": svg_open + ">", "svg_body": svg_rest.rsplit("</svg>", 1)[0],
     })

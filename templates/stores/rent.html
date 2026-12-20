@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% translate "Ijaraga joylar" %} — GoodBuy{% endblock %}
+{% block description %}{% translate "GoodBuy savdo markazidagi bo'sh joylar: qavati, xaritadagi o'rni va ma'muriyat bilan aloqa." %}{% endblock %}
+{% block head %}<script src="{% static 'js/page.js' %}" defer></script>{% endblock %}
+{% block content %}
+<header class="bar">
+  <a class="back" href="{% url 'home' %}" data-back aria-label="{% translate "Orqaga" %}">‹</a>
+  <h1>{% translate "Ijaraga joylar" %}</h1>
+</header>
+
+<div class="pad rent">
+  <p class="desc">{% translate "GoodBuy'da do'kon ochmoqchimisiz? Bo'sh joyni tanlang va ma'muriyatga murojaat qiling." %}</p>
+
+  <h2 class="h2">{% translate "Bo'sh joylar" %}{% if units %} · {{ units|length }}{% endif %}</h2>
+  {% if units %}
+  <ul class="list">
+    {% for u in units %}
+    <li id="{{ u.id }}"><a class="row" href="{% url 'map' %}?unit={{ u.id }}">
+      <span class="badge-ic" aria-hidden="true">{{ u.code }}</span>
+      <span class="txt"><b>{{ u.label }}</b><small>{{ u.floor.label }}</small></span>
+      <em>{% translate "Xaritada ko'rish" %} ›</em>
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty"><b>{% translate "Hozircha bo'sh joy yo'q" %}</b><p>{% translate "Joy bo'shashi haqida ma'muriyatdan so'rang." %}</p></div>
+  {% endif %}
+
+  <h2 class="h2">{% translate "Ma'muriyatga murojaat" %}</h2>
+  <p class="desc">{% translate "Maydon, narx va shartlarni ma'muriyat aytadi. Murojaatda joy raqamini ayting." %}</p>
+  <div class="actions">
+    <a class="act" href="tel:{{ MALL.phone|cut:' ' }}">
+      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>{% translate "Qo'ng'iroq" %}</span></a>
+    {% if MALL.admin_telegram %}<a class="act" href="https://t.me/{{ MALL.admin_telegram }}" data-tg-link target="_blank" rel="noopener">
+      <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Telegram</span></a>{% endif %}
+  </div>
+  <div class="info">
+    <div><span>{% translate "Telefon" %}</span><b>{{ MALL.phone }}</b></div>
+    {% if MALL.admin_telegram %}<div><span>Telegram</span><b>@{{ MALL.admin_telegram }}</b></div>{% endif %}
+    <div><span>{% translate "Manzil" %}</span><b>{{ MALL.address }}</b></div>
+    <div><span>{% translate "Ish vaqti" %}</span><b>{{ MALL.opens_at|time:"H:i" }}–{{ MALL.closes_at|time:"H:i" }}</b></div>
+  </div>
+</div>
+{% endblock %}

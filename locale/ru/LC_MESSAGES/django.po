@@ -537,3 +537,60 @@ msgstr ""
 
 msgid "Oxirgi yangilanish: 2026-yil 20-dekabr"
 msgstr "Последнее обновление: 20 декабря 2026 года"
+
+msgid "%(code)s-joy"
+msgstr "Место %(code)s"
+
+msgid "🏢 Ijara"
+msgstr "🏢 Аренда"
+
+msgid "Hozircha bo'sh joy yo'q"
+msgstr "Пока свободных мест нет"
+
+msgid ""
+"Maydon, narx va shartlarni ma'muriyat aytadi. Murojaatda joy raqamini "
+"ayting."
+msgstr ""
+"Площадь, цену и условия сообщит администрация. При обращении назовите номер "
+"места."
+
+msgid "🏢 <b>Ijaraga bo'sh joylar</b>"
+msgstr "🏢 <b>Свободные места в аренду</b>"
+
+msgid "Ijaraga joylar"
+msgstr "Места в аренду"
+
+msgid "✈️ Ma'muriyatga yozish"
+msgstr "✈️ Написать администрации"
+
+msgid "Ijara"
+msgstr "Аренда"
+
+msgid "Bo'sh joylar va ma'muriyat bilan aloqa →"
+msgstr "Свободные места и связь с администрацией →"
+
+msgid "Ijara ›"
+msgstr "Аренда ›"
+
+msgid ""
+"GoodBuy savdo markazidagi bo'sh joylar: qavati, xaritadagi o'rni va "
+"ma'muriyat bilan aloqa."
+msgstr ""
+"Свободные места в торговом центре GoodBuy: этаж, место на карте и связь с "
+"администрацией."
+
+msgid ""
+"GoodBuy'da do'kon ochmoqchimisiz? Bo'sh joyni tanlang va ma'muriyatga "
+"murojaat qiling."
+msgstr ""
+"Хотите открыть магазин в GoodBuy? Выберите свободное место и обратитесь в "
+"администрацию."
+
+msgid "Bo'sh joylar"
+msgstr "Свободные места"
+
+msgid "Joy bo'shashi haqida ma'muriyatdan so'rang."
+msgstr "Спросите администрацию, когда освободится место."
+
+msgid "Ma'muriyatga murojaat"
+msgstr "Связь с администрацией"

@@ -15,6 +15,7 @@ MALL = {
     "closes_at": time(22, 0),
     "phone": "+998 71 000 00 00",
     "bot": "GoodBuyMallBot",  # Telegram bot username, for the footer link
+    "admin_telegram": "eshmurod0va",  # username without @ for rent questions (F18); empty = the button is hidden
     "floors": 2,
     "stores": 14,
 }

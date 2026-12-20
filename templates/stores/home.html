@@ -89,6 +89,12 @@
   </section>
   </div>
 
+  {# phones have no menu, so the rent section is a card here; laptops have it in the header #}
+  <a class="promo-mini rent-link m-only" href="{% url 'rent' %}">
+    <span class="badge-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+    <span class="txt"><b>{% translate "Ijaraga joylar" %}</b><small>{% translate "Bo'sh joylar va ma'muriyat bilan aloqa →" %}</small></span>
+  </a>
+
   <p class="demo m-only">{% translate "Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — Unsplash" %} · v{{ APP_VERSION }}</p>
 </div>
 {% endblock %}

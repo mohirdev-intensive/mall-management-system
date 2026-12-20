@@ -200,14 +200,17 @@ a { color: var(--accent); }
 .lab.hit rect { fill: var(--red); stroke: #fff; stroke-width: 2; animation: hit 1.6s ease-in-out infinite; }
 .lab.hit text, .lab.hit .lab-ic { fill: #fff; color: #fff; }
 @keyframes hit { 50% { opacity: .78; } }
-@media (prefers-reduced-motion: reduce) { .lab.hit rect { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lab.hit rect, .vacant.hit rect { animation: none; } }
 .zoom-btns { display: flex; justify-content: flex-end; gap: 6px; padding: 6px 8px; border-top: 1px solid var(--line); } /* under the plan: never covers a shop */
 .zoom-btns button { width: 36px; height: 36px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
   color: var(--text); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
 .zoom-btns[hidden] { display: none; }
-.vacant { pointer-events: none; } /* a free unit is not a link: no store card behind it */
 .vacant rect { fill: var(--surface); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
 .vacant text { fill: var(--muted); font-size: 10px; font-weight: 700; font-family: inherit; }
+.vacant:hover rect, .vacant:focus rect { stroke: var(--accent); } /* a link to the rent page (F18) */
+.vacant:focus { outline: none; }
+.vacant.hit rect { fill: var(--red); stroke: #fff; stroke-width: 2; stroke-dasharray: none; animation: hit 1.6s ease-in-out infinite; }
+.vacant.hit text { fill: #fff; }
 .lm { font-size: 9px; font-weight: 700; font-family: inherit; fill: var(--muted); pointer-events: none; }
 .lm-entrance { fill: var(--ok); }
 .route { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 10px 2px 0; padding: 0;
@@ -249,6 +252,12 @@ a { color: var(--accent); }
 .promo-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted); }
 .promo-foot a { font-weight: 700; text-decoration: none; }
 .soon { color: var(--red); }
+
+/* rent page (F18) */
+.rent-link { margin: 14px 0; }
+.rent .badge-ic { font-size: 13px; font-weight: 800; }
+.rent .row em { color: var(--accent); font-weight: 700; }
+.rent li:target { background: var(--accent-soft); }
 
 /* Store photo strip (phone: swipe sideways; laptop: a 4-column row, below) */
 .spad { padding: 0 16px; }
@@ -304,9 +313,9 @@ a { color: var(--accent); }
   header.site .wrap { display: flex; align-items: center; gap: 30px; height: 68px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; color: var(--text); text-decoration: none; }
   .menu { display: flex; gap: 24px; }
-  .menu a { color: var(--muted); font-weight: 700; font-size: 15px; text-decoration: none; padding: 22px 0; border-bottom: 2px solid transparent; }
+  .menu a { color: var(--muted); font-weight: 700; font-size: 15px; text-decoration: none; padding: 22px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
   .menu a[aria-current] { color: var(--text); border-bottom-color: var(--copper); }
-  .hsearch { margin-left: auto; width: 300px; }
+  .hsearch { margin-left: auto; flex: 0 1 300px; min-width: 120px; } /* gives way to the menu at 1024 px */
   .hsearch input { width: 100%; font: inherit; font-size: 14px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
   .hlang { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--surface-2); }
   .hlang a { padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; color: var(--muted); text-decoration: none; }
@@ -320,6 +329,7 @@ a { color: var(--accent); }
   .fnote a { color: #d8d2cd; }
   .prose { max-width: 1240px; }
   .prose > * { max-width: 720px; }
+  .rent .actions, .rent .info { max-width: 720px; }
   .bar { position: static; max-width: 1240px; margin: 0 auto; padding: 16px 32px 0; border: 0; background: none; }
 
   /* home */

@@ -22,22 +22,24 @@ from promos.templatetags.promos_tags import localdate
 from stores.hours import is_open
 from stores.mall import MALL, mall_info
 from stores.models import Category, Floor
+from stores.rent import free_units
 from stores.search import search
 
 from .models import BotChat
 
 # Menu texts in Uzbek; gettext_noop only marks them for translation, _() translates them when shown.
 OPEN_BUTTON_TEXT = gettext_noop("🛍 GoodBuy ni ochish")
-FIND, MAP, PROMOS, ABOUT, ADDRESS, CONTACT, LANGUAGE = (
+FIND, MAP, PROMOS, ABOUT, ADDRESS, CONTACT, RENT, LANGUAGE = (
     gettext_noop("🔍 Do'kon topish"), gettext_noop("🗺 Qavatlar xaritasi"), gettext_noop("🏷 Aksiyalar"),
     gettext_noop("ℹ️ Biz haqimizda"), gettext_noop("📍 Manzil va ish vaqti"), gettext_noop("📞 Bog'lanish"),
-    gettext_noop("🌐 Til"),
+    gettext_noop("🏢 Ijara"), gettext_noop("🌐 Til"),
 )
 # The language buttons are the same in every language: each is written in its own language.
 LANGUAGE_BUTTONS = {"🇺🇿 O'zbekcha": "uz", "🇷🇺 Русский": "ru"}
 
 MAX_STORES = 5   # more rows than this do not fit one phone screen
 MAX_PROMOS = 5
+MAX_UNITS = 8
 MAX_QUERY = 60   # same limit as the site's search box
 
 WELCOME = gettext_noop(
@@ -62,14 +64,14 @@ def _app(text, path):
 
 
 def menu_keyboard():
-    """The persistent menu under the message box (TZ §4: 7 items) plus a button that opens the app."""
+    """The persistent menu under the message box (TZ §4: 7 items, plus rent, F18) plus a button that opens the app."""
     return {
         "keyboard": [
             [{"text": _(OPEN_BUTTON_TEXT), "web_app": {"url": _url("/")}}],
             [{"text": _(FIND)}, {"text": _(MAP)}],
             [{"text": _(PROMOS)}, {"text": _(ABOUT)}],
             [{"text": _(ADDRESS)}, {"text": _(CONTACT)}],
-            [{"text": _(LANGUAGE)}],
+            [{"text": _(RENT)}, {"text": _(LANGUAGE)}],
         ],
         "resize_keyboard": True,
         "is_persistent": True,
@@ -148,6 +150,26 @@ def _contact():
     return text, {"inline_keyboard": [[_app(_("🛍 Do'konlar"), "/stores/")]]}
 
 
+def _rent():
+    """Free units and how to reach the administration, the bot's version of /rent/ (F18)."""
+    units = free_units()
+    lines, rows = [], []
+    if units:
+        lines.append(_("🏢 <b>Ijaraga bo'sh joylar</b>") + "\n")
+        for u in units[:MAX_UNITS]:
+            lines.append(f"• <b>{escape(u.label)}</b> — {escape(u.floor.label)}")
+            rows.append([_app(f"📍 {u.label}, {u.floor.label}", f"/map/?unit={u.id}")])
+    else:
+        lines.append(_("Hozircha bo'sh joy yo'q"))
+    lines.append("\n" + _("Maydon, narx va shartlarni ma'muriyat aytadi. Murojaatda joy raqamini ayting."))
+    lines.append(_("📞 <b>Telefon:</b> %(phone)s") % {"phone": MALL["phone"]})
+    if MALL["admin_telegram"]:
+        lines.append(f"✈️ <b>Telegram:</b> @{MALL['admin_telegram']}")
+        rows.append([{"text": _("✈️ Ma'muriyatga yozish"), "url": f"https://t.me/{MALL['admin_telegram']}"}])
+    rows.append([_app(_("Ijaraga joylar"), "/rent/")])
+    return "\n".join(lines), {"inline_keyboard": rows}
+
+
 def _language():
     """Reply keyboard with the two languages; pressing one sends its text back (no callback, one call)."""
     text = "🌐 Tilni tanlang · Выберите язык"
@@ -184,7 +206,8 @@ def _search(text):
 
 # Menu handlers by their Uzbek text. A button arrives as its text in the chat's language, so _handler()
 # also accepts the translation (an old keyboard in the other language keeps working too).
-MENU = {FIND: _find, MAP: _map, PROMOS: _promos, ABOUT: _about, ADDRESS: _address, CONTACT: _contact, LANGUAGE: _language}
+MENU = {FIND: _find, MAP: _map, PROMOS: _promos, ABOUT: _about, ADDRESS: _address, CONTACT: _contact, RENT: _rent,
+        LANGUAGE: _language}
 # Menu items that are the bot's version of a page the site counts (F15)
 BOT_EVENTS = {_promos: Event.Type.PROMO_VIEW, _map: Event.Type.MAP_OPEN}
 

@@ -8,7 +8,7 @@
 {% endblock %}
 {% block content %}
 <header class="bar">
-  <a class="back" href="{% if target %}{{ target.get_absolute_url }}{% else %}{% url 'home' %}{% endif %}" data-back aria-label="{% translate "Orqaga" %}">‹</a>
+  <a class="back" href="{% if target %}{{ target.get_absolute_url }}{% elif unit %}{% url 'rent' %}{% else %}{% url 'home' %}{% endif %}" data-back aria-label="{% translate "Orqaga" %}">‹</a>
   <h1>{% translate "Qavat xaritasi" %}</h1>
 </header>
 
@@ -21,7 +21,7 @@
 
 {# laptop: the map on the left, the store and the route on the right (CSS .map-cols) #}
 <div class="map-cols">
-<div class="map-wrap" id="map" {% if target %}data-target="{{ target.zone_id }}"{% endif %}>
+<div class="map-wrap" id="map" {% if target %}data-target="{{ target.zone_id }}"{% elif unit %}data-target="{{ unit.id }}"{% endif %}>
   {{ svg_open|safe }}
   {{ svg_body|safe }}
   <g class="labels">
@@ -33,7 +33,7 @@
       <text x="{{ l.cx }}" y="{{ l.text_y }}" text-anchor="middle">{% for line in l.lines %}<tspan x="{{ l.cx }}" dy="{% if forloop.first %}0{% else %}13{% endif %}">{{ line }}</tspan>{% endfor %}</text>
     </a>
   {% endfor %}
-  {% for v in vacant %}<g class="vacant"><rect x="{{ v.x }}" y="{{ v.y }}" width="{{ v.w }}" height="{{ v.h }}" rx="8"/><text x="{{ v.cx }}" y="{{ v.cy }}" text-anchor="middle">{% translate "Ijaraga" %}</text></g>{% endfor %}
+  {% for v in vacant %}<a href="{% url 'rent' %}#{{ v.id }}" class="vacant{% if v.hit %} hit{% endif %}"><rect x="{{ v.x }}" y="{{ v.y }}" width="{{ v.w }}" height="{{ v.h }}" rx="8"/><text x="{{ v.cx }}" y="{{ v.cy }}" text-anchor="middle">{% translate "Ijaraga" %}</text></a>{% endfor %}
   {% for m in landmarks %}<text class="lm lm-{{ m.kind }}" x="{{ m.x }}" y="{{ m.y }}" text-anchor="middle">{{ m.name }}</text>{% endfor %}
   </g>
   </svg>
@@ -50,6 +50,13 @@
     <span class="dot-red" aria-hidden="true"></span>
     <span class="txt"><b>{{ target.name }}</b><small>{{ floor.label }} · {% translate "qizil bilan belgilangan" %}</small></span>
     <em>{% translate "Kartochka ›" %}</em>
+  </a>
+  <ol class="route" aria-label="{% translate "Yo'l" %}">{% for step in route %}<li>{{ step }}</li>{% endfor %}</ol>
+  {% elif unit %}
+  <a class="row target" href="{% url 'rent' %}#{{ unit.id }}">
+    <span class="dot-red" aria-hidden="true"></span>
+    <span class="txt"><b>{{ unit.label }}</b><small>{{ floor.label }} · {% translate "qizil bilan belgilangan" %}</small></span>
+    <em>{% translate "Ijara ›" %}</em>
   </a>
   <ol class="route" aria-label="{% translate "Yo'l" %}">{% for step in route %}<li>{{ step }}</li>{% endfor %}</ol>
   {% else %}

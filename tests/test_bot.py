@@ -70,7 +70,7 @@ class WebhookReplyTests(TestCase):
         keyboard = data["reply_markup"]["keyboard"]
         labels = [b["text"] for row in keyboard for b in row]
         for item in [replies.FIND, replies.MAP, replies.PROMOS, replies.ABOUT, replies.ADDRESS, replies.CONTACT,
-                     replies.LANGUAGE]:
+                     replies.RENT, replies.LANGUAGE]:
             self.assertIn(item, labels)
         self.assertEqual(keyboard[0][0]["web_app"]["url"], "https://goodbuy.example/")
         self.assertTrue(data["reply_markup"]["is_persistent"])

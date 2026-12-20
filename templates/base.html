@@ -28,7 +28,7 @@
   {% block head %}{% endblock %}
 </head>
 <body>
-  {% url 'home' as home_url %}{% url 'catalog' as catalog_url %}{% url 'promos' as promos_url %}{% url 'map' as map_url %}
+  {% url 'home' as home_url %}{% url 'catalog' as catalog_url %}{% url 'promos' as promos_url %}{% url 'map' as map_url %}{% url 'rent' as rent_url %}
   {% with here=request.resolver_match.url_name %}
   {% comment %}Laptop only (.wide, 1024 px+): info strip and site menu, like the big malls' sites. Phones and the
   Telegram Mini App keep the compact layout with the back button.{% endcomment %}
@@ -45,6 +45,7 @@
       <a href="{{ catalog_url }}"{% if here == 'catalog' or here == 'store_detail' %} aria-current="page"{% endif %}>{% translate "Do'konlar" %}</a>
       <a href="{{ promos_url }}"{% if here == 'promos' %} aria-current="page"{% endif %}>{% translate "Aksiyalar" %}</a>
       <a href="{{ map_url }}"{% if here == 'map' %} aria-current="page"{% endif %}>{% translate "Qavat xaritasi" %}</a>
+      <a href="{{ rent_url }}"{% if here == 'rent' %} aria-current="page"{% endif %}>{% translate "Ijara" %}</a>
     </nav>
     <form class="hsearch" role="search" action="{{ catalog_url }}" method="get">
       <label class="sr" for="hq">{% translate "Do'kon yoki mahsulot" %}</label>
@@ -71,7 +72,7 @@
       <div><a class="brand" href="{{ home_url }}"><img src="{% static 'img/icon.svg' %}" width="30" height="30" alt="">GoodBuy</a>
         <p>{% translate "Bir joyda — hammasi" %}. {% blocktranslate with floors=MALL.floors stores=MALL.stores %}{{ floors }} qavat · {{ stores }} do'kon{% endblocktranslate %}</p>
         <p><a href="https://t.me/{{ MALL.bot }}" target="_blank" rel="noopener">Telegram: @{{ MALL.bot }}</a></p></div>
-      <div><b>{% translate "Tashrif buyuruvchilarga" %}</b><a href="{{ map_url }}">{% translate "Qavat xaritasi" %}</a><a href="{{ promos_url }}">{% translate "Aksiyalar" %}</a><a href="{{ catalog_url }}">{% translate "Barcha do'konlar" %}</a></div>
+      <div><b>{% translate "Tashrif buyuruvchilarga" %}</b><a href="{{ map_url }}">{% translate "Qavat xaritasi" %}</a><a href="{{ promos_url }}">{% translate "Aksiyalar" %}</a><a href="{{ catalog_url }}">{% translate "Barcha do'konlar" %}</a><a href="{{ rent_url }}">{% translate "Ijaraga joylar" %}</a></div>
       <div><b>{% translate "Aloqa" %}</b><a href="tel:{{ MALL.phone|cut:' ' }}">{{ MALL.phone }}</a><span>{{ MALL.address }}</span><span>{% translate "Har kuni" %} {{ MALL.opens_at|time:"H:i" }}–{{ MALL.closes_at|time:"H:i" }}</span></div>
     </div>
     <p class="fnote">{% translate "Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — Unsplash" %} · v{{ APP_VERSION }} · <a href="{% url 'privacy' %}">{% translate "Maxfiylik siyosati" %}</a></p>
