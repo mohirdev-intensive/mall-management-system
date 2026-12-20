@@ -115,7 +115,7 @@ class Store(DeletesOldPicture):
     closes_at = models.TimeField()
     # db_default: the previous version of the code, which does not know this column, can still add rows (rollback)
     upload = PictureField("rasm yuklash", upload_to="stores", blank=True, default="", db_default="",
-                          help_text="JPG, PNG yoki WebP, 10 MB gacha. Bo'sh — kategoriya rasmi chiqadi")
+                          help_text="JPG, PNG yoki WebP, kamida 600×400 piksel, 10 MB gacha. Bo'sh — kategoriya rasmi chiqadi")
     photo = models.CharField("demo rasm", max_length=200, blank=True,
                              help_text="Faqat static/ ichidagi demo rasm nomi. Yuklangan rasm bo'lsa, o'sha chiqadi")
     is_active = models.BooleanField(default=True)

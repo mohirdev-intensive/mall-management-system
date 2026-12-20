@@ -34,7 +34,7 @@ class Promotion(DeletesOldPicture):
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField()
     upload = PictureField("rasm yuklash", upload_to="promos", blank=True, default="", db_default="",
-                          help_text="JPG, PNG yoki WebP, 10 MB gacha. Bo'sh — do'kon rasmi chiqadi")
+                          help_text="JPG, PNG yoki WebP, kamida 600×400 piksel, 10 MB gacha. Bo'sh — do'kon rasmi chiqadi")
     image = models.CharField("demo rasm", max_length=200, blank=True,
                              help_text="Faqat static/ ichidagi demo rasm nomi. Yuklangan rasm bo'lsa, o'sha chiqadi")
     created_at = models.DateTimeField(auto_now_add=True)

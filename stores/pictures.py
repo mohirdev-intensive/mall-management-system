@@ -22,7 +22,7 @@ from django.db import models, transaction
 from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.http import HttpResponseRedirect
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 from .storage import StorageUnavailable
 
@@ -31,6 +31,10 @@ log = logging.getLogger(__name__)
 FORMATS = ("JPEG", "PNG", "WEBP")
 MAX_BYTES = 10 * 1024 * 1024
 MAX_SIDE = 1440  # twice the 720 px the pages show, sharp on phone screens
+# Smaller pictures (thumbnails saved from a web page) are stretched on the page and look blurred
+MIN_WIDTH, MIN_HEIGHT = 600, 400
+# The frame of the pages. A higher picture is cropped to it at upload (developer, 2026-12-21)
+FRAME = 16 / 10
 # Pixels, not bytes, decide the memory a picture needs: a tiny file can unpack into gigabytes. A JPEG is read
 # already reduced (draft), so it may be bigger; 50 million covers phone cameras.
 MAX_PIXELS = {"JPEG": 50_000_000, "MPO": 50_000_000}  # MPO: a JPEG with extra pictures inside, some phones
@@ -53,6 +57,30 @@ def missing_file_message(path):
     return f"Bunday fayl yo'q: static/{path}. Nomini tekshiring yoki bo'sh qoldiring."
 
 
+def _crop_to_frame(picture):
+    """Cut the top and bottom of a picture that is higher than the frame, keeping its sharpest part.
+
+    A plain centre crop cut a shoe in half. The subject is usually in focus and the background is not, so the
+    rows with the most fine detail are kept; a small bonus for the middle decides when the rows are alike.
+    """
+    height = round(picture.width / FRAME)
+    if height >= picture.height:
+        return picture
+    small = picture.convert("L").resize((160, max(2, round(160 * picture.height / picture.width))))
+    detail = ImageChops.difference(small, small.filter(ImageFilter.GaussianBlur(2)))
+    rows = [sum(detail.crop((0, y, 160, y + 1)).tobytes()) for y in range(small.height)]
+    window = min(round(160 / FRAME), small.height)
+    last = small.height - window
+
+    def score(top):
+        off_centre = abs(top - last / 2) / (last / 2) if last else 0
+        return sum(rows[top:top + window]) * (1 - 0.1 * off_centre), -off_centre
+
+    top = max(range(last + 1), key=score)
+    top = round((picture.height - height) * top / last) if last else 0
+    return picture.crop((0, top, picture.width, top + height))
+
+
 def to_webp(upload):
     """The uploaded picture as a new, small WebP file with a random name.
 
@@ -72,6 +100,10 @@ def to_webp(upload):
         raise
     except Exception:  # noqa: BLE001 - a broken file can fail inside Pillow in many ways
         raise ValidationError("Rasm o'qilmadi. JPG, PNG yoki WebP fayl yuklang.") from None
+    if picture.width < MIN_WIDTH or picture.height < MIN_HEIGHT:
+        raise ValidationError(f"Rasm juda kichik ({picture.width}×{picture.height}), saytda xira chiqadi. "
+                              f"Kamida {MIN_WIDTH}×{MIN_HEIGHT} pikselli asl suratni yuklang.")
+    picture = _crop_to_frame(picture)
     picture.thumbnail((MAX_SIDE, MAX_SIDE))
     clean = Image.new("RGB", picture.size, "white")  # transparent parts become white
     clean.paste(picture, mask=picture.getchannel("A"))

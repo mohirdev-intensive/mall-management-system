@@ -46,16 +46,41 @@ class ConvertTests(SimpleTestCase):
         exif = Image.Exif()
         exif[0x0112] = 6                                # "turn me by 90 degrees"
         exif.get_ifd(0x8825)[2] = (41.0, 18.0, 0.0)     # GPS latitude
-        source = photo((400, 200), exif=exif)
+        source = photo((900, 600), exif=exif)
         self.assertTrue(opened(source).getexif().get_ifd(0x8825))  # the test photo really has it
         result = opened(to_webp(source))
-        self.assertEqual(result.size, (200, 400))
+        self.assertEqual(result.size, (600, 375))  # turned upright, then cropped; unturned it would be 900 wide
         self.assertFalse(dict(result.getexif()))
         self.assertNotIn("exif", result.info)
 
     def test_transparent_parts_become_white(self):
-        pixel = opened(to_webp(photo((50, 50), "PNG", (0, 0, 0, 0), "RGBA"))).convert("RGB").getpixel((25, 25))
+        pixel = opened(to_webp(photo((900, 600), "PNG", (0, 0, 0, 0), "RGBA"))).convert("RGB").getpixel((450, 300))
         self.assertTrue(all(v > 250 for v in pixel), pixel)
+
+    def test_a_thumbnail_is_refused_with_its_size(self):
+        """The developer's first live upload was 194x242 and looked blurred (2026-12-21)."""
+        for size in [(194, 242), (599, 900), (900, 399)]:
+            with self.assertRaisesMessage(ValidationError, f"{size[0]}×{size[1]}"):
+                to_webp(photo(size))
+        self.assertEqual(opened(to_webp(photo((600, 400)))).size, (600, 375))
+
+    def test_an_upright_photo_is_cropped_around_its_sharp_part(self):
+        for top in (0, 500, 1000):  # the subject at the top, in the middle, at the bottom
+            source = Image.new("RGB", (1200, 1600), "white")
+            for x in range(0, 1200, 60):
+                source.paste("red", (x, top + 50, x + 30, top + 550))
+            out = io.BytesIO()
+            source.save(out, "PNG")
+            image = opened(to_webp(SimpleUploadedFile("a.png", out.getvalue()))).convert("RGB")
+            self.assertEqual(image.size, (1200, 750))
+            reds = sum(image.getpixel((15, y))[1] < 100 for y in range(750))
+            self.assertGreater(reds, 490, top)  # all 500 rows of the subject, give or take the edges
+
+    def test_a_plain_photo_is_cropped_in_the_middle_and_a_wide_one_is_not(self):
+        source = Image.new("RGB", (1000, 1000), "white")
+        source.paste((250, 250, 250), (0, 0, 1000, 1000))
+        self.assertEqual(pictures._crop_to_frame(source).size, (1000, 625))
+        self.assertEqual(opened(to_webp(photo((2000, 1000)))).size, (1440, 720))
 
     def test_bad_files_are_refused(self):
         gif = photo((10, 10), "GIF")

@@ -163,7 +163,9 @@ a { color: var(--accent); }
 .cover { height: 150px; display: grid; place-items: center; color: #F6D27E;
   background: radial-gradient(circle at 70% 30%, rgba(246, 210, 126, .25), transparent 55%), linear-gradient(160deg, var(--hero-a), var(--hero-b)); }
 .cover .ic { width: 72px; height: 72px; }
-.cover-photo { height: auto; aspect-ratio: 16 / 9; max-height: 260px; overflow: hidden; }
+/* display: block, not the grid of .cover: a grid row grew to the picture's own height, so object-fit had nothing to
+   crop and the page always showed the top of the picture */
+.cover-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 260px; overflow: hidden; }
 .cover-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .kicker { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
 .title { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 2px 0 8px; }
@@ -393,6 +395,7 @@ a { color: var(--accent); }
   .store-cols { display: block; padding: 0; }
   .store-cols .cover { height: 400px; max-height: none; border-radius: 0; }
   .store-cols .cover-photo { aspect-ratio: auto; }
+  .store-cols .cover-photo img { object-position: 50% 64%; } /* the card hides the lower 120px: centre the part that is seen */
   .store-cols .pad { position: relative; z-index: 2; margin-top: -120px; padding: 28px 32px; border-radius: 26px; background: var(--surface);
     border: 1px solid var(--line); box-shadow: 0 24px 50px rgba(28, 35, 49, .14); width: calc(100% - 64px); }
   .store-cols .title { font-size: 42px; }
