@@ -114,7 +114,23 @@ def _about():
     text = _("<b>%(name)s</b> — %(floors)s qavatli savdo markazi, %(stores)s ta do'kon: kiyim, poyabzal, texnika, "
              "kafe, sovg'alar va boshqalar.\n\n<i>Demo loyiha: savdo markazi va do'konlar o'ylab topilgan.</i>") % {
         "name": MALL["name"], "floors": MALL["floors"], "stores": MALL["stores"]}
-    return text, {"inline_keyboard": [[_app(_(OPEN_BUTTON_TEXT), "/")]]}
+    return text, {"inline_keyboard": [[_app(_(OPEN_BUTTON_TEXT), "/")],
+                                      [_app(_("Maxfiylik siyosati"), "/privacy/")]]}
+
+
+def _privacy():
+    """/privacy: what the bot keeps, in short; the button opens the full page (F17)."""
+    text = _("🔒 Bot faqat siz tanlagan tilni va shu suhbat raqamini (chat ID) saqlaydi. Ism va telefon saqlanmaydi.\n\n"
+             "O'chirish uchun /delete deb yozing.")
+    return text, {"inline_keyboard": [[_app(_("Maxfiylik siyosati"), "/privacy/")]]}
+
+
+def _delete(chat_id):
+    """/delete: the person removes their own row. The id comes from Telegram's update, never from the text."""
+    deleted, _rows = BotChat.objects.filter(chat_id=chat_id).delete()
+    if deleted:
+        return _("✅ Ma'lumotingiz o'chirildi: chat ID va tanlangan til. Endi til Telegram sozlamangizdan olinadi."), None
+    return _("Siz haqingizda saqlangan ma'lumot yo'q."), None
 
 
 def _address():
@@ -213,6 +229,10 @@ def reply_to(update: dict):
             body, markup = _(WELCOME), menu_keyboard()
         elif command == "/menu":
             body, markup = _("Menyu pastda 👇"), menu_keyboard()
+        elif command == "/privacy":
+            body, markup = _privacy()
+        elif command == "/delete":
+            body, markup = _delete(chat["id"])
         elif handler := _handler(text):
             body, markup = handler()
             if handler in BOT_EVENTS:

@@ -8,8 +8,10 @@ from django.utils.cache import patch_vary_headers
 from django.utils.translation import gettext
 from django.views.decorators.http import require_safe
 
+from analytics.management.commands.prune_events import KEEP_DAYS as STATS_KEEP_DAYS
 from analytics.models import Event
 from analytics.record import record_view
+from bot.models import BotChat
 from goodbuy.seo import mall_jsonld, store_jsonld
 
 from promos.models import Promotion
@@ -156,6 +158,14 @@ def _route(floors, floor, target):
     if floor.pk != entry.pk:
         steps += [gettext("Eskalator"), floor.label]
     return steps + [target.name]
+
+
+@require_safe
+@telegram_frame
+def privacy(request):
+    """PRD F17: what is stored, why and for how long. The numbers come from the code that deletes the data."""
+    return render(request, "stores/privacy.html", {"stats_days": STATS_KEEP_DAYS,
+                                                    "chat_months": BotChat.KEEP_DAYS * 12 // 365})
 
 
 @require_safe

@@ -8,7 +8,7 @@ from bot.views import webapp_auth, webhook
 from goodbuy import adminlogin
 from goodbuy.seo import SITEMAPS, robots_txt
 from promos.views import promo_list
-from stores.views import catalog, floor_map, health, home, store_detail
+from stores.views import catalog, floor_map, health, home, privacy, store_detail
 
 # Pages for people: Uzbek without a prefix (/stores/), Russian under /ru/ (/ru/stores/). The language lives
 # in the URL, not in a cookie: Telegram Web/Desktop show the Mini App in an iframe where cookies are blocked
@@ -19,6 +19,7 @@ urlpatterns = i18n_patterns(
     path("stores/<slug:slug>/", store_detail, name="store_detail"),
     path("map/", floor_map, name="map"),
     path("promos/", promo_list, name="promos"),
+    path("privacy/", privacy, name="privacy"),
     prefix_default_language=False,
 )
 

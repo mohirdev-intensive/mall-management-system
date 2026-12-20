@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Maxfiylik siyosati" %} — GoodBuy{% endblock %}
+{% block description %}{% translate "GoodBuy sayti va Telegram boti qanday ma'lumotni, nima uchun va qancha vaqt saqlaydi." %}{% endblock %}
+{% block content %}
+<header class="bar">
+  <a class="back" href="{% url 'home' %}" aria-label="{% translate "Bosh sahifa" %}">‹</a>
+  <h1>{% translate "Maxfiylik siyosati" %}</h1>
+</header>
+
+<article class="pad prose">
+  <p class="note">{% translate "Bu demo loyiha: savdo markazi o'ylab topilgan. Matnni yurist tekshirmagan." %}</p>
+  <p>{% translate "Saytdan foydalanish uchun ro'yxatdan o'tish shart emas. Ismingiz va telefon raqamingizni so'ramaymiz, reklama va kuzatuv cookie'lari yo'q." %}</p>
+
+  <h2>{% translate "Telegram bot" %}</h2>
+  <p>{% blocktranslate count months=chat_months trimmed %}Botda tilni tanlasangiz, suhbat raqami (chat ID) va tanlangan til saqlanadi: bot keyingi safar ham shu tilda javob berishi uchun. Yozuv til oxirgi marta tanlanganidan keyin {{ months }} oy saqlanadi.{% plural %}Botda tilni tanlasangiz, suhbat raqami (chat ID) va tanlangan til saqlanadi: bot keyingi safar ham shu tilda javob berishi uchun. Yozuv til oxirgi marta tanlanganidan keyin {{ months }} oy saqlanadi.{% endblocktranslate %}</p>
+
+  <h2>{% translate "Telegram ichidagi ilova" %}</h2>
+  <p>{% translate "Ilova ochilganda Telegram foydalanuvchi raqamingiz va ismingizni yuboradi. Server ularning haqiqiyligini tekshiradi, lekin bazaga yozmaydi: ular faqat ochiq oynada, 12 soatgacha amal qiladigan kalit ichida turadi." %}</p>
+
+  <h2>{% translate "Anonim statistika" %}</h2>
+  <p>{% blocktranslate count days=stats_days trimmed %}Qidirilgan so'zlar, ochilgan sahifalar, qo'ng'iroq, Telegram va ulashish tugmalari necha marta bosilgani sanaladi. Kim ekaningiz yozilmaydi. Yozuvlar {{ days }} kun saqlanadi.{% plural %}Qidirilgan so'zlar, ochilgan sahifalar, qo'ng'iroq, Telegram va ulashish tugmalari necha marta bosilgani sanaladi. Kim ekaningiz yozilmaydi. Yozuvlar {{ days }} kun saqlanadi.{% endblocktranslate %}</p>
+  <p>{% translate "Qidiruvga shaxsiy ma'lumot, masalan telefon raqami yozmang." %}</p>
+
+  <h2>{% translate "IP manzil" %}</h2>
+  <p>{% translate "Juda ko'p so'rov yuborilishidan himoyalanish uchun so'rovlar IP manzil bo'yicha sanaladi. Manzilning o'zi emas, undan yasalgan maxfiy kod yoziladi. Hisob 1 daqiqa, boshqaruv paneliga kirishda 15 daqiqa amal qiladi, keyingi so'rovlarda o'chiriladi. Statistikaga yozilmaydi." %}</p>
+
+  <h2>{% translate "Boshqa xizmatlar" %}</h2>
+  <p>{% translate "Sayt Render serverlarida, ma'lumotlar bazasi Neon xizmatida ishlaydi, sahifalar Telegram skriptini yuklaydi. Bu xizmatlar IP manzilingizni ko'radi va o'z qoidalari bo'yicha texnik jurnal yuritishi mumkin." %}</p>
+
+  <h2>{% translate "Ma'lumotni o'chirish" %}</h2>
+  <p>{% blocktranslate with bot=MALL.bot trimmed %}<a href="https://t.me/{{ bot }}" target="_blank" rel="noopener">@{{ bot }}</a> botiga <b>/delete</b> deb yozing: chat ID va til darhol o'chadi. Statistikani alohida odam bo'yicha o'chirib bo'lmaydi, chunki unda kimligi yozilmagan.{% endblocktranslate %}</p>
+  <p>{% translate "Muddati tugagan yozuvlar sayt navbatdagi yangilanishida o'chiriladi. O'chirilgan ma'lumot baza xizmatining zaxira tarixida yana qisqa vaqt qolishi mumkin." %}</p>
+
+  <p class="note">{% translate "Oxirgi yangilanish: 2026-yil 20-dekabr" %}</p>
+</article>
+{% endblock %}

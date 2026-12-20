@@ -63,6 +63,8 @@
         {% if l.on %}class="on" aria-current="true"{% endif %}>{{ l.label }}</a>{% endfor %}
     </nav>
     {% block content %}{% endblock %}
+    {# phones and the Mini App have no footer, so the link is here; on laptops it is in the footer #}
+    <p class="legal m-only"><a href="{% url 'privacy' %}">{% translate "Maxfiylik siyosati" %}</a></p>
   </main>
   <footer class="site-foot wide"><div class="wrap">
     <div class="fcols">
@@ -72,7 +74,7 @@
       <div><b>{% translate "Tashrif buyuruvchilarga" %}</b><a href="{{ map_url }}">{% translate "Qavat xaritasi" %}</a><a href="{{ promos_url }}">{% translate "Aksiyalar" %}</a><a href="{{ catalog_url }}">{% translate "Barcha do'konlar" %}</a></div>
       <div><b>{% translate "Aloqa" %}</b><a href="tel:{{ MALL.phone|cut:' ' }}">{{ MALL.phone }}</a><span>{{ MALL.address }}</span><span>{% translate "Har kuni" %} {{ MALL.opens_at|time:"H:i" }}–{{ MALL.closes_at|time:"H:i" }}</span></div>
     </div>
-    <p class="fnote">{% translate "Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — Unsplash" %} · v{{ APP_VERSION }}</p>
+    <p class="fnote">{% translate "Demo loyiha: savdo markazi va ma'lumotlar o'ylab topilgan, rasmlar — Unsplash" %} · v{{ APP_VERSION }} · <a href="{% url 'privacy' %}">{% translate "Maxfiylik siyosati" %}</a></p>
   </div></footer>
 </body>
 </html>
