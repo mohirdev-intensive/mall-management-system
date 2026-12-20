@@ -7,6 +7,7 @@ from django.utils.html import format_html
 
 from .floormap import load as load_plan
 from .models import Category, Floor, Store
+from .pictures import PictureAdminMixin
 
 # F11/F12: one admin, Uzbek labels (the mall's staff read Uzbek; the public site has its own languages)
 admin.site.site_header = "GoodBuy boshqaruvi"
@@ -56,7 +57,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 
 @admin.register(Store)
-class StoreAdmin(admin.ModelAdmin):
+class StoreAdmin(PictureAdminMixin, admin.ModelAdmin):
     form = StoreAdminForm
     list_display = ["name", "category", "floor", "zone_id", "opens_at", "closes_at", "is_active"]
     list_filter = ["floor", "category", "is_active"]

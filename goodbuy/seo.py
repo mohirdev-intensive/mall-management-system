@@ -142,8 +142,9 @@ def store_jsonld(store):
     }
     if store.description:
         data["description"] = store.description
-    if store.cover:
-        data["image"] = absolute(static(store.cover))
+    if store.cover_url:  # an uploaded picture already has a full address
+        url = store.cover_url
+        data["image"] = url if url.startswith("https://") else absolute(url)
     if store.phone:
         data["telephone"] = store.phone
     return ld_json(data)

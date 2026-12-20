@@ -122,8 +122,16 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 TESTING = sys.argv[1:2] == ["test"]
+# Pictures uploaded in the admin (stores/storage.py). The AWS_ names are the standard of S3 libraries; the bucket is
+# Neon Object Storage. Not set = uploads are refused with a message, the rest of the site works.
+MEDIA_ENDPOINT = env("AWS_ENDPOINT_URL_S3").rstrip("/")
+MEDIA_REGION = env("AWS_REGION")
+MEDIA_KEY_ID = env("AWS_ACCESS_KEY_ID")
+MEDIA_SECRET = env("AWS_SECRET_ACCESS_KEY")
+MEDIA_BUCKET = env("MEDIA_BUCKET")
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    # tests keep files in memory and never touch the real bucket
+    "default": {"BACKEND": "django.core.files.storage.InMemoryStorage" if TESTING else "stores.storage.BucketStorage"},
     # Production: hashed file names (safe long caching) + compression. Needs `collectstatic`,
     # which the test runner does not run, so tests use the plain storage.
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage" if TESTING

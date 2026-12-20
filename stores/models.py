@@ -8,13 +8,14 @@ from xml.etree.ElementTree import ParseError
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.db import models
+from django.templatetags.static import static
 from django.urls import reverse
 
 from goodbuy.i18n import pick
 
 from .floormap import load as load_plan
 from .hours import is_open
-from .pictures import missing_file_message, static_file_exists
+from .pictures import DeletesOldPicture, PictureField, missing_file_message, static_file_exists
 
 ICON_CHOICES = [  # keys of the stroke icons in templates/partials/icon.html (same shapes as the banner)
     ("kiyim", "Kiyim"), ("poyabzal", "Poyabzal"), ("texnika", "Texnika"), ("kafe", "Kafe"),
@@ -83,7 +84,7 @@ class Category(models.Model):
         """Static path of the category's demo photo, or None (then templates show the icon).
 
         Only slugs listed in CATEGORY_PHOTOS have a file, so a category added in the admin
-        never points at a missing image. Admin uploads come in 0.3.0 (STAGES.md).
+        never points at a missing image.
         """
         return f"img/cat/{self.slug}.webp" if self.slug in CATEGORY_PHOTOS else None
 
@@ -97,7 +98,7 @@ class StoreQuerySet(models.QuerySet):
         return self.filter(is_active=True)
 
 
-class Store(models.Model):
+class Store(DeletesOldPicture):
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=80)
     floor = models.ForeignKey(Floor, on_delete=models.PROTECT, related_name="stores")
@@ -112,7 +113,11 @@ class Store(models.Model):
     telegram = models.CharField(max_length=32, blank=True, validators=[telegram_validator])
     opens_at = models.TimeField()
     closes_at = models.TimeField()
-    photo = models.CharField(max_length=200, blank=True, help_text="Stage 3 da yuklash; bo'sh — kategoriya rasmi")
+    # db_default: the previous version of the code, which does not know this column, can still add rows (rollback)
+    upload = PictureField("rasm yuklash", upload_to="stores", blank=True, default="", db_default="",
+                          help_text="JPG, PNG yoki WebP, 10 MB gacha. Bo'sh — kategoriya rasmi chiqadi")
+    photo = models.CharField("demo rasm", max_length=200, blank=True,
+                             help_text="Faqat static/ ichidagi demo rasm nomi. Yuklangan rasm bo'lsa, o'sha chiqadi")
     is_active = models.BooleanField(default=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -153,6 +158,9 @@ class Store(models.Model):
         return is_open(self.opens_at, self.closes_at, now)
 
     @property
-    def cover(self):
-        """Static path of the store's picture: its own photo, else its category's photo, else None (icon)."""
-        return self.photo if self.photo and static_file_exists(self.photo) else self.category.photo
+    def cover_url(self):
+        """Address of the store's picture: uploaded, else the demo photo, else the category's, else None (icon)."""
+        if self.upload:
+            return self.upload.url
+        path = self.photo if self.photo and static_file_exists(self.photo) else self.category.photo
+        return static(path) if path else None

@@ -5,4 +5,6 @@ whitenoise==6.12.0      # serves static files from Django itself
 dj-database-url==3.1.2  # DATABASE_URL -> Django DATABASES
 psycopg[binary]==3.3.10 # PostgreSQL driver
 requests==2.34.2        # calls to the Telegram Bot API
+boto3==1.45.5           # writes admin pictures to the bucket (S3 protocol, stores/storage.py)
+Pillow==13.0.0          # checks and shrinks uploaded pictures (stores/pictures.py)
 python-dotenv==1.2.4    # reads .env locally

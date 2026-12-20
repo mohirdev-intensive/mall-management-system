@@ -8,11 +8,12 @@ import re
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
+from django.templatetags.static import static
 from django.utils import timezone
 
 from goodbuy.i18n import pick
 from stores.models import Store
-from stores.pictures import missing_file_message, static_file_exists
+from stores.pictures import DeletesOldPicture, PictureField, missing_file_message, static_file_exists
 
 
 class PromotionQuerySet(models.QuerySet):
@@ -23,7 +24,7 @@ class PromotionQuerySet(models.QuerySet):
                 .filter(Q(store__isnull=True) | Q(store__is_active=True)))
 
 
-class Promotion(models.Model):
+class Promotion(DeletesOldPicture):
     store = models.ForeignKey(Store, on_delete=models.CASCADE, null=True, blank=True, related_name="promotions",
                               help_text="Bo'sh — butun savdo markazi aksiyasi")
     title_uz = models.CharField(max_length=120)
@@ -32,8 +33,10 @@ class Promotion(models.Model):
     conditions_ru = models.TextField(blank=True)
     starts_at = models.DateTimeField()
     ends_at = models.DateTimeField()
-    image = models.CharField(max_length=200, blank=True,
-                             help_text="static/ ichidagi rasm; bo'sh — do'kon kategoriyasining rasmi. Yuklash 0.3.0 da")
+    upload = PictureField("rasm yuklash", upload_to="promos", blank=True, default="", db_default="",
+                          help_text="JPG, PNG yoki WebP, 10 MB gacha. Bo'sh — do'kon rasmi chiqadi")
+    image = models.CharField("demo rasm", max_length=200, blank=True,
+                             help_text="Faqat static/ ichidagi demo rasm nomi. Yuklangan rasm bo'lsa, o'sha chiqadi")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -69,11 +72,13 @@ class Promotion(models.Model):
         return self.starts_at <= now <= self.ends_at
 
     @property
-    def photo(self):
-        """Static path of the banner: own image, else the store's picture, else None (icon)."""
+    def photo_url(self):
+        """Address of the banner: uploaded, else the demo image, else the store's picture, else None (icon)."""
+        if self.upload:
+            return self.upload.url
         if self.image and static_file_exists(self.image):
-            return self.image
-        return self.store.cover if self.store_id else None
+            return static(self.image)
+        return self.store.cover_url if self.store_id else None
 
     @property
     def badge(self):

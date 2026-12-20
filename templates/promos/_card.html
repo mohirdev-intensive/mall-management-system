@@ -1,6 +1,6 @@
 {% load static i18n promos_tags %}{# one promotion as a big card with a sticker and a time bar: laptop home page (design C) #}
 <li><a class="pcard" href="{% url 'promos' %}#p{{ p.pk }}">
-  <span class="pcard-img">{% if p.photo %}<img src="{% static p.photo %}" width="720" height="450" loading="lazy" decoding="async" alt="">{% endif %}</span>
+  <span class="pcard-img">{% if p.photo_url %}<img src="{{ p.photo_url }}" width="720" height="450" loading="lazy" decoding="async" alt="">{% endif %}</span>
   <span class="sticker" aria-hidden="true">{% if p.badge %}{{ p.badge }}{% else %}{% include "promos/_tag.svg" %}{% endif %}</span>
   <span class="pcard-tx">
     <small>{% if p.store %}{{ p.store.name }} · {{ p.store.floor.label }}{% else %}{% translate "Savdo markazi" %}{% endif %}</small>

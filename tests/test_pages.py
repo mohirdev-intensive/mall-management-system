@@ -116,14 +116,14 @@ class StorePhotoTests(TestCase):
     def test_stores_of_one_category_have_different_covers(self):
         by_category = {}
         for s in Store.objects.select_related("category"):
-            by_category.setdefault(s.category.slug, []).append(s.cover)
+            by_category.setdefault(s.category.slug, []).append(s.cover_url)
         for slug, covers in by_category.items():
             self.assertEqual(len(covers), len(set(covers)), f"{slug}: {covers}")
 
     def test_every_store_cover_file_exists(self):
         for s in Store.objects.select_related("category"):
-            self.assertIsNotNone(s.cover, s.slug)
-            self.assertTrue(finders.find(s.cover), s.cover)
+            self.assertIsNotNone(s.cover_url, s.slug)
+            self.assertTrue(finders.find(s.cover_url.removeprefix("/static/")), s.cover_url)
 
     def test_card_uses_the_store_photo(self):
         self.assertContains(self.client.get("/stores/sport-step/"), "img/store/sport-step")
@@ -131,9 +131,9 @@ class StorePhotoTests(TestCase):
 
     def test_own_photo_wins_over_category_photo(self):
         s = Store.objects.get(slug="nova-shoes")
-        self.assertEqual(s.cover, "img/cat/oyoq-kiyim.webp")
+        self.assertEqual(s.cover_url, "/static/img/cat/oyoq-kiyim.webp")
         s.photo = "img/store/sport-step.webp"
-        self.assertEqual(s.cover, "img/store/sport-step.webp")
+        self.assertEqual(s.cover_url, "/static/img/store/sport-step.webp")
 
 
 class HeadRequestTests(TestCase):

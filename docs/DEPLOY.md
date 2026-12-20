@@ -51,6 +51,15 @@ har deployda `python manage.py ensure_admin` ni ishga tushiradi (`stores/managem
 - Lokal (Neon `dev`): `.venv\Scripts\python manage.py createsuperuser` — bu boshqa baza, jonli saytga ta'sir qilmaydi.
 - 5 ta xato urinishdan keyin login 15 daqiqaga bloklanadi (3-2) — parolni shoshmasdan kiriting.
 
+## Admin rasmlari (bir marta, Stage 3-6)
+Rasmlar Neon'ning alohida `goodbuy-media` loyihasida (Object Storage, Frankfurt): `goodbuy` bucket — jonli sayt, `goodbuy-dev` — lokal. Ikkalasi `public_read`.
+1. Neon Console → `goodbuy-media` → **Connect** → **Storage** → **Parameters only** → **Copy credentials**.
+2. Render → servis → **Environment**: shu 4 ta `AWS_...` qator va `MEDIA_BUCKET=goodbuy` (lokal `.env` da `goodbuy-dev`). Saqlab, qayta deploy.
+3. Tekshirish: admin → do'kon → "Rasm yuklash" → saqlash → do'kon sahifasida rasm chiqadi.
+- Sozlanmagan bo'lsa sayt ishlayveradi, faqat rasm saqlashda "Rasm ombori javob bermadi" xabari chiqadi.
+- Bepul trafik oyiga 5 GB; tugasa yuklangan rasmlar oy oxirigacha ochilmaydi, baza (boshqa loyiha) ishlayveradi.
+- Rollback: eski versiya `upload` ustunini bilmaydi va demo rasmlarni ko'rsatadi; ustunda baza darajasidagi bo'sh qiymat (`db_default`) bor, shuning uchun eski kod ham do'kon qo'sha oladi.
+
 ## Keyingi deploylar
 `main` ga push → GitHub Actions **CI** (`.github/workflows/ci.yml`): PostgreSQL 17 bilan `makemigrations --check`
 va barcha testlar. Render `autoDeployTrigger: checksPass` bilan faqat CI yashil bo'lsa deploy qiladi

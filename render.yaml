@@ -30,5 +30,16 @@ services:
         sync: false
       - key: DJANGO_SUPERUSER_PASSWORD
         sync: false
+      # Pictures uploaded in the admin: Neon Object Storage, project goodbuy-media (docs/DEPLOY.md)
+      - key: AWS_ENDPOINT_URL_S3
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_REGION
+        value: eu-central-1
+      - key: MEDIA_BUCKET
+        value: goodbuy
 # DJANGO_ALLOWED_HOSTS and SITE_URL are not needed: settings.py reads
 # RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_URL, which Render sets itself.

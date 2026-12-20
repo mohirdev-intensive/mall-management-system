@@ -158,8 +158,8 @@ class DesignCTests(TestCase):
         # every demo store has 2 gallery photos in static/img/store/gallery/ (CREDITS.md)
         nova = Store.objects.get(slug="nova-shoes")
         r = self.client.get(nova.get_absolute_url())
-        self.assertEqual(r.context["photos"], [nova.cover, "img/store/gallery/nova-shoes-1.webp",
-                                               "img/store/gallery/nova-shoes-2.webp"])
+        self.assertEqual(r.context["photos"], [nova.cover_url, "/static/img/store/gallery/nova-shoes-1.webp",
+                                               "/static/img/store/gallery/nova-shoes-2.webp"])
         self.assertContains(r, 'class="strip"')
 
     def test_every_demo_store_has_its_gallery(self):

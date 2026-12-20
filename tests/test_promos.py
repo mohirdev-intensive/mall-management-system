@@ -63,8 +63,8 @@ class CurrentTests(TestCase):
             p.full_clean()
 
     def test_photo_falls_back_to_the_store_category(self):
-        self.assertEqual(make(self.nova).photo, "img/cat/oyoq-kiyim.webp")
-        self.assertIsNone(make(None).photo)  # mall-wide, no image: the template shows an icon
+        self.assertEqual(make(self.nova).photo_url, "/static/img/cat/oyoq-kiyim.webp")
+        self.assertIsNone(make(None).photo_url)  # mall-wide, no image: the template shows an icon
 
 
 class DemoPromotionTests(TestCase):

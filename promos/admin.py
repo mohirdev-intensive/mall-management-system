@@ -1,6 +1,8 @@
 from django.contrib import admin
 from django.utils import timezone
 
+from stores.pictures import PictureAdminMixin
+
 from .models import Promotion
 
 
@@ -23,7 +25,7 @@ class StatusFilter(admin.SimpleListFilter):
 
 
 @admin.register(Promotion)
-class PromotionAdmin(admin.ModelAdmin):
+class PromotionAdmin(PictureAdminMixin, admin.ModelAdmin):
     list_display = ["title_uz", "store", "starts_at", "ends_at", "is_visible"]
     list_filter = [StatusFilter, "store"]
     search_fields = ["title_uz", "title_ru", "store__name"]

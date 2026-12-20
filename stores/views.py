@@ -4,6 +4,7 @@ from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, render
+from django.templatetags.static import static
 from django.utils.cache import patch_vary_headers
 from django.utils.translation import gettext
 from django.views.decorators.http import require_safe
@@ -106,9 +107,9 @@ def _gallery(slug):
 def _photos(store):
     """Pictures for the store page strip: the cover first, then the gallery, without repeats."""
     out = []
-    for path in (store.cover, *_gallery(store.slug)):
-        if path and path not in out:
-            out.append(path)
+    for url in (store.cover_url, *map(static, _gallery(store.slug))):
+        if url and url not in out:
+            out.append(url)
     return out
 
 

@@ -1,6 +1,6 @@
 {% load static i18n promos_tags %}{# one promotion as a compact row: home page and store card #}
 <li><a class="promo-mini" href="{% url 'promos' %}#p{{ p.pk }}">
-  {% if p.photo %}<img src="{% static p.photo %}" width="56" height="56" loading="lazy" decoding="async" alt="">
+  {% if p.photo_url %}<img src="{{ p.photo_url }}" width="56" height="56" loading="lazy" decoding="async" alt="">
   {% else %}<span class="promo-ic">{% include "promos/_tag.svg" %}</span>{% endif %}
   <span class="txt"><b>{{ p.title }}</b>
     <small>{% if p.store %}{{ p.store.name }} · {{ p.store.floor.label }}{% else %}{% translate "Savdo markazi" %}{% endif %} · {% with date=p.ends_at|localdate:"full" %}{% blocktranslate %}{{ date }}gacha{% endblocktranslate %}{% endwith %}</small></span>

@@ -89,7 +89,7 @@ class WrongFileNameTests(TestCase):
         store = Store.objects.get(slug="nova-shoes")
         store.photo = "img/cat/kiyim.webp"
         store.full_clean()
-        self.assertEqual(store.cover, "img/cat/kiyim.webp")
+        self.assertEqual(store.cover_url, "/static/img/cat/kiyim.webp")
         for floor in Floor.objects.all():
             floor.full_clean()
 

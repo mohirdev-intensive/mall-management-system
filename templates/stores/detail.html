@@ -11,9 +11,9 @@
 
 {# laptop (design C): a wide cover photo, the card floats over its lower edge (CSS .store-cols) #}
 <div class="store-cols">
-{# own demo photo, else the category's photo, else the icon; uploads come with the admin in 0.3.0 #}
-{% if store.cover %}
-<div class="cover cover-photo"><img src="{% static store.cover %}" width="720" height="450" fetchpriority="high"
+{# uploaded picture, else the demo photo, else the category's photo, else the icon #}
+{% if store.cover_url %}
+<div class="cover cover-photo"><img src="{{ store.cover_url }}" width="720" height="450" fetchpriority="high"
   alt="{{ store.category.name }}"></div>
 {% else %}
 <div class="cover" role="img" aria-label="{{ store.category.name }}">{% icon store.category.icon 64 %}</div>
@@ -54,7 +54,7 @@
 {% if photos|length > 1 %}
 <section class="spad photos">
   <h2 class="h2">{% translate "Foto" %}</h2>
-  <div class="strip">{% for ph in photos %}<span><img src="{% static ph %}" width="720" height="450" loading="lazy" decoding="async" alt="{{ store.name }}"></span>{% endfor %}</div>
+  <div class="strip">{% for ph in photos %}<span><img src="{{ ph }}" width="720" height="450" loading="lazy" decoding="async" alt="{{ store.name }}"></span>{% endfor %}</div>
 </section>
 {% endif %}
 {% if similar %}
@@ -63,7 +63,7 @@
   <ul class="near">
     {% for s in similar %}
     <li><a class="near-card" href="{{ s.get_absolute_url }}">
-        <span class="ph">{% if s.cover %}<img src="{% static s.cover %}" width="720" height="450" loading="lazy" decoding="async" alt="">{% else %}{% icon s.category.icon 40 %}{% endif %}</span>
+        <span class="ph">{% if s.cover_url %}<img src="{{ s.cover_url }}" width="720" height="450" loading="lazy" decoding="async" alt="">{% else %}{% icon s.category.icon 40 %}{% endif %}</span>
         <span class="t"><b>{{ s.name }}</b><small>{{ s.category.name }}</small></span></a>
       <span class="cardfoot"><span class="floor">{{ s.floor.label }}</span><a class="onmap" href="{% url 'map' %}?store={{ s.slug }}">{% translate "Xaritada →" %}</a></span></li>
     {% endfor %}

@@ -20,8 +20,8 @@
   <ul class="promos">
     {% for p in promos %}
     <li class="promo" id="p{{ p.pk }}">
-      <div class="promo-img{% if not p.photo %} promo-img-plain{% endif %}">
-        {% if p.photo %}<img src="{% static p.photo %}" width="720" height="450" {% if forloop.counter > 2 %}loading="lazy" {% endif %}decoding="async" alt="">{% endif %}
+      <div class="promo-img{% if not p.photo_url %} promo-img-plain{% endif %}">
+        {% if p.photo_url %}<img src="{{ p.photo_url }}" width="720" height="450" {% if forloop.counter > 2 %}loading="lazy" {% endif %}decoding="async" alt="">{% endif %}
         <span class="promo-who">{% if p.store %}{{ p.store.name }}{% else %}{% include "promos/_tag.svg" %} {% translate "Savdo markazi" %}{% endif %}</span>
       </div>
       <div class="promo-body">
