@@ -8,6 +8,9 @@ command on every deploy instead:
 - both empty: nothing happens (the normal case after the first admin exists);
 - the user already exists: nothing happens, with or without a password set; the password is NOT changed (an env var left behind must not
   overwrite a password the admin changed in the admin later);
+- another active superuser exists: nothing happens, unless DJANGO_SUPERUSER_RECOVER=1. Without this rule, renaming
+  the admin would stop the next deploy, or create a second superuser with the old password left on Render
+  (independent review 2026-12-20). RECOVER is the way back in when the password is forgotten (docs/DEPLOY.md);
 - no such user and only one of the two is set: an error, the build stops (a half-done setup);
 - otherwise the superuser is created; the password must pass Django's password validators.
 The password is never printed. Remove DJANGO_SUPERUSER_PASSWORD from Render once the admin can log in.
@@ -35,6 +38,11 @@ class Command(BaseCommand):
         User = get_user_model()
         if username and User.objects.filter(username=username).exists():
             self.stdout.write(f"ensure_admin: user {username!r} exists, nothing changed")
+            return
+        if (User.objects.filter(is_superuser=True, is_active=True).exists()
+                and os.environ.get("DJANGO_SUPERUSER_RECOVER", "").strip() != "1"):
+            self.stdout.write("ensure_admin: another superuser exists, nothing changed "
+                              "(forgotten password: set DJANGO_SUPERUSER_RECOVER=1, docs/DEPLOY.md)")
             return
         if not username or not password:
             raise CommandError("ensure_admin: set both DJANGO_SUPERUSER_USERNAME and DJANGO_SUPERUSER_PASSWORD")

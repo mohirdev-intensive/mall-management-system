@@ -45,8 +45,9 @@ har deployda `python manage.py ensure_admin` ni ishga tushiradi (`stores/managem
    Keyingi deploylarda log: `no DJANGO_SUPERUSER_* set, skipped` yoki `exists, nothing changed`.
    `DJANGO_SUPERUSER_USERNAME` qolsa ham bo'ladi (2026-12-20 gacha bu build'ni to'xtatardi: `set both ...`).
 - Buyruq mavjud foydalanuvchining parolini **hech qachon** o'zgartirmaydi. Parolni admin ichida o'zgartiring:
-  o'ng yuqorida **Parolni o'zgartirish**. Parol unutilsa: Render'da boshqa `DJANGO_SUPERUSER_USERNAME` bilan yangi admin yarating,
-  u bilan kirib eski adminning parolini **Users** bo'limida almashtiring.
+  o'ng yuqorida **Parolni o'zgartirish**. Parol unutilsa: Render'da boshqa `DJANGO_SUPERUSER_USERNAME`, yangi `DJANGO_SUPERUSER_PASSWORD`
+  va `DJANGO_SUPERUSER_RECOVER=1` qo'yib deploy qiling, yangi admin bilan kirib eskisining parolini **Users** bo'limida almashtiring.
+  Keyin parol va `RECOVER` ni Render'dan o'chiring. `RECOVER` siz buyruq ikkinchi admin yaratmaydi (2026-12-20).
 - Lokal (Neon `dev`): `.venv\Scripts\python manage.py createsuperuser` — bu boshqa baza, jonli saytga ta'sir qilmaydi.
 - 5 ta xato urinishdan keyin login 15 daqiqaga bloklanadi (3-2) — parolni shoshmasdan kiriting.
 
@@ -94,7 +95,7 @@ Taqqoslash uchun "issiq" qiymat: raunddan keyin 10 s ichida curl buyrug'ini yana
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-15 23:34:25 | ≥15 daqiqa (servis uxlagan edi: Render "waking up" sahifasi) | **> 26** (23:34:51 da hali "almost live") | o'lchanmadi | — | Mini App orqali ochildi, curl emas; faqat pastki chegara — haqiqiy kutish 26 s dan ko'p. Chegara (5 s) dan 5 baravardan ko'p oshdi |
 | 2 | 2026-12-17 (vaqt yozilmagan) | ~1 kun | **~40** | **~12** | — | Dasturchi aytgan qiymatlar (2026-12-17); sayt va bot bir vaqtda ochilganmi — yozilmagan. Ikkalasi ham 5 s chegarasidan oshdi |
-| 3 | | | | | | |
-| **Median** | | | | | | |
+| 3 | 2026-12-20 ~21:55 | yozilmagan (servis uxlagan edi) | **> 40** | o'lchanmadi ("juda sekin") | sayt 0,35–0,56 | Saytni dasturchi o'lchadi. Telegram 21:55:11 da webhook'dan `502 Bad Gateway` olgan (`getWebhookInfo`), keyin navbat bo'shagan. Issiq qiymat: `/rent/` 5 marta curl, birinchi bayt (22:04 dan keyin) |
+| **Median** | | | **≥ 40** | ma'lumot yetarli emas (1 o'lchov) | | Chegara 5 s dan oshdi → hosting qarori kerak (OPEN_QUESTIONS #24) |
 
 Izoh (2026-12-16 ~15:00): dasturchi sayt Telegram bot orqali ham, Chrome'da ham **3 s** da ochilganini aytdi. Tanaffus vaqti yozilmagan, o'sha soatda sayt bir necha marta ochilgan (deploy, Lighthouse, skrinshotlar) — shuning uchun bu **issiq** qiymat deb hisoblandi, 2-raund emas. 2–3-raundlar hali kerak.

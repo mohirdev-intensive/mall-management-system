@@ -56,3 +56,16 @@ class EnsureAdminTests(TestCase):
                 run(**env)
             self.assertNotIn(GOOD, str(ctx.exception))
         self.assertFalse(User.objects.exists())
+
+    def test_a_renamed_admin_is_not_created_again_and_does_not_stop_the_build(self):
+        """Independent review 2026-12-20: the variables on Render still name the old username."""
+        User.objects.create_superuser("new-name", "", "Changed-Later-2026!")
+        for env in ({"DJANGO_SUPERUSER_USERNAME": "mall-admin"},
+                    {"DJANGO_SUPERUSER_USERNAME": "mall-admin", "DJANGO_SUPERUSER_PASSWORD": GOOD}):
+            self.assertIn("another superuser exists", run(**env))
+        self.assertEqual(User.objects.count(), 1)
+
+    def test_recover_creates_a_second_admin_when_the_password_is_forgotten(self):
+        User.objects.create_superuser("mall-admin", "", "Forgotten-2026!")
+        run(DJANGO_SUPERUSER_USERNAME="rescue", DJANGO_SUPERUSER_PASSWORD=GOOD, DJANGO_SUPERUSER_RECOVER="1")
+        self.assertTrue(self.client.login(username="rescue", password=GOOD))
