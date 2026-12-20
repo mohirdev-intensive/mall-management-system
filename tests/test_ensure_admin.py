@@ -44,6 +44,15 @@ class EnsureAdminTests(TestCase):
         self.assertNotIn("12345678", str(ctx.exception))
         self.assertFalse(User.objects.exists())
 
-    def test_only_one_of_the_two_is_an_error(self):
-        with self.assertRaises(CommandError):
-            run(DJANGO_SUPERUSER_USERNAME="mall-admin")
+    def test_password_removed_after_the_first_login_does_not_stop_the_build(self):
+        """docs/DEPLOY.md tells the developer to delete only the password; this broke the deploys of 2026-12-19/20."""
+        User.objects.create_superuser("mall-admin", "", GOOD)
+        self.assertIn("exists, nothing changed", run(DJANGO_SUPERUSER_USERNAME="mall-admin"))
+        self.assertTrue(self.client.login(username="mall-admin", password=GOOD))
+
+    def test_only_one_of_the_two_is_an_error_while_there_is_no_such_admin(self):
+        for env in ({"DJANGO_SUPERUSER_USERNAME": "mall-admin"}, {"DJANGO_SUPERUSER_PASSWORD": GOOD}):
+            with self.assertRaises(CommandError) as ctx:
+                run(**env)
+            self.assertNotIn(GOOD, str(ctx.exception))
+        self.assertFalse(User.objects.exists())

@@ -6,8 +6,9 @@ command on every deploy instead:
     DJANGO_SUPERUSER_USERNAME, DJANGO_SUPERUSER_PASSWORD  (DJANGO_SUPERUSER_EMAIL optional)
 
 - both empty: nothing happens (the normal case after the first admin exists);
-- the user already exists: nothing happens, the password is NOT changed (an env var left behind must not
+- the user already exists: nothing happens, with or without a password set; the password is NOT changed (an env var left behind must not
   overwrite a password the admin changed in the admin later);
+- no such user and only one of the two is set: an error, the build stops (a half-done setup);
 - otherwise the superuser is created; the password must pass Django's password validators.
 The password is never printed. Remove DJANGO_SUPERUSER_PASSWORD from Render once the admin can log in.
 """
@@ -29,13 +30,14 @@ class Command(BaseCommand):
         if not username and not password:
             self.stdout.write("ensure_admin: no DJANGO_SUPERUSER_* set, skipped")
             return
-        if not username or not password:
-            raise CommandError("ensure_admin: set both DJANGO_SUPERUSER_USERNAME and DJANGO_SUPERUSER_PASSWORD")
 
+        # Before the "both are needed" check: docs/DEPLOY.md says to delete only the password after the first login
         User = get_user_model()
-        if User.objects.filter(username=username).exists():
+        if username and User.objects.filter(username=username).exists():
             self.stdout.write(f"ensure_admin: user {username!r} exists, nothing changed")
             return
+        if not username or not password:
+            raise CommandError("ensure_admin: set both DJANGO_SUPERUSER_USERNAME and DJANGO_SUPERUSER_PASSWORD")
         user = User(username=username, email=email)
         try:
             validate_password(password, user)
