@@ -8,6 +8,8 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-20 — Two Render deploys failed (3644afd after the environment change on 2026-12-19, then 11bc95e): DEPLOY.md told the developer to delete only DJANGO_SUPERUSER_PASSWORD, but `ensure_admin` stopped the build when only the username was set, and a test even protected that. CI was green because it never runs build.sh. Rule: test a command in every state our own guide leads to (before, during and after setup), and after each push check the deploy in Render -> Events, not only CI.
+
 - 2026-12-20 — Tests against the remote Neon database failed at random when the network dropped (up to 13 errors, and one AssertionError that looked like a bug: the rate-limit check could not reach the cache, so the event was dropped with 204). On a throwaway local PostgreSQL 17 the same code passed 272/272 in 1 minute instead of 18. Rule: when a run contains OperationalError, do not trust its other failures either; rerun on a local PostgreSQL (DATABASE_URL set for that command only).
 
 - 2026-12-17 — The map from a store card zoomed 2x on the store; tests checked the red mark (`data-target`), but on a phone the entrance and other shops were off screen and the developer could not see how to get there. Rule: for every screen, check the user's whole path on a 360 px phone ("I came from the card — can I find my way?"), not only that the element is present.

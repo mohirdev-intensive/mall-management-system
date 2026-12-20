@@ -1,11 +1,10 @@
 ## Now
-Phase 4, Stage 3 (0.3.0): 3-1…3-4 done; 3-4 analytics written, reviewed independently and tested, waiting for commit and push.
-Next: developer checks Admin → Statistika on the live site; then F17 privacy page (mentions the analytics).
+Phase 4, Stage 3 (0.3.0): the 3-4 deploy (11bc95e) failed on Render in `ensure_admin`, not in analytics; fixed and tested, not committed. The live site still runs the previous version.
+Next: commit, push, check /e/ and Admin → Statistika live; then F17 privacy page.
 
 ## Open
 - [ ] Run tests on a local PostgreSQL 17 (installed on the laptop) instead of Neon: 1 min instead of 18 (docs/lessons.md 2026-12-20)
 - [ ] Analytics: show the share of successful searches (TZ §8) and words with no result; `Event.results` is already stored
-- [ ] Developer: remove DJANGO_SUPERUSER_PASSWORD from Render (admin login works) (docs/DEPLOY.md)
 - [ ] Admin labels: model and filter names still English ("Stores | store", "Filter by"); Uzbek verbose_name needs migrations
 - [ ] 3-6: research image storage that works from Uzbekistan instead of Cloudinary (OPEN_QUESTIONS #30)
 - [ ] robots.txt once answered `Disallow: /` on the first request after a pause, then our own file on every retry: check again after >=15 min idle (Render waking page?) before choosing hosting (#24)
@@ -20,6 +19,8 @@ Next: developer checks Admin → Statistika on the live site; then F17 privacy p
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Fix: a deploy no longer fails when only DJANGO_SUPERUSER_PASSWORD is removed from Render and the admin exists (0.3.0)
+- [x] Developer removed DJANGO_SUPERUSER_PASSWORD from Render (0.3.0)
 - [x] Stage 3-4: analytics (F15) — Event table, card/promotions/map counted on the server, final search word and call/Telegram/share by beacon `/e/`, bot searches; admin "Statistika": days, top-10 words; number of results stored per search; robots and floods not counted, no personal data, 90-day prune; independent review fixed 6 points; 25 tests (0.3.0)
 - [x] F14 checked live by the developer: a store change in the admin appears in the audit log (0.3.0)
 - [x] Developer set DJANGO_SUPERUSER_* on Render and logged in to the live admin (0.3.0)

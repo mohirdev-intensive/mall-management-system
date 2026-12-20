@@ -43,6 +43,7 @@ har deployda `python manage.py ensure_admin` ni ishga tushiradi (`stores/managem
 3. `https://<servis>.onrender.com/admin/` → shu login va parol bilan kiring.
 4. Kirgandan keyin Render'dan `DJANGO_SUPERUSER_PASSWORD` ni **o'chiring** (parol endi bazada xeshlangan holda; Render'da ochiq turishi shart emas).
    Keyingi deploylarda log: `no DJANGO_SUPERUSER_* set, skipped` yoki `exists, nothing changed`.
+   `DJANGO_SUPERUSER_USERNAME` qolsa ham bo'ladi (2026-12-20 gacha bu build'ni to'xtatardi: `set both ...`).
 - Buyruq mavjud foydalanuvchining parolini **hech qachon** o'zgartirmaydi. Parolni admin ichida o'zgartiring:
   o'ng yuqorida **Parolni o'zgartirish**. Parol unutilsa: Render'da boshqa `DJANGO_SUPERUSER_USERNAME` bilan yangi admin yarating,
   u bilan kirib eski adminning parolini **Users** bo'limida almashtiring.

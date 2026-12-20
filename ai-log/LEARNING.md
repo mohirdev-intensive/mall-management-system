@@ -330,3 +330,11 @@
 - **Muqobil:** Google Analytics / Plausible (tayyor, chiroyli, lekin uchinchi tomon skripti, cookie va rozilik banneri; TZ "sodda" so'raydi); serverda "oldingi so'z bilan boshlansa — yangilash" (foydalanuvchini IP yoki cookie orqali tanish kerak — shaxsiy ma'lumot).
 - **Tekshiruv savoli:** Nega qidiruv so'zini server har HTMX so'rovda yozmaydi, kartochka ko'rishni esa server o'zi yozadi?
 - **Holat:** understood — 2026-12-20: to'liq to'g'ri: har harf so'rovi yozilsa ro'yxat chala so'zlarga to'ladi; yakuniy so'zni faqat brauzer biladi; kartochka ochish bitta harakat, server yozsa JS ishlamasa ham hisob yo'qolmaydi.
+
+## 2026-12-20 — CI yashil ≠ deploy bo'ldi
+- **Faza / stage:** Faza 4, Stage 3 (`.github/workflows/ci.yml`, `build.sh`, `ensure_admin.py`)
+- **Qaror / vaziyat:** GitHub Actions yashil edi, Render deploy esa yiqildi. CI kodni vaqtinchalik toza bazada testlaydi; deploy `build.sh` ni haqiqiy baza va Render'dagi o'zgaruvchilar bilan ishga tushiradi. Xato faqat shu o'zgaruvchilarda ko'rindi: login bor, parol o'chirilgan.
+- **Nega:** Bular ikki alohida bosqich. Build yiqilsa Render eski versiyani ishlatishda davom etadi, shuning uchun sayt o'chmadi, lekin yangilanmadi ham.
+- **Muqobil:** CI'da `build.sh` ni ham ishga tushirish — ko'proq xato ushlanadi, lekin Render'dagi haqiqiy o'zgaruvchilar baribir boshqacha bo'lishi mumkin.
+- **Tekshiruv savoli:** Deploy yiqilganda sayt nega ishlashda davom etdi, va nega CI bu xatoni ko'rmadi?
+- **Holat:** understood (birinchi yarmi) — 2026-12-20: to'g'ri: Render yangi versiya tayyor bo'lmaguncha eskisini o'chirmaydi. Qo'shimcha: faqat kod eski qoladi, baza emas — `migrate` yiqilishdan oldin ishlab bo'lgan edi, shuning uchun migratsiyalar eski kodga ham mos bo'lishi shart. Savolning ikkinchi yarmi (CI nega ko'rmadi) chatda so'ralmadi.
