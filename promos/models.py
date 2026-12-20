@@ -12,6 +12,7 @@ from django.utils import timezone
 
 from goodbuy.i18n import pick
 from stores.models import Store
+from stores.pictures import missing_file_message, static_file_exists
 
 
 class PromotionQuerySet(models.QuerySet):
@@ -56,6 +57,8 @@ class Promotion(models.Model):
     def clean(self):
         if self.starts_at and self.ends_at and self.ends_at <= self.starts_at:
             raise ValidationError({"ends_at": "Tugash vaqti boshlanishdan keyin bo'lishi kerak"})
+        if self.image and not static_file_exists(self.image):
+            raise ValidationError({"image": missing_file_message(self.image)})
 
     @property
     def is_mall_wide(self):
@@ -68,7 +71,7 @@ class Promotion(models.Model):
     @property
     def photo(self):
         """Static path of the banner: own image, else the store's picture, else None (icon)."""
-        if self.image:
+        if self.image and static_file_exists(self.image):
             return self.image
         return self.store.cover if self.store_id else None
 

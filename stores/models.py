@@ -14,6 +14,7 @@ from goodbuy.i18n import pick
 
 from .floormap import load as load_plan
 from .hours import is_open
+from .pictures import missing_file_message, static_file_exists
 
 ICON_CHOICES = [  # keys of the stroke icons in templates/partials/icon.html (same shapes as the banner)
     ("kiyim", "Kiyim"), ("poyabzal", "Poyabzal"), ("texnika", "Texnika"), ("kafe", "Kafe"),
@@ -36,6 +37,17 @@ class Floor(models.Model):
 
     def __str__(self):
         return self.name
+
+    def clean(self):
+        """Without a readable plan the map, the rent page and the bot's rent answer cannot work at all."""
+        if not self.svg:
+            return
+        try:
+            zones = load_plan(self.svg).zones
+        except (OSError, ParseError, ValueError, TypeError):  # no file, not an SVG, not text, a shop without size
+            raise ValidationError({"svg": missing_file_message(self.svg)})
+        if not zones:
+            raise ValidationError({"svg": f"static/{self.svg} faylida do'kon zonalari yo'q."})
 
     @property
     def label(self):
@@ -121,7 +133,10 @@ class Store(models.Model):
         return pick(self.sells, self.sells_ru)
 
     def clean(self):
-        """F11: the zone must be a shop on this store's floor plan, or the map would show nothing or the wrong floor."""
+        """F11: the zone must be a shop on this store's floor plan, or the map would show nothing or the wrong floor.
+        The photo must exist."""
+        if self.photo and not static_file_exists(self.photo):
+            raise ValidationError({"photo": missing_file_message(self.photo)})
         if not self.zone_id or not self.floor_id:
             return
         try:
@@ -140,4 +155,4 @@ class Store(models.Model):
     @property
     def cover(self):
         """Static path of the store's picture: its own photo, else its category's photo, else None (icon)."""
-        return self.photo or self.category.photo
+        return self.photo if self.photo and static_file_exists(self.photo) else self.category.photo
