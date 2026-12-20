@@ -78,9 +78,11 @@ erDiagram
     bool is_mall_wide "store bo'sh = savdo markazi aksiyasi"
   }
   EVENT {
-    string type "search, card_view, promo_view, contact_click, map_open"
-    string query
-    string source "web, telegram"
+    string type "search, store_view, promo_view, map_open, call, telegram, share"
+    string query "normallashtirilgan, faqat qidiruv"
+    int results "natijalar soni, faqat qidiruv"
+    string source "site, bot"
+    string lang "uz, ru"
     datetime created_at
   }
 ```
@@ -93,7 +95,12 @@ erDiagram
 - **"Hozir ochiq":** `opens_at`/`closes_at` va Toshkent vaqti (`Asia/Tashkent`) bilan hisoblanadi.
 - **Audit (F14):** Django admin har bir o'zgarishni `LogEntry` ga yozadi (kim, qachon, nima) — alohida model yozilmaydi;
   Stage 3 da admin ichida ko'rinadigan qilinadi (Django ning standart imkoniyati; bu sessiyada manba bilan tekshirilmagan).
-- **Analitika (F15):** `EVENT` jadvali; hisobot — kunlik guruhlash so'rovi. Shaxsiy ma'lumot (telefon, Telegram ID) yozilmaydi.
+- **Analitika (F15, 2026-12-19):** `EVENT` jadvali (`analytics/`); hisobot — admin'dagi "Statistika" sahifasi, Toshkent vaqti
+  bo'yicha kunlik guruhlash va top-10 so'z (`analytics/report.py`). Sahifa ko'rishlarni view'lar yozadi
+  (`record_view`: faqat GET, robotlar sanalmaydi, bir manzildan 120/daq.); yakuniy qidiruv so'zi va aloqa bosishlarini
+  brauzer `sendBeacon` bilan `POST /e/` ga yuboradi (`static/js/stats.js`). Bot qidiruvi, aksiyalar va xarita menyusi
+  `source=bot`. Shaxsiy ma'lumot (IP, Telegram ID, User-Agent) yozilmaydi; 90 kundan eskisi `prune_events` (build.sh)
+  bilan o'chiriladi. Sayt va Mini App farqlanmaydi (sahifa so'rovi buni bilmaydi).
 
 ## 4. Asosiy oqimlar (flows)
 

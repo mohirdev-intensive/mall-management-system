@@ -68,7 +68,7 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 - [x] Django admin: do'konlar, qavatlar (zona ↔ do'kon), kategoriyalar, aksiyalar (F11); faqat staff (F12) — 3-1: zona bo'sh zonalar ro'yxatidan, `Store.clean()` zonani qavat rejasida tekshiradi. har qavatda bitta bo'sh joy (f1-a8, f2-b8), xaritada "Ijaraga"
 - [ ] Admin rasmlari Cloudinary ga — **Cloudinary O'zbekistonda ishlamaydi** (OPEN_QUESTIONS #30), muqobil 3-6 da tadqiq qilinadi
 - [x] Audit: `LogEntry` admin da ko'rinadi (F14) — 3-3: "Jurnal yozuvlari" sahifasi, faqat o'qish, faqat superuser
-- [ ] Event yozish (qidiruv, kartochka, aksiya, aloqa) + kunlik hisobot sahifasi (F15)
+- [x] Event yozish (qidiruv, kartochka, aksiya, aloqa) + kunlik hisobot sahifasi (F15) — 3-4: `analytics` ilovasi, beacon `/e/`, admin'da "Statistika" (kunlar, top-10)
 - [ ] Login rate limiting (F16); maxfiylik siyosati sahifasi (F17) — 3-2: login rate limit bajarildi (manzil+login 5, manzil 20, 15 daq., 429)
 - [ ] Mustaqil review: auth, webhook, initData (AGENTS.md §7)
 - [ ] F13a (oxirgi, zaxira): ijarachi Telegram ID ↔ do'kon; botda aksiya yuborish → "kutilmoqda" → admin tasdiqlaydi

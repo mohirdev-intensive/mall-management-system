@@ -322,3 +322,11 @@
 - **Muqobil:** lokal kompyuterdan production `DATABASE_URL` bilan `createsuperuser` (production manzili noutbukda — xavfli); parolli data migration (parol git'da qoladi).
 - **Tekshiruv savoli:** Nega `ensure_admin` mavjud admin parolini Render'dagi qiymatga qaytarib yozmaydi?
 - **Holat:** needs review
+
+## 2026-12-19 — Analitika: event jadvali, beacon va "debounce" muammosi
+- **Faza / stage:** Faza 4, Stage 3-4 (`analytics/`, `static/js/stats.js`)
+- **Qaror / vaziyat:** Har bir harakat (qidiruv, kartochka, aksiyalar, xarita, qo'ng'iroq, Telegram, ulashish) `Event` jadvaliga bitta qator bo'lib yoziladi; hisobot ularni kun bo'yicha `GROUP BY` qiladi. Sahifa ko'rishlarni server o'zi sanaydi (view ichida). Server ko'ra olmaydigan ikki narsani brauzer `navigator.sendBeacon` bilan `POST /e/` ga yuboradi: (1) qidiruvning **yakuniy** so'zi, (2) saytdan chiqib ketadigan bosishlar (`tel:`, `t.me`, ulashish).
+- **Nega:** Jonli qidiruv har 300 ms da so'rov yuboradi (debounce), shuning uchun server "ki", "kiy", "kiyim" ni ko'radi — hammasini yozsak top-10 axlat bo'ladi. Brauzer foydalanuvchi qachon tugatganini biladi (Enter, maydondan chiqish, natijani bosish). `sendBeacon` sahifa yopilayotganda ham so'rovni yetkazadi. Shaxsiy ma'lumot (IP, Telegram ID, User-Agent) saqlanmaydi: hisobot "nechta harakat"ni biladi, "kim"ni emas. Brauzerdan kelgan hamma narsa tekshiriladi: tur ro'yxatdan, do'kon bazadan, "topildi"ni server o'zi qidirib aniqlaydi.
+- **Muqobil:** Google Analytics / Plausible (tayyor, chiroyli, lekin uchinchi tomon skripti, cookie va rozilik banneri; TZ "sodda" so'raydi); serverda "oldingi so'z bilan boshlansa — yangilash" (foydalanuvchini IP yoki cookie orqali tanish kerak — shaxsiy ma'lumot).
+- **Tekshiruv savoli:** Nega qidiruv so'zini server har HTMX so'rovda yozmaydi, kartochka ko'rishni esa server o'zi yozadi?
+- **Holat:** understood — 2026-12-20: to'liq to'g'ri: har harf so'rovi yozilsa ro'yxat chala so'zlarga to'ladi; yakuniy so'zni faqat brauzer biladi; kartochka ochish bitta harakat, server yozsa JS ishlamasa ham hisob yo'qolmaydi.

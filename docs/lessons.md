@@ -8,6 +8,8 @@ that prevents it next time. Newest first.
   e.g. 2026-12-20 — Deploy failed because .env was missing on the server → Rule: every new env var goes into .env.example in the same commit.
 -->
 
+- 2026-12-20 — Tests against the remote Neon database failed at random when the network dropped (up to 13 errors, and one AssertionError that looked like a bug: the rate-limit check could not reach the cache, so the event was dropped with 204). On a throwaway local PostgreSQL 17 the same code passed 272/272 in 1 minute instead of 18. Rule: when a run contains OperationalError, do not trust its other failures either; rerun on a local PostgreSQL (DATABASE_URL set for that command only).
+
 - 2026-12-17 — The map from a store card zoomed 2x on the store; tests checked the red mark (`data-target`), but on a phone the entrance and other shops were off screen and the developer could not see how to get there. Rule: for every screen, check the user's whole path on a 360 px phone ("I came from the card — can I find my way?"), not only that the element is present.
 
 - 2026-12-16 — With LANGUAGE_CODE="uz", Django printed `{{ 20.0 }}` as `20,0` inside SVG attributes; the browser dropped every label (tests passed, the console showed it). Rule: numbers that go into SVG/JS/CSS are formatted in Python (`f"{v:g}"`) or with `|unlocalize`, and a test checks there is no `\d,\d` in them.

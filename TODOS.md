@@ -1,9 +1,12 @@
 ## Now
-Phase 4, Stage 3 (0.3.0): 3-1…3-3 pushed. The live site had no admin user: `ensure_admin` (build.sh, env vars) written and tested, not committed.
-Next: developer sets DJANGO_SUPERUSER_USERNAME/PASSWORD on Render, push, log in to /admin/; then 3-4 analytics.
+Phase 4, Stage 3 (0.3.0): 3-1…3-4 done; 3-4 analytics written, reviewed independently and tested, waiting for commit and push.
+Next: developer checks Admin → Statistika on the live site; then F17 privacy page (mentions the analytics).
 
 ## Open
-- [ ] Developer: set DJANGO_SUPERUSER_USERNAME and DJANGO_SUPERUSER_PASSWORD on Render, log in, then remove the password variable (docs/DEPLOY.md)
+- [ ] Run tests on a local PostgreSQL 17 (installed on the laptop) instead of Neon: 1 min instead of 18 (docs/lessons.md 2026-12-20)
+- [ ] Analytics: show the share of successful searches (TZ §8) and words with no result; `Event.results` is already stored
+- [ ] Developer: remove DJANGO_SUPERUSER_PASSWORD from Render (admin login works) (docs/DEPLOY.md)
+- [ ] Admin labels: model and filter names still English ("Stores | store", "Filter by"); Uzbek verbose_name needs migrations
 - [ ] 3-6: research image storage that works from Uzbekistan instead of Cloudinary (OPEN_QUESTIONS #30)
 - [ ] robots.txt once answered `Disallow: /` on the first request after a pause, then our own file on every retry: check again after >=15 min idle (Render waking page?) before choosing hosting (#24)
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
@@ -17,6 +20,9 @@ Next: developer sets DJANGO_SUPERUSER_USERNAME/PASSWORD on Render, push, log in 
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Stage 3-4: analytics (F15) — Event table, card/promotions/map counted on the server, final search word and call/Telegram/share by beacon `/e/`, bot searches; admin "Statistika": days, top-10 words; number of results stored per search; robots and floods not counted, no personal data, 90-day prune; independent review fixed 6 points; 25 tests (0.3.0)
+- [x] F14 checked live by the developer: a store change in the admin appears in the audit log (0.3.0)
+- [x] Developer set DJANGO_SUPERUSER_* on Render and logged in to the live admin (0.3.0)
 - [x] First production admin: `ensure_admin` command run by build.sh from DJANGO_SUPERUSER_* (creates once, never changes a password, never prints it), DEPLOY.md guide, 5 tests (0.3.0)
 - [x] Stage 3-3: audit log (F14) — Django LogEntry in the admin: time, user, action (Qo'shildi / O'zgartirildi / O'chirildi), object link, changed fields; filters and search; nobody can add, change or delete entries; only the superuser sees it; 6 tests (0.3.0)
 - [x] Stage 3-2: admin login rate limit — 5 failures per address+username, 20 per address, 15 min, 429 page, right password still refused while blocked; fixed `hit()` window (cache.incr reset it to 300 s); independent review: NFKC username key, MAX_ENTRIES 100 000, receivers in AppConfig.ready (0.3.0)
