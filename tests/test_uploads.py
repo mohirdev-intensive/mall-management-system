@@ -15,6 +15,7 @@ from django.test import SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 from PIL import Image
 
+from goodbuy.hosting import unquoted
 from promos.models import Promotion
 from stores import pictures, storage
 from stores.models import Store
@@ -170,5 +171,16 @@ class BucketTests(SimpleTestCase):
             client().put_object.side_effect = ConnectTimeoutError(endpoint_url="https://files.example")
             with self.assertRaises(storage.StorageUnavailable):
                 storage.BucketStorage().save("a.webp", ContentFile(b"x"))
+        for address in ['"https://files.example"', "files.example", "AWS_ENDPOINT_URL_S3=https://files.example"]:
+            storage._client.cache_clear()
+            self.addCleanup(storage._client.cache_clear)
+            with override_settings(MEDIA_ENDPOINT=address), self.assertLogs("stores.storage", "ERROR"), \
+                    self.assertRaises(storage.StorageUnavailable):  # was an error 500 on the live site, 2026-12-20
+                storage.BucketStorage().save("a.webp", ContentFile(b"x"))
         with override_settings(MEDIA_SECRET=""), self.assertRaises(storage.StorageUnavailable):
             storage.BucketStorage().save("a.webp", ContentFile(b"x"))
+
+    def test_quotes_pasted_with_a_setting_are_dropped(self):
+        for raw in ['"abc"', "'abc'", ' "abc" ', "abc"]:
+            self.assertEqual(unquoted(raw), "abc")
+        self.assertEqual([unquoted(v) for v in ("", '"', 'a"b"')], ["", '"', 'a"b"'])

@@ -14,3 +14,11 @@ def site_url(environ) -> str:
     """Public address of the site: SITE_URL, else Render's RENDER_EXTERNAL_URL, else local."""
     url = environ.get("SITE_URL", "").strip() or environ.get("RENDER_EXTERNAL_URL", "").strip()
     return (url or "http://localhost:8000").rstrip("/")
+
+
+def unquoted(value):
+    """'"abc"' -> 'abc': quotes pasted around a value in a hosting form are not part of it."""
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1].strip()
+    return value

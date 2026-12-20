@@ -12,7 +12,7 @@ import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
-from .hosting import allowed_hosts, site_url
+from .hosting import allowed_hosts, site_url, unquoted
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -124,11 +124,12 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 TESTING = sys.argv[1:2] == ["test"]
 # Pictures uploaded in the admin (stores/storage.py). The AWS_ names are the standard of S3 libraries; the bucket is
 # Neon Object Storage. Not set = uploads are refused with a message, the rest of the site works.
-MEDIA_ENDPOINT = env("AWS_ENDPOINT_URL_S3").rstrip("/")
-MEDIA_REGION = env("AWS_REGION")
-MEDIA_KEY_ID = env("AWS_ACCESS_KEY_ID")
-MEDIA_SECRET = env("AWS_SECRET_ACCESS_KEY")
-MEDIA_BUCKET = env("MEDIA_BUCKET")
+# unquoted: Neon copies the values as NAME="value". A .env file drops the quotes, Render's form keeps them.
+MEDIA_ENDPOINT = unquoted(env("AWS_ENDPOINT_URL_S3")).rstrip("/")
+MEDIA_REGION = unquoted(env("AWS_REGION"))
+MEDIA_KEY_ID = unquoted(env("AWS_ACCESS_KEY_ID"))
+MEDIA_SECRET = unquoted(env("AWS_SECRET_ACCESS_KEY"))
+MEDIA_BUCKET = unquoted(env("MEDIA_BUCKET"))
 STORAGES = {
     # tests keep files in memory and never touch the real bucket
     "default": {"BACKEND": "django.core.files.storage.InMemoryStorage" if TESTING else "stores.storage.BucketStorage"},

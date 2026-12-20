@@ -42,6 +42,9 @@ class BucketStorage(Storage):
 
         try:
             return getattr(_client(), method)(Bucket=settings.MEDIA_BUCKET, **params)
+        except ValueError as exc:  # boto3 refuses a wrong endpoint address with a plain ValueError
+            log.error("bucket: AWS_ENDPOINT_URL_S3 is not a valid https address")
+            raise StorageUnavailable(f"{method}: wrong endpoint") from exc
         except (BotoCoreError, ClientError) as exc:
             log.exception("bucket: %s failed", method)
             raise StorageUnavailable(f"{method}: {type(exc).__name__}") from exc

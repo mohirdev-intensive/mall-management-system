@@ -55,6 +55,7 @@ har deployda `python manage.py ensure_admin` ni ishga tushiradi (`stores/managem
 Rasmlar Neon'ning alohida `goodbuy-media` loyihasida (Object Storage, Frankfurt): `goodbuy` bucket — jonli sayt, `goodbuy-dev` — lokal. Ikkalasi `public_read`.
 1. Neon Console → `goodbuy-media` → **Connect** → **Storage** → **Parameters only** → **Copy credentials**.
 2. Render → servis → **Environment**: shu 4 ta `AWS_...` qator va `MEDIA_BUCKET=goodbuy` (lokal `.env` da `goodbuy-dev`). Saqlab, qayta deploy.
+   Qiymat qo'shtirnoqsiz yoziladi (`https://...`, `"https://..."` emas); qo'shtirnoq qolib ketsa ham kod uni olib tashlaydi (2026-12-20).
 3. Tekshirish: admin → do'kon → "Rasm yuklash" → saqlash → do'kon sahifasida rasm chiqadi.
 - Sozlanmagan bo'lsa sayt ishlayveradi, faqat rasm saqlashda "Rasm ombori javob bermadi" xabari chiqadi.
 - Bepul trafik oyiga 5 GB; tugasa yuklangan rasmlar oy oxirigacha ochilmaydi, baza (boshqa loyiha) ishlayveradi.
