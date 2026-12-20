@@ -149,6 +149,7 @@ Admin `/admin/` → kirish (rate limit) → do'kon yoki aksiyani o'zgartiradi �
 | `/health/` | `200` + versiya (AGENTS.md Faza 5); database ga murojaat qilmaydi — Neon uxlay olsin | 0.0.1 |
 | `/sitemap.xml` | SEO | 0.2.0 |
 | `/privacy/` | Maxfiylik siyosati | 0.3.0 |
+| `/rent/` | Ijaraga bo'sh joylar va ma'muriyat aloqasi (`stores/rent.py`); `/map/?unit=<zona>` joyni qizil ko'rsatadi | 0.3.0 |
 | `/admin/` | Admin | 0.3.0 (Django admin 0.0.1 dan bor, faqat lokal ishlatiladi) |
 
 ## 5. Xavfsizlik

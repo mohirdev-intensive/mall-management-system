@@ -11,6 +11,11 @@ Rejected: <alternatives and why not>
 Revisit when: <the condition that would change it>
 -->
 
+## 2026-12-20 — Rent section (F18): free units are computed from the floor plans, contact by phone/Telegram, no form
+Why: the developer asked for it; the TZ does not. A unit is free when no store (hidden ones included) is bound to its zone, the same rule the map already used, so the list can never disagree with the map and the admin has nothing extra to fill in. No application form: it would collect names and phone numbers (consent, retention, spam protection) right after the privacy page promised we do not.
+Rejected: a Unit table with area and price (nobody gave us these numbers; worth it when the stakeholder does); an application form (above); a made-up Telegram username (it could belong to a real person).
+Revisit when: the stakeholder gives areas and prices, or wants applications stored in the admin.
+
 ## 2026-12-20 — Privacy (F17): chat language kept 12 months, /delete in the bot, no consent banner
 Why: TZ §7 asks for a privacy policy and a retention period. The developer approved all three points. The chat id is the only personal data in our tables; 12 months covers a person who visits a mall once or twice a year. No banner: no advertising or tracking cookies, anonymous statistics, no phone numbers collected. The page reads both periods from the code that deletes the data.
 Also changed: rate-limit counters now store an HMAC of the address instead of the address, and finished counters are deleted at most once a minute. Before this, Django's DatabaseCache kept expired rows until 100,000 entries, so the page's promise about addresses would have been false.

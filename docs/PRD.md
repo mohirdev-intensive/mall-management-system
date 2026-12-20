@@ -75,6 +75,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 | F15 | **Analitika (sodda):** qidiruvlar, kartochka va aksiya ko'rishlar, aloqa bosishlarini yozib borish; kunlik jami va eng ko'p qidirilgan so'zlar | 3 | TZ §3, §10 (soddalashtirilgan) |
 | F16 | **Xavfsizlik:** rate limiting, kiritilgan ma'lumotni tekshirish; Mini App ma'lumotini serverda tekshirish (v2) | 3 | TZ §6–7 |
 | F17 | **Maxfiylik siyosati** va shaxsiy ma'lumotga rozilik | 3 | TZ §7 |
+| F18 | **Ijara bo'limi:** saytda va botda bo'sh joylar ro'yxati (qavat, joy raqami, xaritada qizil) va ma'muriyat bilan aloqa; ariza formasi yo'q | 3 | Dasturchi, 2026-12-20 (TZ so'ramagan) |
 | F13a | **Ijarachi (minimal):** admin ijarachining Telegram ID sini bitta do'konga bog'laydi; ijarachi botda aksiya yuboradi → "kutilmoqda" → admin tasdiqlagach saytda va botda chiqadi. **Zaxira:** 0.3.0 kechiksa birinchi qisqartiriladi | 3 | Xabar 2, TZ §4–5 (dasturchi qarori, 2026-12-16) |
 
 ### Qabul mezonlari (qachon "tayyor" deymiz)
@@ -94,6 +95,7 @@ Hammasi **Must** (TZ dagi MVP talablari, TZ §9 dan tashqari; 4 ta qisqartirish 
 - **F15:** admin kunlar bo'yicha qidiruv, kartochka ko'rish va aloqa bosishlar sonini va top-10 qidiruv so'zini ko'radi.
 - **F16:** login formasiga ketma-ket ko'p urinish vaqtincha bloklanadi.
 - **F17:** maxfiylik siyosati sahifasi bor; telefon raqami faqat rozilik bilan yig'iladi.
+- **F18:** do'konga biriktirilgan joy ro'yxatda chiqmaydi; har bir bo'sh joy xaritada to'g'ri qavatda qizil ko'rinadi; aloqa usuli har doim bor. **ASSUMPTION:** maydon va narx ma'lum emas, sahifa "ma'muriyat aytadi" deydi.
 - **F13a:** bog'lanmagan Telegram foydalanuvchisi aksiya yubora olmaydi; ijarachi faqat o'z do'koniga yuboradi; tasdiqlanmagan aksiya saytda ham, botda ham ko'rinmaydi.
 
 ## 6. Nofunksional talablar

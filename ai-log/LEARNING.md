@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-20 — Hisoblab topiladigan ma'lumot bazada saqlanmaydi (bo'sh joylar)
+- **Faza / stage:** Faza 4, Stage 3, F18 (`stores/rent.py`)
+- **Qaror / vaziyat:** "Bo'sh joylar" uchun jadval yoki "bo'sh" belgisi qo'shilmadi. Ro'yxat har safar hisoblanadi: qavat rejasidagi zonalar minus do'konlarga biriktirilgan zonalar. Xarita, sahifa va bot bitta `free_units()` funksiyasidan oladi.
+- **Nega:** Bitta fakt ikki joyda saqlansa, biri yangilanib, ikkinchisi unutiladi (single source of truth). Admin do'kon qo'shsa, joy ro'yxatdan o'zi chiqadi.
+- **Muqobil:** `Unit` jadvali (maydon, narx, holat): buyurtmachi bu ma'lumotlarni bersa, kerak bo'ladi.
+- **Tekshiruv savoli:** Admin A8 joyga yangi do'kon qo'shdi. Ijara sahifasidan A8 ni kim va qanday o'chiradi?
+- **Holat:** needs review — 2026-12-20 javobi: "adminning o'zi olib tashlaydi". Yarmi to'g'ri: sabab adminning ishi (do'konni joyga biriktirish), lekin ro'yxatdan hech kim olib tashlamaydi, `free_units()` uni keyingi ochilishda hisobga qo'shmaydi.
+
 ## 2026-12-20 — Maxfiylik va'dasi kodda tekshiriladi: expired ≠ deleted
 - **Faza / stage:** Faza 4, Stage 3, F17 (`goodbuy/ratelimit.py`, `templates/stores/privacy.html`)
 - **Qaror / vaziyat:** Sahifaga "IP manzil 1 daqiqa turadi" deb yozilgan edi. Tekshirsak, Django'ning baza cache'i muddati o'tgan qatorni o'qimaydi, lekin o'chirmaydi (faqat 100 000 qatordan oshganda). Endi bazaga manzil emas, uning HMAC kodi yoziladi va tugagan hisoblar o'chiriladi.
