@@ -26,9 +26,10 @@ def webhook(request):
        ("Making requests when getting updates" in the Bot API docs), so there is
        no second request and no slow work before Telegram gets its 200.
     """
+    # compared as bytes: compare_digest raises TypeError for text that is not ASCII, and anyone can send that
     expected = settings.TELEGRAM_WEBHOOK_SECRET
     received = request.headers.get(SECRET_HEADER, "")
-    if not expected or not hmac.compare_digest(received, expected):
+    if not expected or not hmac.compare_digest(received.encode(), expected.encode()):
         return HttpResponseForbidden()
 
     try:

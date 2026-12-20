@@ -3,7 +3,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from stores.models import Store
-from stores.search import MIN_QUERY, search
+from stores.search import MIN_QUERY, is_slug, search
 
 from .models import Event
 from .record import allowed, record
@@ -56,7 +56,7 @@ def beacon(request):
     store = None
     slug = request.POST.get("s", "")
     if slug:
-        store = Store.objects.active().filter(slug=slug[:80]).first()
+        store = Store.objects.active().filter(slug=slug).first() if is_slug(slug) else None
         if store is None:
             return HttpResponse(status=400)
 

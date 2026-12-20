@@ -15,6 +15,7 @@ import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 
+from django.core.validators import slug_re
 from django.db import connection
 from django.db.models import BooleanField, Case, F, FloatField, Q, Value, When
 from django.db.models.functions import Greatest
@@ -70,13 +71,25 @@ class SearchResult:
     categories: list = field(default_factory=list)
 
 
+def is_slug(value: str) -> bool:
+    """False for text that cannot be a slug. PostgreSQL refuses a NUL character (?category=%00) with an error,
+    so such text must not reach a query."""
+    return bool(slug_re.fullmatch(value))
+
+
+def floor_number(value: str) -> int | None:
+    """The floor number from the address, or None. isdecimal, not isdigit: "²" is a digit, but int("²") fails."""
+    return int(value) if value.isdecimal() and len(value) <= 4 else None
+
+
 def search(raw: str, category: str = "", floor: str = "") -> SearchResult:
     """Stores for a typed query, optionally filtered by category slug and floor number."""
     stores = Store.objects.active().select_related("floor", "category")
     if category:
-        stores = stores.filter(category__slug=category)
-    if floor.isdigit():
-        stores = stores.filter(floor__number=int(floor))
+        stores = stores.filter(category__slug=category) if is_slug(category) else stores.none()
+    number = floor_number(floor)
+    if number is not None:
+        stores = stores.filter(floor__number=number)
 
     query = normalize(raw)
     if len(query) < MIN_QUERY:

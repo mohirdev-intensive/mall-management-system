@@ -21,7 +21,7 @@ from . import floormap
 from .mall import MALL, mall_info
 from .models import Category, Floor, Store
 from .rent import free_units
-from .search import search
+from .search import floor_number, is_slug, search
 from .telegram_frame import telegram_frame
 
 
@@ -188,10 +188,10 @@ def floor_map(request):
     """
     floors = list(Floor.objects.all())
     target = None
-    if request.GET.get("store"):
+    if is_slug(request.GET.get("store", "")):
         target = Store.objects.active().select_related("floor").filter(slug=request.GET["store"]).first()
-    number = request.GET.get("floor", "")
-    floor = next((f for f in floors if number.isdigit() and f.number == int(number)), None)
+    number = floor_number(request.GET.get("floor", ""))
+    floor = next((f for f in floors if f.number == number), None)
     unit = None  # a free unit opened from the rent page; a taken or unknown one is ignored
     if request.GET.get("unit") and not target:
         unit = next((u for u in free_units(floors) if u.id == request.GET["unit"]), None)
