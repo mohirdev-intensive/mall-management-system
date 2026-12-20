@@ -7,6 +7,7 @@ a Mini App page (web_app), which also shows the store card and the map in Telegr
 Texts are written in Uzbek and translated with gettext (locale/ru/LC_MESSAGES/django.po). The language of a
 chat: the one it chose with "🌐 Til" (BotChat), else Telegram's language_code ("ru..." = Russian), else Uzbek.
 """
+import logging
 from html import escape as _html_escape
 from urllib.parse import quote
 
@@ -15,8 +16,9 @@ from django.utils import translation
 from django.utils.translation import gettext as _, gettext_noop, ngettext
 
 from analytics.models import Event
-from analytics.record import current_lang, record
+from analytics.record import record_bot
 from goodbuy.i18n import lang_path
+from goodbuy.ratelimit import hit
 from promos.models import Promotion
 from promos.templatetags.promos_tags import localdate
 from stores.hours import is_open
@@ -26,6 +28,8 @@ from stores.rent import free_units
 from stores.search import search
 
 from .models import BotChat
+
+log = logging.getLogger(__name__)
 
 # Menu texts in Uzbek; gettext_noop only marks them for translation, _() translates them when shown.
 OPEN_BUTTON_TEXT = gettext_noop("🛍 GoodBuy ni ochish")
@@ -41,6 +45,9 @@ MAX_STORES = 5   # more rows than this do not fit one phone screen
 MAX_PROMOS = 5
 MAX_UNITS = 8
 MAX_QUERY = 60   # same limit as the site's search box
+# Messages per chat: far more than a person types, low enough that a script cannot fill the database
+# or keep both web workers busy (independent review 2026-12-20)
+CHAT_LIMIT, CHAT_WINDOW = 30, 60
 
 WELCOME = gettext_noop(
     "Assalomu alaykum! 👋 <b>GoodBuy</b> — kerakli do'konni tez toping.\n\n"
@@ -106,7 +113,7 @@ def _promos():
                 {"inline_keyboard": [[_app(_("🛍 Do'konlar"), "/stores/")]]})
     lines = [_("🏷 <b>Hozirgi aksiyalar</b>\n")]
     for p in promos:
-        where = f"{escape(p.store.name)}, {p.store.floor.label}" if p.store else _("Savdo markazi")
+        where = f"{escape(p.store.name)}, {escape(p.store.floor.label)}" if p.store else _("Savdo markazi")
         until = _("%(date)sgacha") % {"date": localdate(p.ends_at, "full")}
         lines.append(f"• <b>{escape(p.title)}</b>\n  {where} · {until}")
     return "\n".join(lines), {"inline_keyboard": [[_app(_("Barcha aksiyalar"), "/promos/")]]}
@@ -184,8 +191,7 @@ def _search(text):
     result = search(query)
     if not result.query or len(result.query) < 2:
         return _find()
-    record(Event.Type.SEARCH, query=result.query, results=len(result.stores), source=Event.Source.BOT,
-           lang=current_lang())
+    record_bot(Event.Type.SEARCH, query=result.query, results=len(result.stores))
     if not result.stores:
         return (_("«%(query)s» bo'yicha do'kon topilmadi. Kategoriyani tanlab ko'ring:") % {"query": escape(query)},
                 _categories_keyboard())
@@ -195,7 +201,7 @@ def _search(text):
     lines = [f"🔍 «{escape(query)}» — {found}\n"]
     rows = []
     for s in shown:
-        lines.append(f"• <b>{escape(s.name)}</b> — {s.category.name}, {s.floor.label} · {_status(s.opens_at, s.closes_at)}")
+        lines.append(f"• <b>{escape(s.name)}</b> — {escape(s.category.name)}, {escape(s.floor.label)} · {_status(s.opens_at, s.closes_at)}")
         rows.append([_app(s.name, f"/stores/{s.slug}/"), _app(_("📍 Xaritada ko'rish"), f"/map/?store={s.slug}")])
     if count > MAX_STORES:
         more = count - MAX_STORES
@@ -229,15 +235,24 @@ def chat_language(chat_id, sender):
     return "ru" if (sender.get("language_code") or "").lower().startswith("ru") else "uz"
 
 
+def _too_many(chat_id):
+    """True when this chat used up its messages for the minute. A broken cache table must not silence the bot."""
+    try:
+        return not hit("bot-chat", chat_id, CHAT_LIMIT, CHAT_WINDOW)
+    except Exception:  # noqa: BLE001
+        log.exception("bot: rate limit check failed")
+        return False
+
+
 def reply_to(update: dict):
     """Return the Bot API call (as a dict) to send back for this update, or None.
 
-    Only private text messages are answered.
+    Only private text messages are answered, at most CHAT_LIMIT a minute per chat; the rest get no answer.
     """
     message = update.get("message") or {}
     chat = message.get("chat") or {}
     text = (message.get("text") or "").strip()
-    if not text or chat.get("type") != "private":
+    if not text or chat.get("type") != "private" or _too_many(chat["id"]):
         return None
 
     if text in LANGUAGE_BUTTONS:  # the chat chose a language: remember it and show the menu in it
@@ -259,7 +274,7 @@ def reply_to(update: dict):
         elif handler := _handler(text):
             body, markup = handler()
             if handler in BOT_EVENTS:
-                record(BOT_EVENTS[handler], source=Event.Source.BOT, lang=current_lang())
+                record_bot(BOT_EVENTS[handler])
         else:
             body, markup = _search(text)
 

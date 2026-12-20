@@ -594,3 +594,10 @@ msgstr "Спросите администрацию, когда освободи
 
 msgid "Ma'muriyatga murojaat"
 msgstr "Связь с администрацией"
+
+msgid ""
+"Botga yuborilgan xabarlar ham shunday sanaladi: suhbat raqamidan yasalgan "
+"maxfiy kod bo'yicha, hisob 1 daqiqa amal qiladi."
+msgstr ""
+"Сообщения боту считаются так же: по секретному коду, полученному из номера "
+"чата, счётчик действует 1 минуту."
