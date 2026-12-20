@@ -1,0 +1,43 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Bosh sahifa</a> › Statistika</div>{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  .stats-periods a { margin-right: 1em; }
+  .stats-periods b { margin-right: 1em; }
+  .stats-table td, .stats-table th { text-align: right; }
+  .stats-table td:first-child, .stats-table th:first-child { text-align: left; }
+  .stats-table tr.total td { font-weight: bold; border-top: 2px solid var(--hairline-color); }
+  .stats-top { display: flex; gap: 2em; flex-wrap: wrap; margin-top: 2em; }
+  .stats-top section { min-width: 18em; }
+  .stats-note { color: var(--body-quiet-color); }
+</style>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  <p class="stats-periods">Davr:
+    {% for p in periods %}{% if p == days %}<b>{{ p }} kun</b>{% else %}<a href="?days={{ p }}">{{ p }} kun</a>{% endif %}{% endfor %}
+  </p>
+
+  <table class="stats-table">
+    <thead><tr><th>Kun</th>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr><td>{{ row.day|date:"d.m.Y, D" }}</td>{% for n in row.counts %}<td>{{ n }}</td>{% endfor %}</tr>
+      {% endfor %}
+      <tr class="total"><td>Jami</td>{% for n in totals %}<td>{{ n }}</td>{% endfor %}</tr>
+    </tbody>
+  </table>
+
+  <div class="stats-top">
+    <section>
+      <h2>Top-10 qidiruv so'zi</h2>
+      {% if top %}<ol>{% for word, n in top %}<li>{{ word }} — {{ n }}</li>{% endfor %}</ol>
+      {% else %}<p class="stats-note">Bu davrda qidiruv yo'q.</p>{% endif %}
+    </section>
+  </div>
+
+  <p class="stats-note">Sayt va bot birga. Shaxsiy ma'lumot yozilmaydi: kim ekani yoki nechta odam ekanini bilib bo'lmaydi,
+    faqat nechta harakat bo'lgani. Robotlar (qidiruv tizimlari, havola ko'rinishi) sanalmaydi.
+    "Qo'ng'iroq" va "Telegram" — do'kon yoki savdo markazi bilan aloqa bosishlari. Yozuvlar 90 kun saqlanadi.</p>
+</div>
+{% endblock %}
