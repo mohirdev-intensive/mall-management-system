@@ -1,5 +1,5 @@
 ## Now
-Phase 4, Stage 3 done: release 0.3.0 prepared 2026-12-21 (VERSION, CHANGELOG, README, 327 tests); waits for the developer's push and tag.
+Phase 4, Stage 3 done: release 0.3.0 prepared 2026-12-21 (VERSION, CHANGELOG, README, 327 tests); pushed and tagged v0.3.0.
 F13a left out of 0.3.0 (decisions.md). Developer: clear the Nova Shoes upload in the live admin (back to the demo picture).
 Next: Yakun stage (26 Dec): DEPLOY.md check, PORTFOLIO.md by the developer, PROGRESS.md, demo video, repo public.
 
