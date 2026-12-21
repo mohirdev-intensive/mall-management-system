@@ -21,7 +21,7 @@ First day: 4.0 → last day: 4.0
 qisqa "ha, push qil" xabarlarida u ko'pincha 3. Baholarni AI qo'ygan, shuning uchun ular aniq o'lchov emas, yo'nalish.
 
 ## O'rganilgan mavzular
-- Jami: 44 · understood: 23 · needs review: 21
+- Jami: 44 · understood: 31 · needs review: 13 (2026-12-21: 8 ta asosiy mavzu savol-javob bilan yopildi)
 
 ## Bosqichlar
 - Bajarilgan stage'lar: 4 (1a → 0.0.1, 1b → 0.1.0, 2 → 0.2.0, 3 → 0.3.0). Qolgani: Yakun.

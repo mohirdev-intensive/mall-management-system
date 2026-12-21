@@ -28,7 +28,7 @@
 - **Nega:** Telefon surati ichida olingan joy (GPS) yozilgan bo'ladi, sayt uni hammaga tarqatib yuborardi. Fayl nomi `.jpg` bo'lishi uning rasm ekanini isbotlamaydi. Kichik fayl tez ochiladi va bepul trafikni tejaydi.
 - **Muqobil:** `django-storages` (Django 6 ni rasman ko'rsatmagan); faylni o'zgartirmay saqlash (tez, lekin GPS va katta hajm qoladi).
 - **Tekshiruv savoli:** Admin telefonda olingan 5 MB suratni yukladi. Nega uni o'zidek saqlamaymiz? Kamida ikkita sabab ayting.
-- **Holat:** needs review — 2026-12-20 javobi: "HEIC formati bo'lishi mumkin, kalitsiz rasm yuklanmaydi". HEIC sababga yaqin (brauzerlar ko'pi uni ocholmaydi, hozir bunday fayl rad etiladi). Kalit esa boshqa mavzu: u kim yozishini cheklaydi, rasm ichida nima borligini emas. Aytilmagani: GPS, hajm va trafik, soxta fayl.
+- **Holat:** understood — 2026-12-21 (savol 1/8): soxta fayl, GPS, katta hajm va o'lchamni o'zi aytdi. Aniqlik: GPS — rasm ichidagi yashirin koordinata, joyning surati emas; kod buni qanday hal qilishi aytilmadi. Avval, 2026-12-20 javobi: "HEIC formati bo'lishi mumkin, kalitsiz rasm yuklanmaydi". HEIC sababga yaqin (brauzerlar ko'pi uni ocholmaydi, hozir bunday fayl rad etiladi). Kalit esa boshqa mavzu: u kim yozishini cheklaydi, rasm ichida nima borligini emas. Aytilmagani: GPS, hajm va trafik, soxta fayl.
 
 ## 2026-12-20 — Limit har bir kirish yo'liga kerak (sayt va bot)
 - **Faza / stage:** Faza 4, Stage 3, mustaqil review (`bot/replies.py`, `analytics/record.py`)
@@ -69,7 +69,7 @@
 - **Nega:** Qoida odam xotirasiga emas, mashinaga topshirilsa ishonchli bo'ladi. CI yana bir narsani ushlaydi: "mening kompyuterimda ishlaydi" xatolari (`.env` dagi qiymat, o'rnatilgan, lekin `requirements.txt` da yo'q paket). CI bazasi job ichida yashaydi va job tugagach yo'qoladi, shuning uchun parol `goodbuy` bo'lishi xavfsiz: u sir emas.
 - **Muqobil:** `build.sh` ichida testlarni ishga tushirish (Render build sekinlashadi va test bazasi uchun production Neon'ga ulanadi — xavfli); faqat lokal testlar (unutiladi). Qadamlar tartibi muhim: avval CI qo'shib yashil bo'lishini ko'ramiz, keyin `checksPass` — aks holda check yo'q commit umuman deploy bo'lmaydi.
 - **Tekshiruv savoli:** Siz modelga yangi maydon qo'shdingiz, testlar lokal o'tdi, lekin `makemigrations` ni unutdingiz va push qildingiz. Nima bo'ladi: CI, Render va jonli sayt bilan?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 (savol 2/8): zanjirni to'g'ri aytdi (migratsiya yo'q → qizil → deploy yo'q → xaridor eski versiyada). Aniqlik: tekshiradigan Render emas, GitHub Actions; Render faqat natijasini kutadi.
 
 ## 2026-12-16 — Mini App ma'lumotiga nega ishonib bo'lmaydi: initData va HMAC imzo
 - **Faza / stage:** Faza 4, Stage 2-4 (`bot/webapp.py`, `/tg/auth/`)
@@ -135,7 +135,7 @@
 - **Nega:** Do'kon nomi o'zgarsa yoki boshqa joyga ko'chsa — admin panelda bitta maydon, rasm chizish shart emas. Ikki manba orasidagi "shartnoma" (zone_id) ni test qo'riqlaydi.
 - **Muqobil:** Nomlarni SVG ichiga yozish (har o'zgarishda yangi fayl); rasm + image map (zoomda xira, qizil belgi yo'q); Leaflet (geografik xaritalar uchun, og'irroq).
 - **Tekshiruv savoli:** Admin yangi do'kon qo'shib, zone_id ga `f1-a9` yozsa, lekin rejada bunday zona yo'q bo'lsa, xaritada nima bo'ladi va buni qanday oldini olsa bo'ladi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 (savol 7/8): ko'chirish faqat admin'da bo'lishini, nom SVG'da bo'lsa deploy kerakligini va joy ro'yxatdan tanlanishini to'g'ri aytdi. Aniqlik: ro'yxatdan tashqari serverda ham tekshiriladi (`Store.clean()`, `zone_id` takrorlanmas).
 
 ## 2026-12-16 — HTMX: bitta URL, ikki javob (to'liq sahifa va bo'lak) va `Vary`
 - **Faza / stage:** Faza 4, Stage 1b-4 (`/stores/`)
@@ -191,7 +191,7 @@
 - **Nega:** "Fail closed" — sozlash xatosi bo'lsa, tizim xavfsiz tomonga yopiladi (ishlamaydi), "ochiq" ishlab ketmaydi. Kalitsiz production — sessiya va parollarni soxtalashtirish mumkin bo'ladi.
 - **Muqobil:** Kodga sukut bo'yicha kalit yozish — tez, lekin GitHub ga chiqib ketadi va hamma deploy da bir xil bo'ladi.
 - **Tekshiruv savoli:** Agar Koyeb da `TELEGRAM_WEBHOOK_SECRET` ni qo'yishni unutsak, bot nima qiladi va nega bu yaxshi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 (savol 3/8): token bilan nima qilish mumkinligi, git tarixi eski sirni saqlashi va birinchi ish tokenni almashtirish ekanini to'liq to'g'ri aytdi. "Fail closed" qismi so'ralmadi.
 
 ## 2026-12-15 — Webhook javobining o'zida Bot API metodi
 - **Faza / stage:** Faza 4, Stage 1a (`bot/views.py`)
@@ -249,7 +249,7 @@
 - **Nega:** Polling — bot har bir necha soniyada Telegramdan "yangi xabar bormi?" deb so'raydi, buning uchun doim ishlab turadigan dastur kerak. Webhook — Telegram o'zi bizning HTTPS manzilimizga xabarni yuboradi; oddiy veb-server yetarli. Bepul hostingda doimiy jarayon qiyin, veb-server esa bor.
 - **Muqobil:** Polling — lokal kompyuterda sinash uchun qulay (HTTPS kerak emas).
 - **Tekshiruv savoli:** Nega webhook uchun HTTPS manzil kerak, polling uchun esa kerak emas?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 (savol 4/8): farqini eshik qo'ng'irog'i misoli bilan to'g'ri tushuntirdi; uxlaydigan serverni faqat tashqi so'rov uyg'otishini va pollingda bot to'xtab qolishini o'zi aytdi.
 
 ## 2026-12-15 — Cold start ("uxlab qolish") bepul hostingda
 - **Faza / stage:** Faza 2 (research)
@@ -257,7 +257,7 @@
 - **Nega:** Bepul xizmatlar resurs tejash uchun ishlatilmayotgan serverni to'xtatadi. Birinchi so'rov kelganda server qayta ishga tushadi — shu kutish "cold start". Mini App bir daqiqa ochilmasa, xaridor ketib qoladi.
 - **Muqobil:** Pullik tarif (doim yoqiq) yoki uyqusi qisqaroq xizmat (Koyeb).
 - **Tekshiruv savoli:** Nega Render bepul Postgres o'rniga Neon tavsiya qilindi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 (savol 6/8): uyqu sababini, bepul tarifda qolish sababini va Render Postgres muddati tugasa hamma ma'lumot yo'qolishini to'g'ri aytdi. Aniqlik: keyingi ochilishlar tez, chunki server allaqachon ishlab turibdi; aniq yechim — uxlamaydigan pullik tarif (~$7/oy).
 
 ## 2026-12-15 — HTMX va server-render
 - **Faza / stage:** Faza 2 (research)
@@ -265,7 +265,7 @@
 - **Nega:** Server-render — sahifa HTML ko'rinishida serverda (Django shablonlari) tayyorlanadi. HTMX — HTML atributlari orqali sahifaning bir qismini serverdan qayta olib almashtiradi (masalan, qidiruv natijalari), JavaScript yozmasdan. Python/Django biladigan dasturchi uchun tez yo'l.
 - **Muqobil:** React/Next.js — brauzerda ishlaydigan murakkab interfeyslar uchun kuchli, lekin JS va React o'rganish kerak.
 - **Tekshiruv savoli:** HTMX bilan qidiruv natijasi qanday yangilanadi: brauzer butun sahifani qayta yuklaydimi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 (savol 5/8): server tayyor HTML bo'lak qaytarishini, 0,3 s kutish sababini va React o'rniga nega HTMX ekanini to'liq to'g'ri aytdi.
 
 ## 2026-12-16 — iframe ichida cookie nega ishlamaydi va token nima beradi
 
@@ -274,7 +274,7 @@
 - **Nega:** Telegram Web va Desktop sahifamizni telegram.org ichidagi iframe'da ochadi. Brauzer uchun bu "begona sayt ichidagi sayt" — bunday joyda bizning cookie'larimiz bloklanadi (Safari, Chrome). Token esa cookie emas: uni JavaScript o'zi yuboradi, brauzer hech narsani avtomatik qo'shmaydi. Shu sababli CSRF ham kerak emas: hujumchi so'rov yuborsa token *uning o'z* sahifasiga qaytadi, qurbonni tizimga kiritmaydi.
 - **Muqobil:** `SameSite=None` cookie — zamonaviy brauzerlar baribir to'sadi; har so'rovda initData yuborish — har gal HMAC va 1 soatda eskiradi.
 - **Tekshiruv savoli:** Token `SECRET_KEY` bilan imzolangan. Kimdir token ichidagi id ni o'zgartirsa nima bo'ladi, va nega `SECRET_KEY` hech qachon kodga yozilmaydi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-21 (savol 8/8): iframe'da cookie bloklanishini, id o'zgarsa token rad etilishini va kalit chiqib ketsa istalgan id uchun token yasash mumkinligini to'g'ri aytdi. Aniqlik: token ichida id va imzo bor, kalitning o'zi yo'q.
 
 ## 2026-12-16 — X-Forwarded-For: qaysi qiymatga ishonsa bo'ladi
 
