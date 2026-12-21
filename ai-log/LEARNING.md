@@ -14,6 +14,14 @@
 - **Holat:** needs review | understood
 -->
 
+## 2026-12-21 — Rasmlar va baza server diskida emas: vaqtinchalik va doimiy saqlash
+- **Faza / stage:** Faza 4, Stage 3-6
+- **Qaror / vaziyat:** Yuklangan rasm Render serverida emas, Neon Object Storage'da turadi.
+- **Nega:** Render serverining diski vaqtinchalik: deploy yoki uyqudan keyin yangi, toza disk bilan boshlanadi.
+- **Muqobil:** Render'ning doimiy diski (faqat pullik tarif).
+- **Tekshiruv savoli:** Nega faylni Render serveriga emas, Neon'ga saqlaymiz?
+- **Holat:** understood — 2026-12-21: sababni to'g'ri aytdi (deploy yoki uyqudan keyin yo'qoladi, Neon doimiy). Aniqlik: Render "vaqtinchalik baza" emas, vaqtinchalik **diskli server**; faqat diskka yozilgan fayllar yo'qoladi, do'konlar ro'yxati Neon bazasida bo'lgani uchun saqlanadi.
+
 ## 2026-12-20 — Yuklangan faylga ishonmaymiz: rasm qaytadan yasaladi
 - **Faza / stage:** Faza 4, Stage 3-6 (`stores/pictures.py`, `stores/storage.py`)
 - **Qaror / vaziyat:** Admin yuklagan rasm o'zidek saqlanmaydi: ochiladi, kichraytiriladi va faqat piksellari yangi WebP faylga ko'chiriladi. Fayl Render'da emas, Neon'dagi bucket'da turadi.
@@ -336,7 +344,7 @@
 - **Yo'l-yo'lakay topilgan xato:** `cache.incr()` saqlash muddatini 300 soniyaga tiklar ekan, shuning uchun 15 daqiqalik oyna amalda 5 daqiqa edi. Endi oyna tugash vaqti qiymat ichida saqlanadi (`docs/lessons.md`).
 - **Muqobil:** `django-axes` (tayyor, lekin o'z jadvallari va ko'p sozlamalari bor, bitta admin uchun ortiqcha); CAPTCHA (tashqi xizmat).
 - **Tekshiruv savoli:** Nega bloklangan foydalanuvchi to'g'ri parolni kiritsa ham 429 oladi, kirib keta olmaydi?
-- **Holat:** understood (qisman) — 2026-12-18: *nima* bo'lishini to'g'ri aytdi (blokdan keyin to'g'ri parol ham o'tmaydi), lekin *nega* degan qismi yetishmadi: agar to'g'ri parol o'tib ketsa, hujumchi taxminlarni davom ettirib, javob 429 emas, 302 bo'lganda parolni topganini bilib olardi — blok ma'nosiz bo'lardi. Aniqlik: faqat IP emas, ikki kalit bor — manzil + login (5) va faqat manzil (20).
+- **Holat:** understood — 2026-12-21: brute force'ni o'z so'zlari bilan to'g'ri tushuntirdi (dastur minglab parolni avtomatik sinaydi). Avval, 2026-12-18: *nima* bo'lishini to'g'ri aytdi (blokdan keyin to'g'ri parol ham o'tmaydi), lekin *nega* degan qismi yetishmadi: agar to'g'ri parol o'tib ketsa, hujumchi taxminlarni davom ettirib, javob 429 emas, 302 bo'lganda parolni topganini bilib olardi — blok ma'nosiz bo'lardi. Aniqlik: faqat IP emas, ikki kalit bor — manzil + login (5) va faqat manzil (20).
 
 ## 2026-12-18 — Audit jurnali: kim, qachon, nima (Django LogEntry)
 - **Faza / stage:** Faza 4, Stage 3-3 (`stores/admin.py` `AuditLogAdmin`, `tests/test_audit.py`)

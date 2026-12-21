@@ -1,12 +1,12 @@
 # Deploy
 
 > Faza 5. Boshqa odam shu fayl bo'yicha loyihani noldan ishga tushira olishi kerak.
-> Holat (2026-12-15): birinchi deploy qilindi (Blueprint). Tekshirildi: `/health/` 200, bosh sahifa 200 (CSP frame-ancestors bilan), `http` → 301 `https`, noto'g'ri webhook kaliti → 403, statik CSS 200, `setup_bot --url` → `getWebhookInfo` da url to'g'ri, xato yo'q. Build logi (Neon/migrate) — dasturchi tekshiradi (quyida 4-qadam).
+> Holat (2026-12-21): 0.3.0 jonli saytda, `/health/` → `{"status": "ok", "version": "0.3.0"}`. Hujjat kod, `render.yaml` va `.env.example` bilan solishtirildi. Render'dagi **Rollback** tugmasi hali amalda sinalmagan.
 
 - **Jonli havola:** https://goodbuy-kzdm.onrender.com (birinchi deploy: 2026-12-15)
 - **Hosting:** Render free web service (Frankfurt) + Neon PostgreSQL (bepul) — `docs/decisions.md`
 - **Kerakli environment o'zgaruvchilar:** `.env.example` ga qarang, haqiqiy qiymatlarni hech qayerga yozmang
-- **Konfiguratsiya fayllari:** `render.yaml` (Blueprint), `build.sh` (build: install, collectstatic, migrate), `.python-version` (3.13)
+- **Konfiguratsiya fayllari:** `render.yaml` (Blueprint), `build.sh` (build: install, collectstatic, migrate, kesh jadvali, demo ma'lumot faqat bo'sh bazaga, eski statistika va chatlarni tozalash, birinchi admin), `.python-version` (3.13)
 
 ## Render free cheklovlari (ta'sir qiladiganlari)
 - 15 daqiqa so'rov bo'lmasa uxlaydi, uyg'onish ~1 daqiqa — birinchi ochilish sekin.
@@ -21,7 +21,8 @@
    `python -c "import secrets; print(secrets.token_urlsafe(32))"` → lokal `.env` dagi `TELEGRAM_WEBHOOK_SECRET` ga va Render ga bir xil qiymat.
 3. **Render:** akkaunt → GitHub ni ulash (repo private bo'lsa, faqat shu repo ga ruxsat) → **New → Blueprint** → repo ni tanlash.
    Render `render.yaml` ni o'qiydi va `sync: false` qiymatlarni so'raydi: `DATABASE_URL` (Neon main, `?sslmode=require` bilan),
-   `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`. `DJANGO_SECRET_KEY` ni Render o'zi yasaydi.
+   `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `DJANGO_SUPERUSER_USERNAME` va `DJANGO_SUPERUSER_PASSWORD` ("Birinchi admin" bo'limi),
+   uchta `AWS_...` ("Admin rasmlari" bo'limi). `DJANGO_SECRET_KEY` ni Render o'zi yasaydi, `AWS_REGION` va `MEDIA_BUCKET` `render.yaml` da.
 4. **Build log:** Dashboard → servis → **Events** → deploy → **Logs** (yoki chap menyu **Logs**). Ketma-ketlik:
    `pip install` → `N static files copied` → `Operations to perform` / `Applying ...` yoki `No migrations to apply` (demak Neon ga ulandi)
    → `Build successful` → `gunicorn` ishga tushdi → `Your service is live`. Neon ulanmasa build `OperationalError` bilan to'xtaydi va
@@ -72,12 +73,21 @@ Push dan oldin lokal testlar ham foydali (`.venv\Scripts\python manage.py test`)
   Deploy latest commit**. Faqat testlar lokal o'tgan bo'lsa.
 
 ## Orqaga qaytarish (rollback)
-1. **Tez yo'l:** Render Dashboard → servis → oldingi muvaffaqiyatli deploy → **Rollback** (Render ning rollback imkoniyati;
-   birinchi deploy da menyuda tekshiriladi).
+1. **Tez yo'l:** Render Dashboard → servis → oldingi muvaffaqiyatli deploy → **Rollback**.
+   Bepul servisda eski build 7 kun saqlanadi, undan eskisi uchun 2-yo'l. Rollback **avtomatik deployni o'chirib qo'yadi**:
+   xato tuzatilgach, Settings'da Auto-Deploy'ni qayta "After CI Checks Pass" qiling (render.com/docs/rollbacks, 2026-12-21).
 2. **Git yo'li:** `git revert <yomon commit>` → `git push` → Render yangi deploy qiladi. Tarix o'chirilmaydi.
 3. **Diqqat — migratsiyalar:** rollback kodni qaytaradi, **bazani emas**. Shuning uchun migratsiyalar orqaga mos bo'lsin
-   (avval ustun qo'shish, keyingi versiyada eskisini o'chirish). Kerak bo'lsa Neon da branch/restore bilan bazani qaytarish.
+   (avval ustun qo'shish, keyingi versiyada eskisini o'chirish). Bazani qaytarish — quyidagi bo'lim.
 4. Har versiya git tegi bilan (`v0.0.1`, ...) — qaysi commitga qaytishni teg ko'rsatadi.
+
+## O'chirilgan ma'lumotni qaytarish
+2026-12-21 da jonli saytda Nova Shoes do'koni aksiyasi bilan birga o'chirilgan edi. Deploy demo ma'lumotni faqat **bo'sh** bazaga yuklaydi, shuning uchun u o'zi qaytmaydi.
+1. Bir-ikki yozuv: admin'da qo'lda qayta qo'shing. Demo qiymatlar: `stores/fixtures/demo.json`, `promos/demo.py`. Slug aynan eski bo'lsin (manzil va fotolar unga bog'langan).
+2. Ko'p yozuv: Neon Console → `main` branch → **Restore**. Bepul tarif faqat oxirgi **6 soat** ichidagi holatga qaytaradi (neon.com/docs/introduction/restore-window, 2026-12-21) va undan keyingi hamma o'zgarish ham yo'qoladi.
+3. Kim o'chirgani: admin → **Jurnal yozuvlari**.
+- Do'konni vaqtincha olib tashlash uchun o'chirmang: "Is active" belgisini oling, joyi va aksiyalari saqlanadi.
+- Admin yuklagan rasm yozuv bilan birga bucket'dan ham o'chadi, uni Restore qaytarmaydi.
 
 ## Cold start o'lchovi (decisions.md: chegara 5 s)
 Savol: servis uxlab qolgandan keyin birinchi foydalanuvchi qancha kutadi — saytda va botda.
@@ -97,7 +107,7 @@ Savol: servis uxlab qolgandan keyin birinchi foydalanuvchi qancha kutadi — say
 5. **Sayt:** PowerShell chiqargan `time_total` — butun sahifa kelguncha soniyalar. Kod 200 bo'lishi kerak.
 6. Jadvalga yozing. Keyingi raund — yana kamida 1 soat tanaffusdan keyin. Jami **3 raund**.
 
-**Natija:** har ustun uchun 3 qiymatning o'rtadagisi (median). Median > 5 s → topshirishdan oldin uxlamaydigan hosting
+**Natija:** har ustun uchun 3 qiymatning o'rtadagisi (median). (Eski qoida, 2026-12-20 da bekor bo'ldi: bepul tarifda qolamiz.) Median > 5 s → topshirishdan oldin uxlamaydigan hosting
 (Railway Hobby ~$5/oy) ga o'tish, decisions.md ga yangi yozuv. ≤ 5 s → Render qoladi.
 Taqqoslash uchun "issiq" qiymat: raunddan keyin 10 s ichida curl buyrug'ini yana bir marta ishga tushiring va izohga yozing.
 
@@ -106,6 +116,6 @@ Taqqoslash uchun "issiq" qiymat: raunddan keyin 10 s ichida curl buyrug'ini yana
 | 1 | 2026-12-15 23:34:25 | ≥15 daqiqa (servis uxlagan edi: Render "waking up" sahifasi) | **> 26** (23:34:51 da hali "almost live") | o'lchanmadi | — | Mini App orqali ochildi, curl emas; faqat pastki chegara — haqiqiy kutish 26 s dan ko'p. Chegara (5 s) dan 5 baravardan ko'p oshdi |
 | 2 | 2026-12-17 (vaqt yozilmagan) | ~1 kun | **~40** | **~12** | — | Dasturchi aytgan qiymatlar (2026-12-17); sayt va bot bir vaqtda ochilganmi — yozilmagan. Ikkalasi ham 5 s chegarasidan oshdi |
 | 3 | 2026-12-20 ~21:55 | yozilmagan (servis uxlagan edi) | **> 40** | o'lchanmadi ("juda sekin") | sayt 0,35–0,56 | Saytni dasturchi o'lchadi. Telegram 21:55:11 da webhook'dan `502 Bad Gateway` olgan (`getWebhookInfo`), keyin navbat bo'shagan. Issiq qiymat: `/rent/` 5 marta curl, birinchi bayt (22:04 dan keyin) |
-| **Median** | | | **≥ 40** | ma'lumot yetarli emas (1 o'lchov) | | Chegara 5 s dan oshdi → hosting qarori kerak (OPEN_QUESTIONS #24) |
+| **Median** | | | **≥ 40** | ma'lumot yetarli emas (1 o'lchov) | | Chegara 5 s dan oshdi; qaror (2026-12-20): Render free qoladi, README da ~40 s deb yozilgan |
 
 Izoh (2026-12-16 ~15:00): dasturchi sayt Telegram bot orqali ham, Chrome'da ham **3 s** da ochilganini aytdi. Tanaffus vaqti yozilmagan, o'sha soatda sayt bir necha marta ochilgan (deploy, Lighthouse, skrinshotlar) — shuning uchun bu **issiq** qiymat deb hisoblandi, 2-raund emas. 2–3-raundlar hali kerak.
