@@ -29,6 +29,7 @@ GoodBuy savdo markazi haqida uyda turib ma'lumot olmoqchi, markaz ichida kerakli
    - 0.1.0: qidiruv, do'konlar, xarita, bot.
    - 0.2.0: aksiyalar, rus tili, yangi dizayn.
    - 0.3.0: admin panel, ijara, statistika, rasm yuklash.
+   - 0.3.1: telefonda aksiyalar noutbukdagidek: hisoblagichli lenta, stikerli kartalar.
 5. **Deploy.** Render va Neon. Oxirida emas, birinchi versiyadan (0.0.1) boshlab qilingan.
 
 **AI nima qildi:** kodning asosiy qismini, testlarni va hujjatlarni yozdi, variantlar taklif qildi.
@@ -37,11 +38,13 @@ GoodBuy savdo markazi haqida uyda turib ma'lumot olmoqchi, markaz ichida kerakli
 - Testlardan tashqari, saytni telefonda foydalanuvchi ko'zi bilan qaytadan tekshirib turdim va bir nechta kamchilikni aniqladim. Masalan: do'konga yuklangan rasmning faqat tepa qismi ko'ringani; do'kon kartasidan xaritaga kirganda xarita kattalashib ketib, kirish eshigi va qolgan do'konlar ko'rinmay qolgani.
 - Saytga kirgan odamning IP manzili server logida qaysi qiymat ekanini aniqlash uchun tekshiruv usulini o'zim taklif qildim: saytni telefondan mobil internet orqali ochdim, telefonda "what is my IP" saytidan o'z IP manzilimni ko'rdim va log'dagi qiymatlar bilan solishtirdim. Mening IP manzilim birinchi qiymat bilan mos keldi.
 - Saytning uyg'onish tezligini o'lchab turdim (~40 soniya).
+- Telefonda aksiyalar oddiygina yozuv bo'lib qolganini, kompyuterda esa yaxshiroq ko'rinishini payqadim: aksiya saytga kirgan odamni o'ziga jalb qilishi kerak edi. Shundan keyin telefon uchun ham shu dizayn qilindi (0.3.1).
 
 **Mening qarorlarim**
 - Ijara bo'limini qo'shish.
 - Logo va dizayn variantini tanlash.
 - $0 byudjetda qolish.
+- Demo videodan oldin telefondagi aksiyalar dizaynini yaxshilash.
 
 ## 4. Texnik qarorlar
 | Qaror | Nima tanladim | Nega | Muqobil |
@@ -62,7 +65,7 @@ Batafsil: `docs/decisions.md`
 5. **HTMX va server-render.** Xaridor "obuv" deb yozib to'xtaydi, HTMX serverga so'rov yuboradi. Django bazadan mos do'konlarni topadi va tayyor HTML bo'lak, ya'ni ro'yxat qaytaradi. HTMX uni eski ro'yxat o'rniga qo'yadi, sahifaning qolgan qismi o'zgarmaydi. Har harfdan keyin so'rov yuborilsa, so'rovlar soni juda ko'payib ketadi va statistikaga ham ta'sir qiladi. Loyihada: [`templates/stores/catalog.html`](templates/stores/catalog.html), [`stores/search.py`](stores/search.py).
 
 ## 6. AI bilan qanday ishladim
-- Loyiha qanchaga tushdi: ~58 soat (2026-12-14 dan 2026-12-22 gacha, tanaffuslar bilan), tokenlar noma'lum, alohida $ yo'q: Claude Pro obunasi doirasida ishladim (`ai-log/COSTS.md`)
+- Loyiha qanchaga tushdi: ~60 soat (2026-12-14 dan 2026-12-22 gacha, tanaffuslar bilan), tokenlar noma'lum, alohida $ yo'q: Claude Pro obunasi doirasida ishladim (`ai-log/COSTS.md`)
 - Promptlar soni: 155 ta (2026-12-22 holatiga), o'rtacha baho 4,4/5: birinchi hafta (14–20-dek) 4,4 → ikkinchi hafta (21–22-dek) 4,1. Eng zaif tomonim: cheklovlarni (nima qilinmasin, chegaralar) aytish (`ai-log/PROGRESS.md`)
 - Eng yaxshi promptim va nega (2026-12-15, research boshlanishi):
   > Reja yaxshi researchni boshla.
@@ -77,7 +80,7 @@ Batafsil: `docs/decisions.md`
 
 ## 7. Qiyinchiliklar
 
-**1. Vaqt va hajm.** 12 kun ichida buyurtmachining barcha talablari sig'madi. Ishni bosqichlarga bo'lib, eng muhimlarini birinchi qildim (0.1.0 → 0.2.0 → 0.3.0). Do'kon egasining botdan aksiya yuborishi (F13a) 0.3.0 ga kirmadi va keyingi versiyaga qoldi.
+**1. Vaqt va hajm.** 12 kun ichida buyurtmachining barcha talablari sig'madi. Ishni bosqichlarga bo'lib, eng muhimlarini birinchi qildim (0.1.0 → 0.2.0 → 0.3.0 → 0.3.1). Do'kon egasining botdan aksiya yuborishi (F13a) 0.3.0 ga kirmadi va keyingi versiyaga qoldi.
 *Xulosa:* hamma narsani birdaniga qilishga urinish o'rniga, ishni bosqichlarga bo'lib, har bosqichni ishlaydigan holda chiqarish kerak.
 
 **2. Deploy buzilishi.** Render'dan admin parolini o'chirgandan keyin ikki marta deploy o'xshamadi, GitHub Actions'dagi testlar esa yashil edi. Sabab: testlar `build.sh` ni ishga tushirmaydi, `ensure_admin` buyrug'i esa parol yo'q bo'lsa build'ni to'xtatardi. Buyruq tuzatildi.

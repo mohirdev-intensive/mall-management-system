@@ -20,7 +20,7 @@
 - **Nega:** Ko'p odam saytga telefondan kiradi, lekin dizayn avval noutbuk uchun boyitilgan edi. Aksiya bir qarashda 3 savolga javob berishi kerak: qancha foyda (stiker), qayerda (do'kon, qavat), qachongacha (vaqt chizig'i, "N kun qoldi"). `scroll-snap` barcha zamonaviy brauzerlarda ishlaydi, JS kodsiz sahifa tez ochiladi.
 - **Muqobil:** Swiper.js kabi slider kutubxona (avtomatik aylantirish, nuqtalar; lekin ~40 KB JS va yana bitta bog'liqlik). Bitta blokni CSS `order` bilan joyini almashtirish (HTML takrorlanmaydi, lekin blok boshqa ota-elementda turgani uchun bu yerda ishlamaydi).
 - **Tekshiruv savoli:** Telefonda kartalar yonga suriladi, lekin biz bitta ham JavaScript qatori yozmadik. Bu nima hisobiga ishlaydi?
-- **Holat:** needs review
+- **Holat:** understood — 2026-12-22 javobi: "CSS scroll-snap va overflow-x hisobiga ishlaydi". To'g'ri: `overflow-x: auto` qatorni yonga suriladigan qiladi, `scroll-snap` esa har kartani joyiga "yopishtirib" to'xtatadi.
 
 ## 2026-12-21 — Rasmlar va baza server diskida emas: vaqtinchalik va doimiy saqlash
 - **Faza / stage:** Faza 4, Stage 3-6
