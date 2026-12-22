@@ -17,6 +17,18 @@ Source: <who asked>, <date> (<their words or the reason>)
 Then: git tag -a vX.Y.Z -m "Short description" && git push --tags
 -->
 
+## 2026-12-22 — Promotions stand out on phones (0.3.1)
+Source: developer, 2026-12-22 ("Aksiyalar saytga kirgan odamni o'ziga jalb qilish kerak, bizniki esa oddiygina yozuv bo'lib qolibdi")
+
+### Changed
+- Phone home page: promotions come right under the search, before the categories.
+- Phone home page: the mall promotion is a band with a days, hours and minutes countdown, as on laptops.
+- Phone home page: store promotions are big cards with a discount sticker and a time bar, swiped sideways.
+- Promotions page: every promotion has a discount sticker, a time bar and "N kun qoldi"; 3 days or fewer is red.
+
+### Fixed
+- "N kun qoldi" on the promotions page no longer gets the padded box of an unrelated `.soon` style.
+
 ## 2026-12-21 — Admin panel, rent section, statistics, picture upload (0.3.0)
 Source: developer, 2026-12-21 (Stage 3 of docs/STAGES.md; F18 asked by the developer on 2026-12-20)
 

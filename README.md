@@ -28,14 +28,14 @@ Xuddi shu ilova Telegram bot ichida Mini App bo'lib ochiladi.
 
 <table>
 <tr>
-<td width="25%"><img src="docs/readme/home.jpg" alt="Bosh sahifa: savdo markazi rasmi, qidiruv va kategoriya plitkalari"></td>
+<td width="25%"><img src="docs/readme/home.jpg" alt="Telefonda bosh sahifa: savdo markazi rasmi, qidiruv, hisoblagichli yarmarka lentasi va surib ko'riladigan aksiya kartalari"></td>
 <td width="25%"><img src="docs/readme/search.jpg" alt="Qidiruv: 'obuv' so'zi bo'yicha 2 ta oyoq kiyim do'koni"></td>
 <td width="25%"><img src="docs/readme/card.jpg" alt="Nova Shoes sahifasi: aksiya, hozir ochiq, qo'ng'iroq, Telegram, xaritada ko'rish"></td>
 <td width="25%"><img src="docs/readme/map.jpg" alt="1-qavat xaritasi: Nova Shoes qizil, kirish, eskalator va hojatxona belgilari, yo'l matni"></td>
 </tr>
 <tr><td>Bosh sahifa</td><td>Qidiruv</td><td>Do'kon sahifasi</td><td>Xarita</td></tr>
 <tr>
-<td><img src="docs/readme/promos.jpg" alt="Aksiyalar: savdo markazi yarmarkasi va do'kon aksiyalari, muddati bilan"></td>
+<td><img src="docs/readme/promos.jpg" alt="Aksiyalar: chegirma stikeri, vaqt chizig'i va necha kun qolgani"></td>
 <td><img src="docs/readme/card-ru.jpg" alt="Do'kon sahifasi rus tilida: Показать на карте, Позвонить, Акция"></td>
 <td><img src="docs/readme/rent.jpg" alt="Ijaraga joylar: 2 ta bo'sh joy, xaritada ko'rish, ma'muriyat telefoni va Telegrami"></td>
 <td><img src="docs/readme/laptop.jpg" alt="Noutbukda bosh sahifa: menyu, qidiruvli katta rasm, hisoblagichli yarmarka lentasi, dumaloq kategoriyalar, aksiya kartalari"></td>
