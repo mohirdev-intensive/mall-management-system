@@ -1,7 +1,7 @@
 ## Now
 Phase 6, Yakun stage: 0.3.0 is live and tagged. PORTFOLIO.md sections 1-8 filled in the developer's words and approved 2026-12-22.
 Only the demo video link in PORTFOLIO.md is empty (added after recording).
-Next (by 26 Dec): record the demo video, add its link, make the repo public.
+Repo is public (checked 2026-12-22). Next (by 26 Dec): record the demo video and add its link.
 
 ## Open
 - [ ] Review L3, L7 (no effect today): login limit by IPv6 /64 (the host has no AAAA record, 2026-12-20; needed with a custom domain); Mini App token is not renewed after 12 h (before F13a)
