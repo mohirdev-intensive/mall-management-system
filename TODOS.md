@@ -1,7 +1,7 @@
 ## Now
-Phase 4, Stage 3 done: release 0.3.0 prepared 2026-12-21 (VERSION, CHANGELOG, README, 327 tests); pushed and tagged v0.3.0.
-F13a left out of 0.3.0 (decisions.md). Nova Shoes was deleted by mistake and is back (14 stores, checked live).
-Next: Yakun stage (26 Dec): PORTFOLIO.md by the developer, demo video, repo public. DEPLOY.md and PROGRESS.md are updated.
+Phase 6, Yakun stage: 0.3.0 is live and tagged. PORTFOLIO.md sections 1-8 filled in the developer's words and approved 2026-12-22.
+Only the demo video link in PORTFOLIO.md is empty (added after recording).
+Next (by 26 Dec): record the demo video, add its link, make the repo public.
 
 ## Open
 - [ ] Review L3, L7 (no effect today): login limit by IPv6 /64 (the host has no AAAA record, 2026-12-20; needed with a custom domain); Mini App token is not renewed after 12 h (before F13a)
