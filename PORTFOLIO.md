@@ -18,7 +18,7 @@ GoodBuy savdo markazi haqida uyda turib ma'lumot olmoqchi, markaz ichida kerakli
 - Telegram bot: https://t.me/GoodBuyMallBot
 - Repo: https://github.com/mohirdev-intensive/mall-management-system
 - Dizayn: [`docs/design/`](docs/design/)
-- Demo video (1–2 daqiqa): hali yozilmagan, portfolio tugagach qo'shiladi
+- Demo video: https://youtu.be/tDknqgt_BTs
 
 ## 3. Mening rolim va jarayon
 **Jarayon**
@@ -66,7 +66,7 @@ Batafsil: `docs/decisions.md`
 
 ## 6. AI bilan qanday ishladim
 - Loyiha qanchaga tushdi: ~60 soat (2026-12-14 dan 2026-12-22 gacha, tanaffuslar bilan), tokenlar noma'lum, alohida $ yo'q: Claude Pro obunasi doirasida ishladim (`ai-log/COSTS.md`)
-- Promptlar soni: 155 ta (2026-12-22 holatiga), o'rtacha baho 4,4/5: birinchi hafta (14–20-dek) 4,4 → ikkinchi hafta (21–22-dek) 4,1. Eng zaif tomonim: cheklovlarni (nima qilinmasin, chegaralar) aytish (`ai-log/PROGRESS.md`)
+- Promptlar soni: 179 ta (2026-12-22 holatiga), o'rtacha baho 4,3/5: birinchi hafta (14–20-dek) 4,4 → ikkinchi hafta (21–22-dek) 4,1. Eng zaif tomonim: cheklovlarni (nima qilinmasin, chegaralar) aytish (`ai-log/PROGRESS.md`)
 - Eng yaxshi promptim va nega (2026-12-15, research boshlanishi):
   > Reja yaxshi researchni boshla.
   > Men biladigan texnologiyalar: Python, Django, PostgreSQL, HTML/CSS (biroz). JavaScript va Reactni deyarli bilmayman.

@@ -79,5 +79,5 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 ## Yakun — 26-dek
 - [x] Cold start natijasi bo'yicha qaror — Render free qoladi (2026-12-20); README da "birinchi ochilish ~40 s" yozildi (0.3.0)
 - [ ] README (jonli havola, skrinshotlar), `docs/DEPLOY.md` (rollback bilan)
-- [ ] `PORTFOLIO.md` (dasturchi o'zi), `ai-log/PROGRESS.md`, demo video
+- [x] `PORTFOLIO.md` (dasturchi o'zi), `ai-log/PROGRESS.md`, demo video (2026-12-22)
 - [ ] Repo public, SUBMISSION.md tekshiruv ro'yxati

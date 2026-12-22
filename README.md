@@ -2,12 +2,12 @@
 
 <p align="center">
   Savdo markazi portali: kerakli do'konni toping, aksiyalarni ko'ring va do'konni qavat xaritasida toping — saytda va Telegramda.<br>
-  <sub>Versiya 0.3.0 · mobil veb + noutbuk + Telegram Mini App · o'zbek va rus tilida · Django · HTMX · PostgreSQL</sub>
+  <sub>Versiya 0.3.1 · mobil veb + noutbuk + Telegram Mini App · o'zbek va rus tilida · Django · HTMX · PostgreSQL</sub>
 </p>
 
-<p align="center"><a href="https://goodbuy-kzdm.onrender.com"><b>Live demo</b></a> (Render free: 15 daqiqa ishlatilmasa uxlaydi, keyingi birinchi ochilish ~40 soniya) · Telegram: <a href="https://t.me/GoodBuyMallBot">@GoodBuyMallBot</a> · <a href="#part-2-for-engineers">For engineers</a></p>
+<p align="center"><a href="https://goodbuy-kzdm.onrender.com"><b>Live demo</b></a> (Render free: 15 daqiqa ishlatilmasa uxlaydi, keyingi birinchi ochilish ~40 soniya) · <a href="https://youtu.be/tDknqgt_BTs"><b>Demo video</b></a> · Telegram: <a href="https://t.me/GoodBuyMallBot">@GoodBuyMallBot</a> · <a href="#part-2-for-engineers">For engineers</a></p>
 
-> **Holat (2026-12-21):** 0.3.0 — qidiruv, katalog, do'kon sahifasi, qavat xaritasi, aksiyalar, ijara bo'limi, botning
+> **Holat (2026-12-22):** 0.3.1 — qidiruv, katalog, do'kon sahifasi, qavat xaritasi, aksiyalar, ijara bo'limi, botning
 > to'liq menyusi, o'zbek va rus tillari, SEO va o'zbekcha admin panel (rasm yuklash, jurnal, statistika) jonli saytda ishlaydi.
 > Lighthouse mobil (0.2.0 da o'lchangan): 96–99 / 96–100 / 100 / 100.
 > Demo savdo markazi va do'konlar o'ylab topilgan; rasmlar Unsplash ([mualliflar](static/img/CREDITS.md)).
@@ -64,7 +64,8 @@ kattalashtiriladi, boshqa do'konni bosish uning sahifasini ochadi. 2 ta qavat, 1
 ## Aksiyalar
 
 Savdo markazi va do'konlar aksiyalari sharti va muddati bilan; tugash sanasi o'tgani saytda ham, botda ham
-avtomatik yashiriladi. Noutbukda butun bino aksiyasi tugashigacha qolgan vaqt bilan katta lentada chiqadi.
+avtomatik yashiriladi. Butun bino aksiyasi tugashigacha qolgan vaqt bilan katta lentada chiqadi; do'kon aksiyalari
+chegirma stikeri, vaqt chizig'i va "N kun qoldi" bilan kartalarda (telefonda ular yonga suriladi).
 
 ## Telegram bot va ikki til
 

@@ -1,7 +1,7 @@
 ## Now
 Phase 6, Yakun stage: 0.3.1 (promotions on phones) is live and tagged (checked 2026-12-22: /health 0.3.1, 14 stores). PORTFOLIO.md sections 1-8 filled in the developer's words and approved 2026-12-22.
-Only the demo video link in PORTFOLIO.md is empty (added after recording).
-Repo is public (checked 2026-12-22). Next (by 26 Dec): record the demo video and add its link.
+The demo video link is in PORTFOLIO.md and README.md; the repo is public; PROGRESS.md and COSTS.md are updated.
+Next (by 26 Dec): go through the SUBMISSION.md checklist and submit the project.
 
 ## Open
 - [ ] Review L3, L7 (no effect today): login limit by IPv6 /64 (the host has no AAAA record, 2026-12-20; needed with a custom domain); Mini App token is not renewed after 12 h (before F13a)
@@ -11,7 +11,7 @@ Repo is public (checked 2026-12-22). Next (by 26 Dec): record the demo video and
 - [ ] robots.txt once answered `Disallow: /` on the first request after a pause, then our own file on every retry: check again after >=15 min idle (Render waking page?) before choosing hosting (#24)
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
 - [ ] F13a minimal tenant flow (bot promotion -> admin approval): left out of 0.3.0, only if time remains before 26 Dec
-- [ ] Make the repo public before submission
+- [ ] Go through the SUBMISSION.md checklist and open the submission issue
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage
@@ -19,6 +19,10 @@ Repo is public (checked 2026-12-22). Next (by 26 Dec): record the demo video and
 - [ ] 6. Reflect: PORTFOLIO.md, ai-log/PROGRESS.md
 
 ## Done
+- [x] Demo video recorded by the developer, link in PORTFOLIO.md and README.md (0.3.1)
+- [x] Repo made public (0.3.1)
+- [x] PORTFOLIO.md sections 1-8 in the developer's words, PROGRESS.md updated (0.3.1)
+- [x] Promotions stand out on phones: countdown band, swipeable cards, sticker and time bar (0.3.1)
 - [x] Stage 3 release 0.3.0: VERSION, CHANGELOG, README (rent, admin, privacy sections, ~40 s note, new rent and store screenshots), STAGES, 327 tests, docs_check (0.3.0)
 - [x] 3-6 checked live by the developer: an uploaded picture shows on the site and in the Mini App (0.3.0)
 - [x] 3-6: admin picture upload — WebP, no GPS, 600x400 minimum, cropped to 16:10 around the sharpest part, Neon Object Storage, old files removed; store cover centred (0.3.0)
