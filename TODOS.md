@@ -1,7 +1,7 @@
 ## Now
 Phase 6, Yakun stage: 0.3.1 (promotions on phones) is live and tagged (checked 2026-12-22: /health 0.3.1, 14 stores). PORTFOLIO.md sections 1-8 filled in the developer's words and approved 2026-12-22.
 The demo video link is in PORTFOLIO.md and README.md; the repo is public; PROGRESS.md and COSTS.md are updated.
-Next (by 26 Dec): go through the SUBMISSION.md checklist and submit the project.
+SUBMISSION.md checklist checked 2026-12-22, all items pass. Next (by 26 Dec): the developer opens the submission issue.
 
 ## Open
 - [ ] Review L3, L7 (no effect today): login limit by IPv6 /64 (the host has no AAAA record, 2026-12-20; needed with a custom domain); Mini App token is not renewed after 12 h (before F13a)
@@ -11,7 +11,7 @@ Next (by 26 Dec): go through the SUBMISSION.md checklist and submit the project.
 - [ ] robots.txt once answered `Disallow: /` on the first request after a pause, then our own file on every retry: check again after >=15 min idle (Render waking page?) before choosing hosting (#24)
 - [ ] Stage 1a: favicon PNG/ICO fallback from docs/design/icon.svg (SVG favicon already served)
 - [ ] F13a minimal tenant flow (bot promotion -> admin approval): left out of 0.3.0, only if time remains before 26 Dec
-- [ ] Go through the SUBMISSION.md checklist and open the submission issue
+- [ ] Open the submission issue (the form link answers 404 without a GitHub login, checked 2026-12-22)
 
 ## Phases
 - [ ] 4. Build: stage by stage, VERSION + CHANGELOG + git tag per stage

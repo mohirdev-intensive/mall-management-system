@@ -18,20 +18,20 @@ webhook, cold start o'lchovi) birinchi kuniyoq tekshiriladi. 0.0.1 — SemVer da
 ## Stage 1a — Skelet, birinchi deploy, bot · 0.0.1
 **Maqsad:** bo'sh, lekin internetda ishlaydigan GoodBuy: sayt ochiladi, bot `/start` ga javob beradi va Mini App ni ochadi.
 **Vazifalar:**
-- [ ] Django 6.1 loyiha, `stores` va `bot` ilovalari, `requirements.txt`, `.env.example`
-- [ ] Settings `.env` dan; `DEBUG=False` productionda; WhiteNoise
-- [ ] `base.html` + bosh sahifa skeleti (GoodBuy, shior, manzil, ish vaqti) — tanlangan palitra bilan
-- [ ] `/health/` → `200` va versiya
-- [ ] Neon da database, lokal Postgres yoki Neon branch bilan ishlash
-- [ ] Render ga deploy (GitHub dan, `render.yaml` Blueprint) — `docs/DEPLOY.md`
-- [ ] BotFather da bot; `setWebhook` + `secret_token`; `/start` → salom + "GoodBuy ni ochish" (web_app tugma); menyu tugmasi
-- [ ] `docs/DEPLOY.md` 1-versiya: qadamlar va rollback (oldingi deploy ga qaytish)
-- [ ] Cold start o'lchovi boshlanadi: sayt va bot `/start`, ≥1 soat kutib, 3 marta
+- [x] Django 6.1 loyiha, `stores` va `bot` ilovalari, `requirements.txt`, `.env.example`
+- [x] Settings `.env` dan; `DEBUG=False` productionda; WhiteNoise
+- [x] `base.html` + bosh sahifa skeleti (GoodBuy, shior, manzil, ish vaqti) — tanlangan palitra bilan
+- [x] `/health/` → `200` va versiya
+- [x] Neon da database, lokal Postgres yoki Neon branch bilan ishlash
+- [x] Render ga deploy (GitHub dan, `render.yaml` Blueprint) — `docs/DEPLOY.md`
+- [x] BotFather da bot; `setWebhook` + `secret_token`; `/start` → salom + "GoodBuy ni ochish" (web_app tugma); menyu tugmasi
+- [x] `docs/DEPLOY.md` 1-versiya: qadamlar va rollback (oldingi deploy ga qaytish)
+- [x] Cold start o'lchovi boshlanadi: sayt va bot `/start`, ≥1 soat kutib, 3 marta
 **Testlar:** `/health/` 200; webhook noto'g'ri `secret_token` bilan → 403; to'g'ri bilan → 200.
 **Tayyor (Definition of Done):**
-- [ ] Jonli havola ochiladi; bot Telegramda GoodBuy ni ochadi
-- [ ] Testlar o'tadi; repoda sir yo'q
-- [ ] VERSION = 0.0.1, CHANGELOG, `git tag -a v0.0.1`
+- [x] Jonli havola ochiladi; bot Telegramda GoodBuy ni ochadi
+- [x] Testlar o'tadi; repoda sir yo'q
+- [x] VERSION = 0.0.1, CHANGELOG, `git tag -a v0.0.1`
 
 ## Stage 1b — Topish va ko'rsatish · 0.1.0
 **Maqsad:** xaridor do'konni topadi, kartochkasini ko'radi va xaritada qizil bilan ko'radi.
@@ -78,6 +78,6 @@ filtr; ish vaqti chegaralari (yopilishdan 1 daqiqa oldin/keyin); har do'konning 
 
 ## Yakun — 26-dek
 - [x] Cold start natijasi bo'yicha qaror — Render free qoladi (2026-12-20); README da "birinchi ochilish ~40 s" yozildi (0.3.0)
-- [ ] README (jonli havola, skrinshotlar), `docs/DEPLOY.md` (rollback bilan)
+- [x] README (jonli havola, skrinshotlar), `docs/DEPLOY.md` (rollback bilan)
 - [x] `PORTFOLIO.md` (dasturchi o'zi), `ai-log/PROGRESS.md`, demo video (2026-12-22)
-- [ ] Repo public, SUBMISSION.md tekshiruv ro'yxati
+- [x] Repo public, SUBMISSION.md tekshiruv ro'yxati
