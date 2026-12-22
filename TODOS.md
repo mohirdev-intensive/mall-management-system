@@ -1,5 +1,5 @@
 ## Now
-Phase 6, Yakun stage: 0.3.0 is live; 0.3.1 (promotions on phones) committed and tagged, not pushed yet. PORTFOLIO.md sections 1-8 filled in the developer's words and approved 2026-12-22.
+Phase 6, Yakun stage: 0.3.1 (promotions on phones) is live and tagged (checked 2026-12-22: /health 0.3.1, 14 stores). PORTFOLIO.md sections 1-8 filled in the developer's words and approved 2026-12-22.
 Only the demo video link in PORTFOLIO.md is empty (added after recording).
 Repo is public (checked 2026-12-22). Next (by 26 Dec): record the demo video and add its link.
 
