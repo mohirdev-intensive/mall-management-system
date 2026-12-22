@@ -1,0 +1,8 @@
+{% load i18n %}{# the mall-wide promotion as a band with a countdown: under the hero on laptops (with "wide"), above the cards on phones #}
+{% with d=featured_left.0 h=featured_left.1 m=featured_left.2 %}
+<a class="band{% if wide %} wide{% endif %}" href="{% url 'promos' %}#p{{ featured.pk }}">
+  <span class="band-tx"><small>{% translate "Savdo markazi · butun bino" %}</small><b>{{ featured.title }}</b>{% if featured.conditions %}<span>{{ featured.conditions }}</span>{% endif %}</span>
+  <span class="count" aria-label="{% translate "Tugashiga qoldi" %}"><span><b>{{ d }}</b>{% translate "kun" %}</span><span><b>{{ h|stringformat:"02d" }}</b>{% translate "soat" %}</span><span><b>{{ m|stringformat:"02d" }}</b>{% translate "daqiqa" %}</span></span>
+  <span class="go">{% translate "Batafsil →" %}</span>
+</a>
+{% endwith %}

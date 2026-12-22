@@ -105,6 +105,8 @@ class PromotionLanguageTests(TestCase):
         self.assertNotContains(response, "Chegirma")
 
     def test_home_block_says_do_date_in_russian(self):
+        # the "until <date>" line is on the store promotion cards; a mall-wide one gets the countdown band instead
+        Promotion.objects.update(store=Store.objects.get(slug="nova-shoes"))
         self.assertContains(self.client.get("/ru/"), "до ")
         self.assertContains(self.client.get("/"), "gacha")
 

@@ -25,15 +25,8 @@
   </div>
 </section>
 
-{% if featured %}
-{# laptop: the mall-wide promotion as a big band with a countdown (design C) #}
-{% with d=featured_left.0 h=featured_left.1 m=featured_left.2 %}
-<a class="band wide" href="{% url 'promos' %}#p{{ featured.pk }}">
-  <span class="band-tx"><small>{% translate "Savdo markazi · butun bino" %}</small><b>{{ featured.title }}</b>{% if featured.conditions %}<span>{{ featured.conditions }}</span>{% endif %}</span>
-  <span class="count" aria-label="{% translate "Tugashiga qoldi" %}"><span><b>{{ d }}</b>{% translate "kun" %}</span><span><b>{{ h|stringformat:"02d" }}</b>{% translate "soat" %}</span><span><b>{{ m|stringformat:"02d" }}</b>{% translate "daqiqa" %}</span></span>
-  <span class="go">{% translate "Batafsil →" %}</span>
-</a>
-{% endwith %}
+{% if featured %}{# laptop: the mall-wide promotion as a big band under the hero (design C) #}
+{% include "promos/_band.html" with wide=True %}
 {% endif %}
 
 <div class="pad">
@@ -43,6 +36,15 @@
     <label class="sr" for="q">{% translate "Do'kon yoki mahsulot" %}</label>
     <input id="q" class="search" type="search" name="q" maxlength="60" placeholder="{% translate "Masalan: obuv, telefon, kofe" %}" enterkeyhint="search">
   </form>
+
+  {# phone: promotions come first, right under the search: the mall band, then swipeable cards (laptop shows them lower) #}
+  {% if featured or promo_cards %}
+  <section class="m-only hot-promos" aria-labelledby="hp">
+  <h2 class="h2 h2-link" id="hp">{% translate "Aksiyalar" %} <a href="{% url 'promos' %}">{% translate "Barchasi →" %}</a></h2>
+  {% if featured %}{% include "promos/_band.html" %}{% endif %}
+  {% if promo_cards %}<ul class="pcards">{% for p in promo_cards %}{% include "promos/_card.html" %}{% endfor %}</ul>{% endif %}
+  </section>
+  {% endif %}
 
   <h2 class="h2">{% translate "Kategoriyalar" %}</h2>
   <ul class="cat-grid">
@@ -56,12 +58,6 @@
   </ul>
   <p class="all"><a href="{% url 'catalog' %}">{% translate "Barcha do'konlar →" %}</a></p>
 
-  {% if promos %}
-  <div class="m-only">
-  <h2 class="h2 h2-link">{% translate "Aksiyalar" %} <a href="{% url 'promos' %}">{% translate "Barchasi →" %}</a></h2>
-  <ul class="promo-list">{% for p in promos %}{% include "promos/_mini.html" %}{% endfor %}</ul>
-  </div>
-  {% endif %}
   {% if promo_cards %}
   <div class="wide">
   <h2 class="h2 h2-link">{% translate "Do'konlardagi aksiyalar" %} <a href="{% url 'promos' %}">{% translate "Barchasi →" %}</a></h2>

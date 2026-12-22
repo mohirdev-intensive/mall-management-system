@@ -22,14 +22,16 @@
     <li class="promo" id="p{{ p.pk }}">
       <div class="promo-img{% if not p.photo_url %} promo-img-plain{% endif %}">
         {% if p.photo_url %}<img src="{{ p.photo_url }}" width="720" height="450" {% if forloop.counter > 2 %}loading="lazy" {% endif %}decoding="async" alt="">{% endif %}
+        <span class="sticker" aria-hidden="true">{% if p.badge %}{{ p.badge }}{% else %}{% include "promos/_tag.svg" %}{% endif %}</span>
         <span class="promo-who">{% if p.store %}{{ p.store.name }}{% else %}{% include "promos/_tag.svg" %} {% translate "Savdo markazi" %}{% endif %}</span>
       </div>
       <div class="promo-body">
         <h2>{{ p.title }}</h2>
         {% if p.conditions %}<p>{{ p.conditions }}</p>{% endif %}
+        <span class="tbar" aria-hidden="true"><i style="width: {{ p.progress }}%"></i></span>
         <div class="promo-foot">
           {% with left=p.ends_at|days_left %}
-          <span>{{ p.starts_at|localdate }} — {{ p.ends_at|localdate }}{% if left == 0 %} · <b class="soon">{% translate "bugun tugaydi" %}</b>{% elif left <= 3 %} · <b class="soon">{% blocktranslate count counter=left %}{{ counter }} kun qoldi{% plural %}{{ counter }} kun qoldi{% endblocktranslate %}</b>{% endif %}</span>
+          <span><b{% if left <= 3 %} class="hot"{% endif %}>{% if left == 0 %}{% translate "bugun tugaydi" %}{% else %}{% blocktranslate count counter=left %}{{ counter }} kun qoldi{% plural %}{{ counter }} kun qoldi{% endblocktranslate %}{% endif %}</b> · {{ p.starts_at|localdate }} — {{ p.ends_at|localdate }}</span>
           {% endwith %}
           {% if p.store %}<a href="{{ p.store.get_absolute_url }}">{{ p.store.floor.label }} · {% translate "do'kon ›" %}</a>{% endif %}
         </div>

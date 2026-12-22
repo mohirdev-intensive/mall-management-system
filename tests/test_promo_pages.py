@@ -63,12 +63,33 @@ class PromoPageTests(TestCase):
 
     def test_home_block_hidden_without_promotions(self):
         Promotion.objects.all().delete()
-        self.assertNotContains(self.client.get("/"), 'class="promo-list"')
+        r = self.client.get("/")
+        self.assertNotContains(r, "hot-promos")
+        self.assertNotContains(r, 'class="pcards"')
 
-    def test_home_block_shows_at_most_three(self):
+    def test_home_shows_at_most_four_cards(self):
         for i in range(4):
-            make(f"Extra {i}")
-        self.assertEqual(self.client.get("/").content.decode().count('class="promo-mini"'), 3)
+            make(f"Extra {i}", self.nova)
+        r = self.client.get("/")
+        self.assertEqual(len(r.context["promo_cards"]), 4)
+        # the same four cards twice: the phone row and the laptop grid (CSS shows one of them)
+        self.assertEqual(r.content.decode().count('class="pcard"'), 8)
+
+    def test_phone_sees_promotions_before_the_categories(self):
+        html = self.client.get("/").content.decode()
+        block = html.index('class="m-only hot-promos"')
+        self.assertLess(block, html.index("Kategoriyalar"))
+        self.assertIn('class="band"', html[block:])  # the mall band, without "wide"
+        self.assertIn('class="pcards"', html[block:])
+
+    def test_promos_page_shows_sticker_time_bar_and_days_left(self):
+        make("Krossovkalarga −20%", self.nova, end=2)
+        html = self.client.get("/promos/").content.decode()
+        self.assertIn('class="sticker"', html)
+        self.assertIn(">−20%<", html)
+        self.assertIn('class="tbar"', html)
+        self.assertIn('class="hot"', html)  # 2 days left: red
+        self.assertIn("kun qoldi", html)
 
     def test_store_card_shows_its_own_running_promotion(self):
         other = make("Other store promo", Store.objects.get(slug="techpoint"))

@@ -40,13 +40,12 @@ def health(request):
 @telegram_frame
 def home(request):
     running = list(Promotion.objects.current().select_related("store__category", "store__floor"))
-    # laptop (design C): a mall-wide promotion goes into the big band with a countdown, store ones into cards
+    # F7, design C on every screen: a mall-wide promotion goes into the band with a countdown, the others into
+    # cards (ending soonest first); the block is hidden when there are none
     featured = next((p for p in running if p.is_mall_wide), None)
     return render(request, "stores/home.html", {
         "mall": mall_info(), "open_now": is_open(MALL["opens_at"], MALL["closes_at"]), "jsonld": mall_jsonld(),
         "categories": Category.objects.all(),
-        # F7: three running promotions, the one ending soonest first; the block is hidden when there are none
-        "promos": running[:3],
         "featured": featured, "featured_left": featured.time_left() if featured else None,
         "promo_cards": [p for p in running if p is not featured][:4],
     })
